@@ -9,16 +9,22 @@
       "order": 1
     },
     {
+      "id": "gem-tetris",
+      "path": "gem-tetris",
+      "enabled": true,
+      "order": 2
+    },
+    {
       "id": "snake-tv",
       "path": "snake-tv",
       "enabled": true,
-      "order": 2
+      "order": 3
     },
     {
       "id": "memory-flip",
       "path": "memory-flip",
       "enabled": true,
-      "order": 3
+      "order": 4
     }
   ]
 }

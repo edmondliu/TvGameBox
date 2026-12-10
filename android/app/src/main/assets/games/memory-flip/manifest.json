@@ -1,20 +1,26 @@
 {
   "id": "memory-flip",
   "name": "记忆翻牌屋",
-  "subtitle": "亲子益智配对 · 开发中",
-  "version": "0.1.0",
+  "subtitle": "亲子动物配对 · 3 档棋盘难度",
+  "version": "1.0.0",
   "author": "TvGameBox",
   "icon": "🃏",
-  "playable": false,
+  "playable": true,
   "enabled": true,
   "entry": "game.js",
   "theme": {
     "accent": "#38bdf8"
   },
-  "tags": ["益智", "亲子", "即将上线"],
-  "description": "全家一起在大屏上锻炼记忆力！用方向键移动光标、确认键翻开卡片，找出所有成对的可爱动物图案。只需在本目录补充 game.js 并将 playable 改为 true 即可上线。",
+  "tags": [
+    "亲子益智",
+    "3 档棋盘",
+    "连击加分",
+    "遥控器四向键"
+  ],
+  "description": "全家一起在大屏上锻炼记忆力！用方向键移动发光选框、确认键翻开可爱动物卡片，找出所有成对图案。支持「轻松 3×4 / 经典 4×4 / 大师 4×6」三档棋盘，连续配对更有连击高分奖励！",
   "controls": [
     { "keys": "↑ ↓ ← →", "label": "移动选框" },
-    { "keys": "OK / Enter", "label": "翻开卡片" }
+    { "keys": "OK / 空格", "label": "翻开卡片" },
+    { "keys": "返回 / Esc", "label": "返回大厅" }
   ]
 }

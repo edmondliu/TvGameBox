@@ -1,0 +1,28 @@
+{
+  "id": "gem-tetris",
+  "name": "宝石俄罗斯方块",
+  "subtitle": "璀璨宝石方块 · 经典益智消除",
+  "version": "1.0.0",
+  "author": "TvGameBox",
+  "icon": "💎",
+  "playable": true,
+  "enabled": true,
+  "entry": "game.js",
+  "theme": {
+    "accent": "#38bdf8"
+  },
+  "tags": [
+    "宝石画风",
+    "经典消除",
+    "3 档速度",
+    "遥控器四向键"
+  ],
+  "description": "璀璨宝石切割质感的客厅版俄罗斯方块！七种晶莹剔透的宝石方块搭配落点虚影、墙踢旋转、一键硬降与碎钻消除特效，支持「休闲 / 标准 / 极速」三档起步速度与本地最高分记录。",
+  "controls": [
+    { "keys": "← / →", "label": "左右移动" },
+    { "keys": "↑", "label": "旋转宝石" },
+    { "keys": "↓", "label": "加速下落" },
+    { "keys": "OK / 空格", "label": "一键落底" },
+    { "keys": "返回 / Esc", "label": "返回大厅" }
+  ]
+}
