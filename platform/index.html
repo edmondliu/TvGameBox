@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TvGameBox · 客厅小游戏盒</title>
+  <link rel="stylesheet" href="css/platform.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== 1. 游戏选择大厅 ==================== -->
+    <section id="lobby-screen" class="screen screen-lobby active" aria-label="游戏选择大厅">
+      <header class="lobby-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">🎮</div>
+          <div class="brand-text">
+            <h1 class="brand-title">TvGameBox</h1>
+            <span class="brand-sub">客厅大屏通用小游戏平台</span>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="input-mode-badge" class="badge badge-mode">遥控器 / 键盘就绪</span>
+          <button id="mute-toggle-btn" class="badge badge-sound" type="button" tabindex="-1" title="按 M 键切换静音">
+            🔊 音效: 开
+          </button>
+          <span id="clock-display" class="clock">--:--</span>
+        </div>
+      </header>
+
+      <main class="lobby-main">
+        <!-- 左侧：动态加载的游戏列表 -->
+        <aside class="game-list-panel" aria-label="游戏列表">
+          <div class="panel-heading">
+            <span>选择游戏</span>
+            <span id="game-count-label" class="panel-count">0 / 0</span>
+          </div>
+          <ul id="game-list" class="game-list" role="listbox"></ul>
+        </aside>
+
+        <!-- 右侧：游戏简介与预览（完全由 manifest.json 驱动） -->
+        <section class="game-detail-panel" aria-label="游戏简介">
+          <div class="detail-preview-wrap">
+            <canvas id="preview-canvas" width="760" height="280"></canvas>
+            <div id="detail-status-pill" class="status-pill">加载中...</div>
+          </div>
+
+          <div class="detail-body">
+            <div class="detail-title-row">
+              <div>
+                <h2 id="detail-title" class="detail-title">正在加载游戏目录...</h2>
+                <div id="detail-tags" class="detail-tags"></div>
+              </div>
+              <div class="detail-score-box">
+                <span class="score-box-label">🏆 历史最高分</span>
+                <span id="detail-high-score" class="score-box-value">00000</span>
+              </div>
+            </div>
+
+            <p id="detail-description" class="detail-description"></p>
+
+            <div class="detail-controls-box">
+              <div class="controls-title">遥控器 / 键盘操作</div>
+              <div id="detail-controls" class="controls-grid"></div>
+            </div>
+
+            <div class="detail-cta-row">
+              <button id="start-game-btn" class="cta-btn" type="button" tabindex="-1">
+                <span class="cta-key">OK / Enter</span>
+                <span id="start-game-label">开始游戏</span>
+              </button>
+              <span id="detail-hint" class="detail-hint">使用上下方向键切换游戏，按确认键进入</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="lobby-footer">
+        <div class="key-hints">
+          <span class="key-hint"><kbd>↑</kbd><kbd>↓</kbd> 切换游戏</span>
+          <span class="key-hint"><kbd>OK</kbd> / <kbd>Enter</kbd> / <kbd>空格</kbd> 进入游戏</span>
+          <span class="key-hint"><kbd>M</kbd> 音效开关</span>
+          <span class="key-hint"><kbd>返回</kbd> / <kbd>Esc</kbd> 退出</span>
+        </div>
+        <div class="footer-version">TvGameBox Platform v1.1 · 插件化离线运行</div>
+      </footer>
+    </section>
+
+    <!-- ==================== 2. 通用游戏运行容器 ==================== -->
+    <section id="game-screen" class="screen screen-game" aria-label="游戏画面">
+      <div class="game-topbar">
+        <div class="game-topbar-left">
+          <span id="active-game-icon" class="active-game-icon">🎮</span>
+          <span id="active-game-name" class="active-game-name">游戏中</span>
+        </div>
+        <!-- 顶栏按键提示根据当前游戏的 manifest.controls 动态渲染 -->
+        <div id="active-game-controls" class="game-topbar-right"></div>
+      </div>
+      <div id="game-stage" class="game-stage"></div>
+    </section>
+
+    <!-- 全局提示 Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 平台通用能力与插件加载器（完全不硬编码任何具体游戏！） -->
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/input.js"></script>
+  <script src="js/sdk/game-sdk.js"></script>
+  <script src="js/core/loader.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

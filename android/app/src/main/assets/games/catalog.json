@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-10",
+  "games": [
+    {
+      "id": "peppa-jump",
+      "path": "peppa-jump",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "snake-tv",
+      "path": "snake-tv",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "memory-flip",
+      "path": "memory-flip",
+      "enabled": true,
+      "order": 3
+    }
+  ]
+}

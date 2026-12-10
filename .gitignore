@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.hprof
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Node / Logs
+node_modules/
+*.log

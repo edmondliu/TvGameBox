@@ -1,0 +1,27 @@
+{
+  "id": "peppa-jump",
+  "name": "小佩奇跳跃",
+  "subtitle": "3 角色 · 3 难度 · 田园跑酷",
+  "version": "1.1.0",
+  "author": "TvGameBox",
+  "icon": "🐷",
+  "playable": true,
+  "enabled": true,
+  "entry": "game.js",
+  "theme": {
+    "accent": "#ff5d9e"
+  },
+  "tags": [
+    "3 大角色可选",
+    "简单/困难/噩梦",
+    "遥控器单手可玩",
+    "昼夜交替"
+  ],
+  "description": "可选「小猪佩奇 / 拉布拉多 / 超级玛丽」三位角色，搭配「简单 / 困难 / 噩梦」三档速度！在蓝天草地与星空夜晚中跳过带花仙人掌、木栅栏和泥坑，蹲下躲避飞鸟，刷新最高分！",
+  "controls": [
+    { "keys": "↑↓←→", "label": "选角色与难度" },
+    { "keys": "↑ / OK / 空格", "label": "开始 / 跳跃" },
+    { "keys": "↓", "label": "蹲下 / 速降" },
+    { "keys": "返回 / Esc", "label": "返回大厅" }
+  ]
+}

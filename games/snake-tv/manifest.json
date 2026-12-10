@@ -1,0 +1,20 @@
+{
+  "id": "snake-tv",
+  "name": "贪吃蛇大作战",
+  "subtitle": "四方向经典街机 · 开发中",
+  "version": "0.1.0",
+  "author": "TvGameBox",
+  "icon": "🐍",
+  "playable": false,
+  "enabled": true,
+  "entry": "game.js",
+  "theme": {
+    "accent": "#4ade80"
+  },
+  "tags": ["街机", "四向键", "即将上线"],
+  "description": "专为电视遥控器上下左右方向键打造的客厅贪吃蛇：包含加速果实、障碍关卡与无尽挑战模式。只需在本目录补充 game.js 并将 playable 改为 true 即可上线。",
+  "controls": [
+    { "keys": "↑ ↓ ← →", "label": "控制方向" },
+    { "keys": "OK / Enter", "label": "暂停 / 开始" }
+  ]
+}
