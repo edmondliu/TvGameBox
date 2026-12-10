@@ -25,49 +25,24 @@
 
 ---
 
-## 📺 电视端安装指南（Android TV / 电视盒子 / 投影仪）
+## 📺 电视端安装与更新指南（支持 AI Agent 一键安装/更新）
 
-### 第一步：获取安装包（APK）
+> 📖 完整分品牌开启 ADB 步骤、**AI Agent 提示词一键安装 / 无损更新**、以及常见问题排查，请查看专项文档：👉 **[docs/install.md](docs/install.md)**
 
-可通过以下任一方式获取 `TvGameBox` 的 Android TV 安装包：
-* **GitHub Actions 自动构建（推荐，免本地装 Android Studio）**：进入本仓库的 **Actions** → 选择最新一次 `Build TvGameBox Android TV APK` 构建记录 → 下载产物 `TvGameBox-TV-debug-apk`（解压得到 `app-debug.apk`）。
-* **本地编译**（已安装 Android Studio / JDK 17 + Gradle）：
+### 快速上手（最省事：打开电视 ADB + AI Agent 提示词）
+1. 在电视上开启 **ADB 调试** 并记下电视局域网 IP（小米 / TCL / 索尼 / 海信等各品牌详细路径见 [docs/install.md](docs/install.md)）。
+2. 复制 [docs/install.md](docs/install.md) 中的 **「AI Agent 一键安装提示词」** 或 **「AI Agent 一键无损更新提示词」** 发给你的 AI 助手（Antigravity / Claude Code / Cursor / Codex 等），替换电视 IP 即可自动完成连接、编译/获取 APK、覆盖安装（保留最高分）并自动启动电视端！
+
+### 传统手动安装方式（ADB / U 盘 / 手机推送）
+* **获取 APK**：在仓库 **Actions** 页面下载 `TvGameBox-TV-debug-apk`，或在本地执行 `bash scripts/sync-to-android.sh && cd android && gradle assembleDebug`。
+* **电脑无线 ADB 安装 / 更新**：
   ```bash
-  bash scripts/sync-to-android.sh
-  cd android
-  gradle assembleDebug
-  # 产物路径：android/app/build/outputs/apk/debug/app-debug.apk
+  adb connect <电视IP>:5555
+  adb -s <电视IP>:5555 install -r app-debug.apk
+  adb -s <电视IP>:5555 shell am start -n com.tvgamebox.app/.MainActivity
   ```
-
-### 第二步：开启电视的“开发者选项”与 ADB 调试（无线安装需要）
-
-各品牌电视（小米、海信、TCL、索尼、当贝、极米等）路径大同小异：
-1. 打开电视 **设置** → **关于 / 关于本机**。
-2. 找到 **版本号 / 内部版本号 / 系统版本**，用遥控器连续按 **确认键 7 次**，直到屏幕提示“已处于开发者模式”。
-3. 返回上一级进入 **开发者选项**，打开 **USB 调试**（以及 **网络调试 / ADB 调试**，如有）。
-4. 在 **设置 → 网络** 中记下电视的局域网 IP 地址（例如 `192.168.1.100`）。
-
-### 第三步：将 APK 安装到电视（三种方式任选其一）
-
-#### 方案 A：电脑无线 ADB 安装（最稳、适合开发调试）
-确保电脑与电视连接在**同一个 Wi-Fi** 下，在电脑终端执行：
-```bash
-adb connect 192.168.1.100:5555
-adb install -r app-debug.apk
-```
-> 首次连接时电视屏幕可能会弹出“是否允许 USB 调试”确认框，用遥控器勾选“一律允许”并点确认即可。
-
-#### 方案 B：U 盘安装（无需电脑）
-1. 将 `app-debug.apk` 拷贝到 U 盘根目录。
-2. 将 U 盘插入电视 USB 接口，打开电视自带的 **媒体中心 / 文件管理器**。
-3. 找到 APK 文件并点击安装（若提示“禁止安装未知来源应用”，按提示前往设置中允许即可）。
-> 💡 部分国产电视屏蔽 U 盘直接识别 `.apk` 后缀，可改用下方方案 C。
-
-#### 方案 C：手机工具无线推送安装（免 U 盘、免电脑）
-1. 手机与电视连接同一个 Wi-Fi。
-2. 在手机上使用 **甲壳虫 ADB 助手**、**当贝助手** 或电视自带的局域网投屏/传文件工具，输入电视 IP 连接后选择手机里的 `app-debug.apk` 一键推送安装。
-
-> **升级提示**：后续更新新版本时，直接**覆盖安装**即可保留历史最高分和角色/难度偏好，请勿先卸载旧版本。
+* **免电脑方式**：支持 U 盘拷贝安装，或使用手机端 **甲壳虫 ADB 助手** / **当贝助手** 局域网推送安装。
+* **升级提醒**：请始终使用覆盖安装（`-r`）以保留本地历史最高分与角色/难度设置，勿先卸载旧版。
 
 ---
 
