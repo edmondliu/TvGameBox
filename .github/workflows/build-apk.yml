@@ -1,12 +1,21 @@
-name: Build TvGameBox Android TV APK
+name: Build & Release TvGameBox Android TV APK
 
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '可选：手动发布 Release 标签（如 v1.0.0），留空则仅构建产物'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
 
 jobs:
-  build-apk:
+  build-and-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,12 +35,51 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
+      - name: Build Android TV APK
         working-directory: android
         run: gradle assembleDebug
 
-      - name: Upload TV APK Artifact
+      - name: Prepare Release APK & Checksum
+        id: pkg
+        shell: bash
+        run: |
+          mkdir -p dist
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG_NAME="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ github.event.inputs.release_tag }}" ]]; then
+            TAG_NAME="${{ github.event.inputs.release_tag }}"
+          else
+            TAG_NAME="dev-${GITHUB_SHA::7}"
+          fi
+          APK_NAME="TvGameBox-Android-TV-${TAG_NAME}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/${APK_NAME}"
+          (cd dist && sha256sum "${APK_NAME}" > "${APK_NAME}.sha256")
+          echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Actions Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TvGameBox-TV-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: TvGameBox-TV-APK
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag_name }}
+          name: TvGameBox ${{ steps.pkg.outputs.tag_name }}
+          generate_release_notes: true
+          body: |
+            ## 🎮 TvGameBox ${{ steps.pkg.outputs.tag_name }} (Android TV)
+
+            ### 📦 下载安装
+            - 下载下方 **`${{ steps.pkg.outputs.apk_name }}`** 安装到智能电视 / 电视盒子 / 投影仪。
+            - 详细分品牌开启 ADB 与 **AI Agent 提示词一键安装 / 无损更新指南** 请见 [docs/install.md](https://github.com/edmondliu/TvGameBox/blob/master/docs/install.md)。
+
+            ### 🕹️ 本版本包含游戏
+            - **🐷 小佩奇跳跃**：支持 3 大角色（小猪佩奇 / 拉布拉多 / 超级玛丽）与 3 档难度（简单 / 困难 / 噩梦），独立最高分与昼夜交替。
+            - 已采用插件化架构（`platform/` + `games/<game-id>/`），方便后续持续扩展与后台导入新游戏。
+          files: |
+            dist/${{ steps.pkg.outputs.apk_name }}
+            dist/${{ steps.pkg.outputs.apk_name }}.sha256
