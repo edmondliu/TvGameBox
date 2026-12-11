@@ -1,0 +1,43 @@
+{
+  "modes": [
+    {
+      "id": "casual",
+      "label": "休闲",
+      "emoji": "🌱",
+      "desc": "可穿墙 · 轻松玩",
+      "color": "#4ade80",
+      "wrapWall": true,
+      "obstacles": false,
+      "baseStepMs": 165,
+      "minStepMs": 105
+    },
+    {
+      "id": "classic",
+      "label": "经典",
+      "emoji": "🔥",
+      "desc": "撞墙结束 · 加速",
+      "color": "#f59e0b",
+      "wrapWall": false,
+      "obstacles": false,
+      "baseStepMs": 125,
+      "minStepMs": 72
+    },
+    {
+      "id": "arena",
+      "label": "竞技",
+      "emoji": "💀",
+      "desc": "障碍墙 · 极速挑战",
+      "color": "#ef4444",
+      "wrapWall": false,
+      "obstacles": true,
+      "baseStepMs": 95,
+      "minStepMs": 58
+    }
+  ],
+  "scoring": {
+    "applePoints": 10,
+    "berryPoints": 20,
+    "starPoints": 50,
+    "starDurationSec": 6.5
+  }
+}

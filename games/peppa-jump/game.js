@@ -116,7 +116,7 @@
   }
 
   /* ==================== 角色 1：小猪佩奇 ==================== */
-  function drawPeppa(ctx, x, y, state, legPhase, nightBlend) {
+  function drawPeppa(ctx, x, y, state, legPhase, nightBlend, charCfg) {
     ctx.save();
     ctx.translate(x, y);
 
@@ -124,9 +124,9 @@
     var isDead = state === 'dead';
     var isJumping = state === 'jump';
 
-    var pinkMain = '#ffa6cb';
+    var pinkMain = (charCfg && charCfg.primaryColor) || '#ffa6cb';
     var pinkStroke = nightBlend > 0.5 ? '#ffd6e7' : '#d63f78';
-    var dressRed = '#f43f5e';
+    var dressRed = (charCfg && charCfg.accentColor) || '#f43f5e';
     var dressDark = '#be123c';
     var shoeColor = nightBlend > 0.5 ? '#f8fafc' : '#1e293b';
 
@@ -319,7 +319,7 @@
   }
 
   /* ==================== 角色 2：拉布拉多 ==================== */
-  function drawLabrador(ctx, x, y, state, legPhase, nightBlend) {
+  function drawLabrador(ctx, x, y, state, legPhase, nightBlend, charCfg) {
     ctx.save();
     ctx.translate(x, y);
 
@@ -327,10 +327,10 @@
     var isDead = state === 'dead';
     var isJumping = state === 'jump';
 
-    var furMain = '#f5c77e';
+    var furMain = (charCfg && charCfg.primaryColor) || '#f5c77e';
     var furDark = '#c98a3c';
     var furStroke = nightBlend > 0.5 ? '#fde68a' : '#8a5319';
-    var collarRed = '#ef4444';
+    var collarRed = (charCfg && charCfg.accentColor) || '#ef4444';
 
     var yShift = isDucking ? 12 : 0;
     var bob = (state === 'run') ? Math.abs(Math.sin(legPhase)) * -3 : 0;
@@ -465,7 +465,7 @@
   }
 
   /* ==================== 角色 3：超级玛丽 ==================== */
-  function drawMario(ctx, x, y, state, legPhase, nightBlend) {
+  function drawMario(ctx, x, y, state, legPhase, nightBlend, charCfg) {
     ctx.save();
     ctx.translate(x, y);
 
@@ -473,8 +473,8 @@
     var isDead = state === 'dead';
     var isJumping = state === 'jump';
 
-    var capRed = '#ef4444';
-    var overallBlue = '#2563eb';
+    var capRed = (charCfg && charCfg.primaryColor) || '#ef4444';
+    var overallBlue = (charCfg && charCfg.accentColor) || '#2563eb';
     var skin = '#fed7aa';
     var brown = '#78350f';
     var stroke = nightBlend > 0.5 ? '#f8fafc' : '#1e293b';
@@ -649,13 +649,15 @@
     ctx.restore();
   }
 
-  function drawCharacter(ctx, charId, x, y, state, legPhase, nightBlend) {
-    if (charId === 'labrador') {
-      drawLabrador(ctx, x, y, state, legPhase, nightBlend);
-    } else if (charId === 'mario') {
-      drawMario(ctx, x, y, state, legPhase, nightBlend);
+  function drawCharacter(ctx, charCfgOrId, x, y, state, legPhase, nightBlend) {
+    var cfg = (typeof charCfgOrId === 'object' && charCfgOrId) ? charCfgOrId : { id: charCfgOrId, skin: charCfgOrId };
+    var skin = cfg.skin || cfg.id;
+    if (skin === 'labrador') {
+      drawLabrador(ctx, x, y, state, legPhase, nightBlend, cfg);
+    } else if (skin === 'mario') {
+      drawMario(ctx, x, y, state, legPhase, nightBlend, cfg);
     } else {
-      drawPeppa(ctx, x, y, state, legPhase, nightBlend);
+      drawPeppa(ctx, x, y, state, legPhase, nightBlend, cfg);
     }
   }
 
@@ -852,7 +854,50 @@
     var lastTime = 0;
     var destroyed = false;
 
-    // 角色选择（默认 0 = 小猪佩奇）
+    // 合并后台 config.json 中的自定义角色与难度配置
+    var cfg = (api && api.config) || {};
+    if (Array.isArray(cfg.characters) && cfg.characters.length > 0) {
+      CHARACTERS = cfg.characters.map(function (c, i) {
+        return Object.assign({
+          id: 'char_' + i,
+          label: '角色 ' + (i + 1),
+          emoji: '🐷',
+          skin: 'peppa',
+          color: '#ff5d9e',
+          bgTint: 'rgba(255, 93, 158, 0.16)',
+          particleColor: c.color || '#ff9ec4'
+        }, c, {
+          bgTint: c.bgTint || 'rgba(255, 93, 158, 0.16)'
+        });
+      });
+    }
+    if (Array.isArray(cfg.difficulties) && cfg.difficulties.length > 0) {
+      DIFFICULTIES = cfg.difficulties.map(function (d, i) {
+        return Object.assign({
+          id: 'diff_' + i,
+          label: '难度 ' + (i + 1),
+          emoji: '🌱',
+          desc: '',
+          color: '#22c55e',
+          bgTint: 'rgba(34, 197, 94, 0.16)',
+          baseSpeed: 260,
+          maxSpeed: 500,
+          accel: 6,
+          gravity: 2250,
+          fastDropGravity: 5600,
+          jumpVelocity: -850,
+          minGapFactor: 0.9,
+          extraGap: 240,
+          birdUnlockScore: 200,
+          birdChance: 0.22
+        }, d, {
+          bgTint: d.bgTint || 'rgba(34, 197, 94, 0.16)'
+        });
+      });
+    }
+    var dayNightStep = Number(cfg.dayNightScoreStep) > 0 ? Number(cfg.dayNightScoreStep) : 500;
+
+    // 角色选择（默认 0）
     var savedCharId = api.storage.get('char', 'peppa');
     var charIndex = 0;
     for (var ci = 0; ci < CHARACTERS.length; ci++) {
@@ -1131,7 +1176,7 @@
         milestoneFlashTimer = Math.max(0, milestoneFlashTimer - dt);
       }
 
-      var targetNight = (Math.floor(score / 500) % 2 === 1) ? 1 : 0;
+      var targetNight = (Math.floor(score / dayNightStep) % 2 === 1) ? 1 : 0;
       nightBlend += (targetNight - nightBlend) * Math.min(1, dt * 2.2);
 
       for (var g = 0; g < groundDots.length; g++) {
@@ -1343,7 +1388,7 @@
 
       var drawY = (pState === 'duck') ? (GROUND_Y - player.duckH) : player.y;
       var chObj = currentChar();
-      drawCharacter(ctx, chObj.id, player.x, drawY, pState, player.legPhase, nightBlend);
+      drawCharacter(ctx, chObj, player.x, drawY, pState, player.legPhase, nightBlend);
 
       // 粒子
       for (var p = 0; p < particles.length; p++) {

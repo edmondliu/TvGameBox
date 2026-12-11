@@ -1,0 +1,39 @@
+{
+  "modes": [
+    {
+      "id": "easy",
+      "label": "轻松",
+      "emoji": "🌱",
+      "desc": "3×4 · 6 对",
+      "rows": 3,
+      "cols": 4,
+      "color": "#22c55e",
+      "parMoves": 10
+    },
+    {
+      "id": "normal",
+      "label": "经典",
+      "emoji": "⭐",
+      "desc": "4×4 · 8 对",
+      "rows": 4,
+      "cols": 4,
+      "color": "#38bdf8",
+      "parMoves": 15
+    },
+    {
+      "id": "master",
+      "label": "大师",
+      "emoji": "🔥",
+      "desc": "4×6 · 12 对",
+      "rows": 4,
+      "cols": 6,
+      "color": "#f97316",
+      "parMoves": 24
+    }
+  ],
+  "scoring": {
+    "matchBasePoints": 100,
+    "comboBonusStep": 50,
+    "mismatchDelaySec": 0.72
+  }
+}

@@ -237,6 +237,21 @@
     var lastTime = 0;
     var destroyed = false;
 
+    // 应用后台 config.json 配置
+    var cfg = (sdk && sdk.config) || {};
+    if (Array.isArray(cfg.modes) && cfg.modes.length > 0) {
+      SPEED_MODES = cfg.modes.map(function (m, i) {
+        return Object.assign({
+          id: 'mode_' + i, label: '模式' + (i + 1), emoji: '💎', desc: '',
+          color: '#38bdf8', bgTint: 'rgba(56, 189, 248, 0.18)', startLevel: 1, baseDropMs: 700
+        }, m, { bgTint: m.bgTint || 'rgba(56, 189, 248, 0.18)' });
+      });
+    }
+    var showGhost = cfg.showGhost !== false;
+    var lineScoreTable = Array.isArray(cfg.lineScores) && cfg.lineScores.length >= 5
+      ? cfg.lineScores
+      : [0, 100, 300, 500, 800];
+
     // 速度模式记忆（默认 0 = 休闲）
     var savedMode = sdk.storage.get('mode', 'casual');
     var modeIndex = 0;
@@ -446,7 +461,7 @@
       }
       board = nextBoard;
 
-      var basePts = [0, 100, 300, 500, 800][count] || (count * 250);
+      var basePts = lineScoreTable[count] || (count * 250);
       var gained = basePts * level;
       score += gained;
       lines += count;
@@ -813,14 +828,16 @@
 
       // 落点虚影 & 当前下落宝石方块
       if (active && status === 'playing') {
-        var ghostY = getGhostY();
         var am = active.matrix;
-        for (var gr = 0; gr < am.length; gr++) {
-          for (var gc = 0; gc < am[gr].length; gc++) {
-            if (!am[gr][gc]) continue;
-            var ggy = ghostY + gr;
-            if (ggy >= 0) {
-              drawGhostCell(ctx, BOARD_X + (active.x + gc) * CELL, BOARD_Y + ggy * CELL, CELL, active.type);
+        if (showGhost) {
+          var ghostY = getGhostY();
+          for (var gr = 0; gr < am.length; gr++) {
+            for (var gc = 0; gc < am[gr].length; gc++) {
+              if (!am[gr][gc]) continue;
+              var ggy = ghostY + gr;
+              if (ggy >= 0) {
+                drawGhostCell(ctx, BOARD_X + (active.x + gc) * CELL, BOARD_Y + ggy * CELL, CELL, active.type);
+              }
             }
           }
         }

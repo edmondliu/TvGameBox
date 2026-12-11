@@ -115,27 +115,44 @@
     },
 
     /**
-     * 加载单个独立游戏包的样式与入口脚本，返回注册后的实现对象
+     * 读取独立游戏包内的 config.json（每次启动实时拉取，确保后台修改立即生效）
+     */
+    loadGameConfig: function (manifest) {
+      if (!manifest || !manifest._baseUrl) return Promise.resolve({});
+      var configUrl = resolveUrl(manifest._baseUrl, manifest.config || 'config.json');
+      return fetchJson(configUrl + '?t=' + Date.now()).catch(function () {
+        return {};
+      });
+    },
+
+    /**
+     * 加载单个独立游戏包的样式、配置与入口脚本，返回 { impl, config }
      */
     ensureGameLoaded: function (manifest) {
       if (!manifest || !manifest.playable || !manifest.entry) {
         return Promise.resolve(null);
       }
 
+      var self = this;
+      var configPromise = self.loadGameConfig(manifest);
+
       if (global.TvGameSDK.hasImplementation(manifest.id)) {
-        return Promise.resolve(global.TvGameSDK.getImplementation(manifest.id));
+        return configPromise.then(function (cfg) {
+          manifest._config = cfg;
+          return global.TvGameSDK.getImplementation(manifest.id);
+        });
       }
 
       var styleUrl = manifest.style ? resolveUrl(manifest._baseUrl, manifest.style) : '';
       var entryUrl = resolveUrl(manifest._baseUrl, manifest.entry);
 
-      return loadStyleOnce(styleUrl)
-        .then(function () {
-          return loadScriptOnce(entryUrl);
-        })
-        .then(function () {
-          return global.TvGameSDK.getImplementation(manifest.id);
-        });
+      return Promise.all([
+        loadStyleOnce(styleUrl).then(function () { return loadScriptOnce(entryUrl); }),
+        configPromise
+      ]).then(function (results) {
+        manifest._config = results[1] || {};
+        return global.TvGameSDK.getImplementation(manifest.id);
+      });
     }
   };
 

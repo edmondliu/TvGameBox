@@ -1,0 +1,33 @@
+{
+  "modes": [
+    {
+      "id": "casual",
+      "label": "休闲",
+      "emoji": "🌱",
+      "desc": "慢速上手",
+      "color": "#22c55e",
+      "startLevel": 1,
+      "baseDropMs": 820
+    },
+    {
+      "id": "normal",
+      "label": "标准",
+      "emoji": "💎",
+      "desc": "经典节奏",
+      "color": "#38bdf8",
+      "startLevel": 3,
+      "baseDropMs": 560
+    },
+    {
+      "id": "fast",
+      "label": "极速",
+      "emoji": "🔥",
+      "desc": "高手狂飙",
+      "color": "#f97316",
+      "startLevel": 6,
+      "baseDropMs": 320
+    }
+  ],
+  "showGhost": true,
+  "lineScores": [0, 100, 300, 500, 800]
+}

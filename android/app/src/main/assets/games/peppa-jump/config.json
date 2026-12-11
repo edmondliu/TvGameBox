@@ -1,0 +1,88 @@
+{
+  "characters": [
+    {
+      "id": "peppa",
+      "label": "小猪佩奇",
+      "emoji": "🐷",
+      "skin": "peppa",
+      "color": "#ff5d9e",
+      "primaryColor": "#ffa6cb",
+      "accentColor": "#f43f5e",
+      "particleColor": "#ff9ec4"
+    },
+    {
+      "id": "labrador",
+      "label": "拉布拉多",
+      "emoji": "🐶",
+      "skin": "labrador",
+      "color": "#d97706",
+      "primaryColor": "#f5c77e",
+      "accentColor": "#ef4444",
+      "particleColor": "#fcd34d"
+    },
+    {
+      "id": "mario",
+      "label": "超级玛丽",
+      "emoji": "🍄",
+      "skin": "mario",
+      "color": "#dc2626",
+      "primaryColor": "#ef4444",
+      "accentColor": "#2563eb",
+      "particleColor": "#ef4444"
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "easy",
+      "label": "简单",
+      "emoji": "🌱",
+      "desc": "轻松慢速",
+      "color": "#22c55e",
+      "baseSpeed": 245,
+      "maxSpeed": 450,
+      "accel": 4.2,
+      "gravity": 2150,
+      "fastDropGravity": 5400,
+      "jumpVelocity": -840,
+      "minGapFactor": 1.05,
+      "extraGap": 260,
+      "birdUnlockScore": 260,
+      "birdChance": 0.18
+    },
+    {
+      "id": "hard",
+      "label": "困难",
+      "emoji": "🔥",
+      "desc": "经典节奏",
+      "color": "#f59e0b",
+      "baseSpeed": 360,
+      "maxSpeed": 680,
+      "accel": 8.5,
+      "gravity": 2400,
+      "fastDropGravity": 6000,
+      "jumpVelocity": -870,
+      "minGapFactor": 0.74,
+      "extraGap": 220,
+      "birdUnlockScore": 140,
+      "birdChance": 0.28
+    },
+    {
+      "id": "nightmare",
+      "label": "噩梦",
+      "emoji": "💀",
+      "desc": "极速狂飙",
+      "color": "#ef4444",
+      "baseSpeed": 495,
+      "maxSpeed": 960,
+      "accel": 14.5,
+      "gravity": 2680,
+      "fastDropGravity": 6800,
+      "jumpVelocity": -905,
+      "minGapFactor": 0.56,
+      "extraGap": 185,
+      "birdUnlockScore": 70,
+      "birdChance": 0.36
+    }
+  ],
+  "dayNightScoreStep": 500
+}

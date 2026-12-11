@@ -235,6 +235,19 @@
     var lastTime = 0;
     var destroyed = false;
 
+    // 应用后台 config.json 配置
+    var cfg = (sdk && sdk.config) || {};
+    if (Array.isArray(cfg.modes) && cfg.modes.length > 0) {
+      MODES = cfg.modes.map(function (m, i) {
+        return Object.assign({
+          id: 'mode_' + i, label: '模式' + (i + 1), emoji: '🐍', desc: '',
+          color: '#4ade80', bgTint: 'rgba(74, 222, 128, 0.18)',
+          wrapWall: false, obstacles: false, baseStepMs: 140, minStepMs: 80
+        }, m, { bgTint: m.bgTint || 'rgba(74, 222, 128, 0.18)' });
+      });
+    }
+    var scoreCfg = Object.assign({ applePoints: 10, berryPoints: 20, starPoints: 50, starDurationSec: 6.5 }, cfg.scoring || {});
+
     var savedMode = sdk.storage.get('mode', 'casual');
     var modeIndex = 0;
     for (var mi = 0; mi < MODES.length; mi++) {
@@ -319,7 +332,7 @@
         x: pos.x,
         y: pos.y,
         kind: isBerry ? 'berry' : 'apple',
-        points: isBerry ? 20 : 10
+        points: isBerry ? scoreCfg.berryPoints : scoreCfg.applePoints
       };
     }
 
@@ -331,9 +344,9 @@
           x: pos.x,
           y: pos.y,
           kind: 'star',
-          points: 50,
-          ttl: 6.5,
-          maxTtl: 6.5
+          points: scoreCfg.starPoints,
+          ttl: scoreCfg.starDurationSec,
+          maxTtl: scoreCfg.starDurationSec
         };
       }
     }

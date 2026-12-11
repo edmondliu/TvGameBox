@@ -14,6 +14,8 @@ android/.idea/
 *.keystore
 *.jks
 
-# Node / Logs
+# Node / Logs / Runtime Data
 node_modules/
 *.log
+server/data/stats.json
+server/data/logs.json

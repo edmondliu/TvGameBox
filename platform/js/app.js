@@ -250,7 +250,10 @@
         lobbyScreen.classList.remove('active');
         gameScreen.classList.add('active');
 
-        var sdk = global.TvGameSDK.createInstanceAPI(g.id);
+        var sdk = global.TvGameSDK.createInstanceAPI(g.id, g._config || {});
+        if (global.TvAnalytics) {
+          global.TvAnalytics.startSession(g.id, g.name, g.icon);
+        }
         currentGameInstance = impl.create(gameStage, sdk);
         currentGameInstance.start();
       })
@@ -264,6 +267,9 @@
   function exitGameToLobby() {
     if (activeView !== 'game') return;
     global.TvAudio.playBack();
+    if (global.TvAnalytics) {
+      global.TvAnalytics.endSession(false);
+    }
 
     if (currentGameInstance && typeof currentGameInstance.stop === 'function') {
       currentGameInstance.stop();
@@ -365,6 +371,8 @@
 
   if (global.TvNativeBridge) {
     inputModeBadge.textContent = '📺 电视遥控器模式';
+    var adminBtn = document.getElementById('admin-link-btn');
+    if (adminBtn) adminBtn.style.display = 'none';
   }
 
   // 支持通过 URL 参数 ?catalog=... 指定远端/后台游戏目录地址

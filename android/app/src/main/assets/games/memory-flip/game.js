@@ -202,6 +202,18 @@
     var lastTime = 0;
     var destroyed = false;
 
+    // 应用后台 config.json 配置
+    var cfg = (sdk && sdk.config) || {};
+    if (Array.isArray(cfg.modes) && cfg.modes.length > 0) {
+      MODES = cfg.modes.map(function (m, i) {
+        return Object.assign({
+          id: 'mode_' + i, label: '棋盘' + (i + 1), emoji: '🃏', desc: '',
+          rows: 3, cols: 4, color: '#38bdf8', bgTint: 'rgba(56, 189, 248, 0.18)', parMoves: 12
+        }, m, { bgTint: m.bgTint || 'rgba(56, 189, 248, 0.18)' });
+      });
+    }
+    var scoreCfg = Object.assign({ matchBasePoints: 100, comboBonusStep: 50, mismatchDelaySec: 0.72 }, cfg.scoring || {});
+
     var savedMode = sdk.storage.get('mode', 'easy');
     var modeIndex = 0;
     for (var mi = 0; mi < MODES.length; mi++) {
@@ -371,7 +383,7 @@
         combo += 1;
         if (combo > maxCombo) maxCombo = combo;
 
-        var gained = 100 + (combo - 1) * 50;
+        var gained = scoreCfg.matchBasePoints + (combo - 1) * scoreCfg.comboBonusStep;
         score += gained;
         sdk.audio.playMilestone();
 
@@ -414,7 +426,7 @@
         combo = 0;
         c1.shakeTimer = 0.28;
         c2.shakeTimer = 0.28;
-        mismatchTimer = 0.72;
+        mismatchTimer = scoreCfg.mismatchDelaySec;
         sdk.audio.playBack();
       }
     }

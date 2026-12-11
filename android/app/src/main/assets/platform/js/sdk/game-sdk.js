@@ -33,10 +33,11 @@
       return !!registeredGames[gameId];
     },
 
-    createInstanceAPI: function (gameId) {
+    createInstanceAPI: function (gameId, gameConfig) {
       var nsPrefix = 'game_' + gameId + '_';
       return {
         gameId: gameId,
+        config: gameConfig || {},
         audio: global.TvAudio,
         storage: {
           get: function (key, defaultVal) {
