@@ -1,0 +1,26 @@
+{
+  "id": "sentence-magic",
+  "name": "造句大冒险",
+  "subtitle": "选故事书 · 8 关连贯剧情逐关解锁",
+  "version": "2.2.0",
+  "author": "TvGameBox",
+  "icon": "📖",
+  "playable": true,
+  "enabled": true,
+  "entry": "game.js",
+  "theme": {
+    "accent": "#ff5d9e"
+  },
+  "tags": [
+    "互动绘本",
+    "选故事书",
+    "8关逐关解锁",
+    "情感语音认字"
+  ],
+  "description": "先挑一本故事书（首部《小狗的一天》含 8 个从早到晚的连贯关卡，通关一关解锁下一关）！每关先听有情感的语音讲故事、看动画演剧情，再从三张纯汉字大卡中做出选择——选对推动剧情，选错也有超搞笑互动彩蛋！",
+  "controls": [
+    { "keys": "↑↓←→", "label": "选故事 / 选关卡 / 选字卡" },
+    { "keys": "OK / 空格", "label": "确认 / 重听语音" },
+    { "keys": "返回 / Esc", "label": "返回上一级 / 大厅" }
+  ]
+}

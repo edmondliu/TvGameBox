@@ -9,22 +9,28 @@
       "order": 1
     },
     {
+      "id": "sentence-magic",
+      "path": "sentence-magic",
+      "enabled": true,
+      "order": 2
+    },
+    {
       "id": "gem-tetris",
       "path": "gem-tetris",
       "enabled": true,
-      "order": 2
+      "order": 3
     },
     {
       "id": "snake-tv",
       "path": "snake-tv",
       "enabled": true,
-      "order": 3
+      "order": 4
     },
     {
       "id": "memory-flip",
       "path": "memory-flip",
       "enabled": true,
-      "order": 4
+      "order": 5
     }
   ]
 }
