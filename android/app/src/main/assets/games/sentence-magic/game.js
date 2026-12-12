@@ -9,9 +9,36 @@
   var WORLD_W = 960;
   var WORLD_H = 540;
 
-  /* ==================== 有情感的中文语音引擎 ==================== */
+  /* ==================== 有情感的中文语音引擎（离线 MP3 优先 + TTS 兜底） ==================== */
+  var AUDIO_BASE_URL = '../games/sentence-magic/audio/';
   var voiceTimer = null;
   var voiceRunId = 0;
+  var voiceAudio = null;
+  var voiceMap = null;
+  var voiceMapPromise = null;
+
+  function loadVoiceMap() {
+    if (voiceMap) return Promise.resolve(voiceMap);
+    if (voiceMapPromise) return voiceMapPromise;
+    if (typeof global.fetch !== 'function') {
+      voiceMap = {};
+      return Promise.resolve(voiceMap);
+    }
+    voiceMapPromise = global.fetch(AUDIO_BASE_URL + 'voice-map.json')
+      .then(function (res) { return res.ok ? res.json() : {}; })
+      .then(function (data) {
+        voiceMap = data || {};
+        return voiceMap;
+      })
+      .catch(function () {
+        voiceMap = {};
+        return voiceMap;
+      });
+    return voiceMapPromise;
+  }
+
+  // 提前预加载语音索引表
+  loadVoiceMap();
 
   function pickBestZhVoice() {
     try {
@@ -37,15 +64,19 @@
   function stopVoice() {
     voiceRunId += 1;
     if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+    if (voiceAudio) {
+      try {
+        voiceAudio.onended = null;
+        voiceAudio.onerror = null;
+        voiceAudio.pause();
+        voiceAudio.currentTime = 0;
+      } catch (e) {}
+    }
     try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
   }
 
-  function speakExpressive(segments, enabled, onDone) {
-    stopVoice();
-    var myRun = voiceRunId;
-    var list = Array.isArray(segments) ? segments : [];
-
-    if (!enabled || list.length === 0 || !global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
+  function speakViaWebSpeech(list, myRun, onDone) {
+    if (!global.speechSynthesis || typeof global.SpeechSynthesisUtterance !== 'function') {
       voiceTimer = setTimeout(function () {
         if (myRun === voiceRunId && onDone) onDone();
       }, 1450);
@@ -83,6 +114,69 @@
       }
     }
     playNext();
+  }
+
+  function speakExpressive(segments, enabled, onDone) {
+    stopVoice();
+    var myRun = voiceRunId;
+    var list = Array.isArray(segments) ? segments : [];
+    var isMuted = global.TvAudio && typeof global.TvAudio.isMuted === 'function' && global.TvAudio.isMuted();
+
+    if (!enabled || isMuted || list.length === 0) {
+      voiceTimer = setTimeout(function () {
+        if (myRun === voiceRunId && onDone) onDone();
+      }, 1450);
+      return;
+    }
+
+    var fullText = list.map(function (s) { return s && s.text ? s.text : ''; }).join('').trim();
+
+    loadVoiceMap().then(function (map) {
+      if (myRun !== voiceRunId) return;
+      var fname = map && fullText ? map[fullText] : null;
+      if (!fname || typeof global.Audio !== 'function') {
+        speakViaWebSpeech(list, myRun, onDone);
+        return;
+      }
+
+      var finished = false;
+      function finishAudio() {
+        if (finished || myRun !== voiceRunId) return;
+        finished = true;
+        if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+        voiceTimer = setTimeout(function () {
+          if (myRun === voiceRunId && onDone) onDone();
+        }, 160);
+      }
+
+      try {
+        if (!voiceAudio) {
+          voiceAudio = new global.Audio();
+        }
+        voiceAudio.onended = finishAudio;
+        voiceAudio.onerror = function () {
+          if (finished || myRun !== voiceRunId) return;
+          finished = true;
+          if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+          speakViaWebSpeech(list, myRun, onDone);
+        };
+        voiceAudio.src = AUDIO_BASE_URL + fname;
+        voiceAudio.load();
+        var playPromise = voiceAudio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {
+            if (finished || myRun !== voiceRunId) return;
+            finished = true;
+            if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+            speakViaWebSpeech(list, myRun, onDone);
+          });
+        }
+        // 安全兜底超时，防止个别老 WebView 漏触发 onended 导致卡在 narrating
+        voiceTimer = setTimeout(finishAudio, Math.max(4500, fullText.length * 450 + 2500));
+      } catch (e) {
+        speakViaWebSpeech(list, myRun, onDone);
+      }
+    });
   }
 
   function playCheerChirp(audioApi) {
