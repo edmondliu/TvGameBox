@@ -44,7 +44,7 @@
 3. 准备安装包 APK（二选一，优先使用已有的或本地最新编译）：
    - 如果当前工作区有 TvGameBox 源码且本机具备 Gradle / Android SDK：先运行 `bash scripts/sync-to-android.sh`，再进入 `android/` 执行 `gradle assembleDebug` 生成 `android/app/build/outputs/apk/debug/app-debug.apk`；
    - 如果本机没有 Android 编译环境：检查下载目录或当前目录是否已有 TvGameBox APK，或从 https://github.com/edmondliu/TvGameBox 的 Releases / Actions 产物获取最新 APK（如无法自动下载请给我直达链接并等待我放到本地路径）。
-4. 执行 `adb -s 192.168.1.100:5555 install -r <APK路径>` 将 TvGameBox 安装到电视。
+4. 执行 `adb -s 192.168.1.100:5555 install -r <APK路径>` 将 TvGameBox 安装到电视（若为 TCL / 雷鸟电视且报错 `install_switch_flag: 0` / `install apk has be disabled from pm by system default!`，改按本文档「第六步：TCL / 雷鸟电视专用安装方案」通过多屏互动 6553 端口推送安装）。
 5. 安装成功后，执行 `adb -s 192.168.1.100:5555 shell am start -n com.tvgamebox.app/.MainActivity` 直接在电视上打开 TvGameBox，并向我汇报安装结果。
 ```
 
@@ -67,6 +67,7 @@
    - 若无本地编译环境：使用我本地刚下载的新版 APK，或指引我从 https://github.com/edmondliu/TvGameBox 的 Actions / Releases 下载最新 APK。
 3. 执行覆盖更新命令：
    - `adb -s 192.168.1.100:5555 install -r <新版APK路径>`
+   - 如果为 TCL / 雷鸟电视且报错 `install_switch_flag: 0`（固件禁止 `pm install`），请改按 `docs/install.md` 中的「第六步：TCL / 雷鸟电视专用安装方案（多屏互动 6553 端口推送）」推送新版 APK 的公网 HTTPS 下载直链覆盖安装（同样保留数据）。
    - 如果遇到 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`（签名不一致，例如 Debug 版切换 Release 版），先提醒我卸载会清空最高分，经我明确同意后再卸载重装。
 4. 更新完成后，重启电视上的应用：
    - `adb -s 192.168.1.100:5555 shell am force-stop com.tvgamebox.app`
@@ -108,14 +109,118 @@ adb -s 192.168.1.100:5555 shell am start -n com.tvgamebox.app/.MainActivity
 
 ---
 
+## 第六步：TCL / 雷鸟电视专用安装方案（多屏互动 6553 端口推送）
+
+部分 **TCL / 雷鸟** 电视（如 `tcl_m7642` 等 Android 9 / TVOS 固件）在系统层（`services.jar`）默认锁死了所有命令行安装入口，即使已开启 ADB 调试并授权，执行 `adb install` / `pm install` 仍会报错：
+
+```text
+Get install_switch_flag: 0
+install apk has be disabled from pm by system default!
+```
+
+由于非 root 设备受 SELinux 限制，普通 ADB shell 无法修改 `persist.tcl.debug.installapk`，此时可改用电视自带系统服务 **「多屏互动」（`com.tcl.MultiScreenInteraction_TV`）** 监听的 **TCP `6553` 端口**，由电视本机向自身发送推送安装指令（无需打开手机 App，仅需用遥控器在电视屏幕点击「同意」）。
+
+> ⚠️ **注意**：后续在这类 TCL 固件上升级新版本时，`adb install -r` 同样会被拦截，需继续使用本方案（或手机端 TCL 多屏互动 / U 盘）。
+
+### 1. 确认电视端多屏互动 6553 端口可用
+
+将下方 `<TV_IP>` 替换为电视实际局域网 IP（例如 `192.168.0.110`）：
+
+```bash
+adb -s <TV_IP>:5555 shell \
+  '( printf "\000\000\000\011159>>1>>0"; sleep 4 ) | timeout 6 toybox nc <TV_IP> 6553'
+```
+
+若返回 `159>>...`（包含机型与多屏互动版本号），说明协议可用。
+
+### 2. 在电脑端生成协议数据包
+
+每条消息格式为 **4 字节大端长度 + UTF-8 文本**（字段用 `>>` 分隔）。将 `url` 替换为目标版本的 GitHub Release 公网 HTTPS 直链（实测电视端不支持 `adb reverse` 的 `127.0.0.1` 本地地址）：
+
+```python
+import struct, hashlib
+
+url = "https://github.com/edmondliu/TvGameBox/releases/download/v1.3.0/TvGameBox-Android-TV-v1.3.0.apk"
+parts = [
+    "223", "INSTALL", "com.tvgamebox.app", "TvGameBox", url,
+    "2",   # source=2（第三方/本地 APK，跳过应用商店校验并弹出确认框）
+    "3",   # versionCode
+    "20",  # 预估大小 (MB)
+    "", "", "",
+    hashlib.md5(url.encode()).hexdigest(),
+]
+msg = ">>".join(parts)
+
+def frame(s: str) -> bytes:
+    b = s.encode("utf-8")
+    return struct.pack(">i", len(b)) + b
+
+open("/tmp/tcast_init.bin", "wb").write(frame("159>>1>>0") + frame(msg))
+open("/tmp/tcast_beat.bin", "wb").write(frame("150>>"))
+```
+
+### 3. 准备电视端长连接与心跳脚本
+
+本地创建 `/tmp/tcast.sh`（将 `<TV_IP>` 替换为电视实际 IP；通过 FIFO 保持连接不断开，每 4 秒发送一次 `150>>` 心跳防止会话超时被丢弃）：
+
+```sh
+#!/system/bin/sh
+F=/data/local/tmp/tcast_fifo
+O=/data/local/tmp/tcast_out
+E=/data/local/tmp/tcast_err
+rm -f "$F" "$O" "$E"
+toybox mkfifo "$F"
+( toybox nc <TV_IP> 6553 < "$F" > "$O" 2> "$E" ) &
+NCPID=$!
+exec 3>"$F"
+cat /data/local/tmp/tcast_init.bin >&3
+i=0
+while [ $i -lt 45 ]; do
+  sleep 4
+  cat /data/local/tmp/tcast_beat.bin >&3
+  i=$(( i + 1 ))
+done
+exec 3>&-
+kill $NCPID 2>/dev/null
+```
+
+### 4. 推送并执行，在电视上点「同意」
+
+```bash
+adb -s <TV_IP>:5555 push /tmp/tcast_init.bin /data/local/tmp/tcast_init.bin
+adb -s <TV_IP>:5555 push /tmp/tcast_beat.bin /data/local/tmp/tcast_beat.bin
+adb -s <TV_IP>:5555 push /tmp/tcast.sh /data/local/tmp/tcast.sh
+adb -s <TV_IP>:5555 shell 'setsid /data/local/tmp/tcast.sh >/dev/null 2>&1 </dev/null &'
+```
+
+此时电视屏幕会弹出多屏互动的安装确认提示，用遥控器选中 **「同意」** 并按确认键。
+
+### 5. 查看安装进度、启动并清理临时文件
+
+```bash
+# 查看进度（stage: 1=下载中, 2=下载/安装失败, 3=安装中, 5=安装完成）
+adb -s <TV_IP>:5555 shell 'strings /data/local/tmp/tcast_out | grep 223'
+
+# 验证已安装并直接启动 TvGameBox
+adb -s <TV_IP>:5555 shell pm list packages com.tvgamebox.app
+adb -s <TV_IP>:5555 shell am start -n com.tvgamebox.app/.MainActivity
+
+# 清理电视端临时文件
+adb -s <TV_IP>:5555 shell 'rm -f /data/local/tmp/tcast*'
+```
+
+---
+
 ## ❓ 常见问题排查
 
-1. **`adb devices` 显示 `unauthorized`（未授权）**
+1. **`adb install` 报错 `Get install_switch_flag: 0` / `install apk has be disabled from pm by system default!`**
+   * 这是 **TCL / 雷鸟** 电视固件默认禁止命令行安装导致，请直接按上方 **第六步：TCL / 雷鸟电视专用安装方案（多屏互动 6553 端口推送）** 安装，或使用手机端 TCL 多屏互动 / U 盘安装。
+2. **`adb devices` 显示 `unauthorized`（未授权）**
    * 首次无线连接时，电视屏幕会弹出「是否允许 USB / 网络调试」确认框，请用遥控器勾选 **一律允许** 并点确定；若没弹窗，在电视上关闭再重新打开一次「ADB 调试」开关，再重新执行 `adb connect <IP>:5555`。
-2. **`adb connect` 提示 `Connection refused` / 超时**
+3. **`adb connect` 提示 `Connection refused` / 超时**
    * 确认电脑和电视在**同一个局域网 / Wi-Fi**（不要一个连 5G 主路由、一个连访客网络）；
    * 确认电视上的 **ADB 调试 / 网络调试** 开关确实处于开启状态；部分电视重启后会自动关闭 ADB，需要重新打开。
-3. **更新时报错 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`**
+4. **更新时报错 `INSTALL_FAILED_UPDATE_INCOMPATIBLE`**
    * 说明新旧 APK 签名不同（例如此前装的是 GitHub Actions 编译的 Debug 包，现在换成自己本机编译或 Release 签名包）。建议始终从**同一构建来源**更新；若确实需要切换来源，先执行 `adb uninstall com.tvgamebox.app` 再安装（注意：卸载会清空本地最高分）。
-4. **装好后在电视桌面找不到图标？**
+5. **装好后在电视桌面找不到图标？**
    * TvGameBox 已同时声明 `LEANBACK_LAUNCHER`（Android TV 桌面）和 `LAUNCHER`（普通安卓桌面），通常在「我的应用 / 全部应用」最后一项。也可以直接用 `adb shell am start -n com.tvgamebox.app/.MainActivity` 一键唤起。
