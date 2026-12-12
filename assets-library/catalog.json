@@ -1,0 +1,62 @@
+{
+  "style": "Studio Ghibli meets soft Chinese watercolor/gouache children picture book",
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "-15%",
+    "pitch": "+2Hz"
+  },
+  "scenes": {
+    "field_stump": {
+      "path": "scenes/field_stump.jpg",
+      "tags": [
+        "田野",
+        "树桩",
+        "农舍",
+        "守株待兔"
+      ]
+    },
+    "field_weeds": {
+      "path": "scenes/field_weeds.jpg",
+      "tags": [
+        "荒芜",
+        "杂草",
+        "守株待兔"
+      ]
+    },
+    "field_harvest": {
+      "path": "scenes/field_harvest.jpg",
+      "tags": [
+        "丰收",
+        "金黄田野",
+        "守株待兔"
+      ]
+    }
+  },
+  "characters": {
+    "farmer": {
+      "idle": "characters/farmer/idle.png",
+      "happy_hold_rabbit": "characters/farmer/happy_hold_rabbit.png",
+      "sitting_wait": "characters/farmer/sitting_wait.png",
+      "sad_sigh": "characters/farmer/sad_sigh.png"
+    },
+    "rabbit": {
+      "run": "characters/rabbit/run.png",
+      "dizzy": "characters/rabbit/dizzy.png"
+    }
+  },
+  "cards": {
+    "river": {
+      "label": "小河",
+      "path": "cards/river.jpg"
+    },
+    "stump": {
+      "label": "大树桩",
+      "path": "cards/stump.jpg"
+    },
+    "cottage": {
+      "label": "小木屋",
+      "path": "cards/cottage.jpg"
+    }
+  }
+}

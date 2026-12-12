@@ -11,11 +11,33 @@
 
   /* ==================== 有情感的中文语音引擎（离线 MP3 优先 + TTS 兜底） ==================== */
   var AUDIO_BASE_URL = '../games/sentence-magic/audio/';
+  var SZDT_ASSET_URL = '../games/sentence-magic/assets/szdt/';
   var voiceTimer = null;
   var voiceRunId = 0;
   var voiceAudio = null;
+  var wordAudio = null;
   var voiceMap = null;
   var voiceMapPromise = null;
+
+  var szdtImgs = {};
+  (function preloadSzdtImages() {
+    var files = {
+      field_stump: 'field_stump.jpg',
+      field_weeds: 'field_weeds.jpg',
+      field_harvest: 'field_harvest.jpg',
+      farmer_idle: 'farmer_idle.png',
+      farmer_happy: 'farmer_happy.png',
+      farmer_wait: 'farmer_wait.png',
+      farmer_sad: 'farmer_sad.png',
+      rabbit_run: 'rabbit_run.png',
+      rabbit_dizzy: 'rabbit_dizzy.png'
+    };
+    Object.keys(files).forEach(function (k) {
+      var img = new global.Image();
+      img.src = SZDT_ASSET_URL + files[k];
+      szdtImgs[k] = img;
+    });
+  })();
 
   function loadVoiceMap() {
     if (voiceMap) return Promise.resolve(voiceMap);
@@ -72,7 +94,45 @@
         voiceAudio.currentTime = 0;
       } catch (e) {}
     }
+    if (wordAudio) {
+      try {
+        wordAudio.pause();
+        wordAudio.currentTime = 0;
+      } catch (e) {}
+    }
     try { if (global.speechSynthesis) global.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function speakCardWord(wordText, enabled) {
+    if (!enabled || !wordText) return;
+    var isMuted = global.TvAudio && typeof global.TvAudio.isMuted === 'function' && global.TvAudio.isMuted();
+    if (isMuted) return;
+    var clean = String(wordText).trim();
+    if (!clean) return;
+    loadVoiceMap().then(function (map) {
+      var fname = map && map[clean] ? map[clean] : null;
+      if (fname && typeof global.Audio === 'function') {
+        try {
+          if (voiceAudio && !voiceAudio.paused) voiceAudio.pause();
+          if (!wordAudio) wordAudio = new global.Audio();
+          wordAudio.pause();
+          wordAudio.currentTime = 0;
+          wordAudio.src = AUDIO_BASE_URL + fname;
+          wordAudio.load();
+          var p = wordAudio.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (e) {}
+      } else if (global.speechSynthesis && typeof global.SpeechSynthesisUtterance === 'function') {
+        try {
+          global.speechSynthesis.cancel();
+          var u = new global.SpeechSynthesisUtterance(clean);
+          u.lang = 'zh-CN';
+          u.rate = 0.88;
+          u.pitch = 1.1;
+          global.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    });
   }
 
   function speakViaWebSpeech(list, myRun, onDone) {
@@ -629,6 +689,160 @@
       sdk.storage.setHighScore('', Math.max(prev, idx + 1) * 100);
     }
 
+    // 守株待兔绘本场景状态
+    var szdt = {
+      farmerX: 250,
+      farmerTargetX: 250,
+      farmerPose: 'farmer_idle',
+      farmerJump: 0,
+      rabbitX: -120,
+      rabbitTargetX: -120,
+      rabbitPose: 'rabbit_run',
+      rabbitVisible: false,
+      shakeTimer: 0,
+      dizzyStars: false,
+      motes: []
+    };
+    for (var mi = 0; mi < 22; mi++) {
+      szdt.motes.push({
+        x: Math.random() * WORLD_W,
+        y: Math.random() * WORLD_H,
+        r: 1.8 + Math.random() * 2.8,
+        vx: 14 + Math.random() * 22,
+        vy: -6 + Math.random() * 14,
+        a: 0.25 + Math.random() * 0.45,
+        p: Math.random() * Math.PI * 2
+      });
+    }
+
+    function isSzdtScene(sceneType) {
+      return typeof sceneType === 'string' && sceneType.indexOf('szdt_') === 0;
+    }
+
+    function drawSzdtStar(c, x, y, r, rot, color, alpha) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.globalAlpha = alpha;
+      c.fillStyle = color;
+      c.beginPath();
+      for (var si = 0; si < 5; si++) {
+        var a1 = (si * 72 - 90) * Math.PI / 180;
+        var a2 = ((si * 72 + 36) - 90) * Math.PI / 180;
+        if (si === 0) c.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        else c.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+        c.lineTo(Math.cos(a2) * (r * 0.45), Math.sin(a2) * (r * 0.45));
+      }
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+
+    function renderSzdtScene(lv) {
+      var t = lv.sceneType;
+      var bgKey = 'field_stump';
+      if (t === 'szdt_weeds') bgKey = 'field_weeds';
+      else if (t === 'szdt_harvest') bgKey = 'field_harvest';
+
+      var shakeX = szdt.shakeTimer > 0 ? Math.sin(szdt.shakeTimer * 55) * 9 * (szdt.shakeTimer / 0.45) : 0;
+      var shakeY = szdt.shakeTimer > 0 ? Math.cos(szdt.shakeTimer * 48) * 5 * (szdt.shakeTimer / 0.45) : 0;
+
+      ctx.save();
+      ctx.translate(shakeX, shakeY);
+
+      // 1. 绘本底图（柔和 Ken Burns 呼吸感）
+      var bgImg = szdtImgs[bgKey];
+      var zoom = 1.02 + Math.sin(elapsedSec * 0.35) * 0.018;
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        var bw = WORLD_W * zoom;
+        var bh = WORLD_H * zoom;
+        ctx.drawImage(bgImg, (WORLD_W - bw) / 2, (WORLD_H - bh) / 2, bw, bh);
+      } else {
+        renderDaySkyAndMeadow();
+      }
+
+      // 2. 阳光氛围光晕（晴天与丰收关更温暖）
+      if (t !== 'szdt_weeds') {
+        var rg = ctx.createRadialGradient(WORLD_W * 0.86, WORLD_H * 0.1, 10, WORLD_W * 0.86, WORLD_H * 0.1, 420);
+        var sunA = 0.22 + 0.08 * Math.sin(elapsedSec * 1.4);
+        rg.addColorStop(0, 'rgba(255, 246, 198, ' + sunA + ')');
+        rg.addColorStop(1, 'rgba(255, 246, 198, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      }
+
+      // 3. 农夫多姿态透明图
+      var fImg = szdtImgs[szdt.farmerPose];
+      if (fImg && fImg.complete && fImg.naturalWidth > 0) {
+        var isWait = (szdt.farmerPose === 'farmer_wait');
+        var fTargetH = isWait ? 195 : 242;
+        var fW = fTargetH * (fImg.naturalWidth / fImg.naturalHeight);
+        var walkBob = Math.abs(szdt.farmerTargetX - szdt.farmerX) > 4 ? Math.abs(Math.sin(elapsedSec * 12)) * 12 : 0;
+        var breathBob = Math.sin(elapsedSec * 2.5) * 3;
+        var cheerBob = szdt.farmerJump > 0 ? Math.sin(szdt.farmerJump * Math.PI * 3) * 18 : 0;
+        var fx = szdt.farmerX - fW / 2;
+        var fy = (isWait ? 445 : 448) - fTargetH - walkBob - breathBob - Math.abs(cheerBob);
+
+        // 柔和地面阴影
+        ctx.save();
+        ctx.fillStyle = 'rgba(48, 34, 15, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(szdt.farmerX, 444, fW * 0.36, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.drawImage(fImg, fx, fy, fW, fTargetH);
+      }
+
+      // 4. 小白兔多姿态透明图
+      if (szdt.rabbitVisible) {
+        var rImg = szdtImgs[szdt.rabbitPose];
+        if (rImg && rImg.complete && rImg.naturalWidth > 0) {
+          var isDizzy = (szdt.rabbitPose === 'rabbit_dizzy');
+          var rH = isDizzy ? 132 : 112;
+          var rW = rH * (rImg.naturalWidth / rImg.naturalHeight);
+          var hopY = (!isDizzy && Math.abs(szdt.rabbitTargetX - szdt.rabbitX) > 6) ? Math.abs(Math.sin(elapsedSec * 15)) * 28 : 0;
+          var sway = isDizzy ? Math.sin(elapsedSec * 3.5) * 0.06 : 0;
+          var rx = szdt.rabbitX;
+          var ry = (isDizzy ? 438 : 426) - hopY;
+
+          ctx.save();
+          ctx.fillStyle = 'rgba(48, 34, 15, 0.24)';
+          ctx.beginPath();
+          ctx.ellipse(rx, 434, rW * 0.34, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.translate(rx, ry);
+          ctx.rotate(sway);
+          ctx.drawImage(rImg, -rW / 2, -rH, rW, rH);
+          ctx.restore();
+        }
+      }
+
+      // 5. 晕眩旋转星环
+      if (szdt.dizzyStars && szdt.rabbitVisible) {
+        for (var ds = 0; ds < 3; ds++) {
+          var ang = elapsedSec * 3.4 + ds * (Math.PI * 2 / 3);
+          var sx = szdt.rabbitX + Math.cos(ang) * 38;
+          var sy = 304 + Math.sin(ang) * 11;
+          drawSzdtStar(ctx, sx, sy, 8.5, elapsedSec * 3 + ds, '#fde047', 0.95);
+        }
+      }
+
+      // 6. 漂浮金色光斑/蒲公英
+      for (var mi2 = 0; mi2 < szdt.motes.length; mi2++) {
+        var mt = szdt.motes[mi2];
+        ctx.save();
+        ctx.globalAlpha = mt.a * (0.65 + 0.35 * Math.sin(elapsedSec * 1.8 + mt.p));
+        ctx.fillStyle = t === 'szdt_harvest' ? '#fde047' : '#fff9d6';
+        ctx.beginPath();
+        ctx.arc(mt.x, mt.y, mt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
     // 动画实体
     var dog = { x: 80, y: 318, targetX: 280, pose: 'walk', facing: 1 };
     var bird = { x: -40, y: 120, targetX: 380, targetY: 165, facing: 1, carryingKey: false, funnyMode: '' };
@@ -786,6 +1000,44 @@
         dog.x = 230; dog.facing = 1; dog.pose = 'happy';
         bird.x = 360; bird.y = 185; bird.facing = 1;
         rabbit.x = 540; rabbit.pose = 'hop';
+      } else if (isSzdtScene(t)) {
+        szdt.shakeTimer = 0;
+        szdt.farmerJump = 0;
+        if (t === 'szdt_field') {
+          szdt.farmerX = idx === 0 ? 180 : 280; szdt.farmerTargetX = 280 + idx * 40;
+          szdt.farmerPose = 'farmer_idle';
+          szdt.rabbitVisible = false; szdt.dizzyStars = false;
+        } else if (t === 'szdt_bump') {
+          szdt.farmerX = 240; szdt.farmerTargetX = 240; szdt.farmerPose = 'farmer_idle';
+          if (idx === 0) {
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_run';
+            szdt.rabbitX = -60; szdt.rabbitTargetX = 430; szdt.dizzyStars = false;
+          } else if (idx === 1) {
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_run';
+            szdt.rabbitX = 430; szdt.rabbitTargetX = 620; szdt.dizzyStars = false;
+          } else {
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_dizzy';
+            szdt.rabbitX = 595; szdt.rabbitTargetX = 595; szdt.dizzyStars = true;
+          }
+        } else if (t === 'szdt_pickup') {
+          if (idx === 0) {
+            szdt.farmerX = 240; szdt.farmerTargetX = 430; szdt.farmerPose = 'farmer_idle';
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_dizzy'; szdt.rabbitX = 595; szdt.rabbitTargetX = 595; szdt.dizzyStars = true;
+          } else {
+            szdt.farmerX = 460; szdt.farmerTargetX = idx === 2 ? 320 : 460; szdt.farmerPose = 'farmer_happy';
+            szdt.rabbitVisible = false; szdt.dizzyStars = false;
+          }
+        } else if (t === 'szdt_wait') {
+          szdt.farmerX = 515; szdt.farmerTargetX = 515; szdt.farmerPose = 'farmer_wait';
+          szdt.rabbitVisible = false; szdt.dizzyStars = false;
+        } else if (t === 'szdt_weeds') {
+          szdt.farmerX = 410; szdt.farmerTargetX = 410; szdt.farmerPose = 'farmer_sad';
+          szdt.rabbitVisible = false; szdt.dizzyStars = false;
+        } else if (t === 'szdt_harvest') {
+          szdt.farmerX = idx === 0 ? 260 : 340; szdt.farmerTargetX = 340 + idx * 45;
+          szdt.farmerPose = 'farmer_idle';
+          szdt.rabbitVisible = false; szdt.dizzyStars = false;
+        }
       }
 
       speakExpressive(st.introVoice, voiceEnabled, function () {
@@ -814,6 +1066,25 @@
         spawnParticles(WORLD_W / 2, 240, '#fde047', 18);
         spawnParticles(WORLD_W / 2, 240, '#ff5d9e', 14);
         subtitleText = choice.voice.map(function (x) { return x.text; }).join('');
+
+        // 触发《守株待兔》角色即时生动反馈
+        if (isSzdtScene(lv.sceneType)) {
+          if (choice.effect === 'farmer_cheer' || choice.effect === 'level_win') {
+            szdt.farmerJump = 1.0;
+          } else if (choice.effect === 'rabbit_dash') {
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_run'; szdt.rabbitTargetX = 540;
+          } else if (choice.effect === 'rabbit_bump') {
+            szdt.shakeTimer = 0.45;
+            szdt.rabbitVisible = true; szdt.rabbitPose = 'rabbit_dizzy'; szdt.rabbitX = 595; szdt.rabbitTargetX = 595; szdt.dizzyStars = true;
+            spawnParticles(640, 340, '#fde047', 26);
+          } else if (choice.effect === 'farmer_pickup') {
+            szdt.farmerTargetX = 460; szdt.farmerPose = 'farmer_happy'; szdt.rabbitVisible = false; szdt.dizzyStars = false; szdt.farmerJump = 1.0;
+          } else if (choice.effect === 'farmer_wait') {
+            szdt.farmerPose = 'farmer_wait'; szdt.farmerTargetX = 515;
+          } else if (choice.effect === 'farmer_sigh') {
+            szdt.farmerPose = 'farmer_sad';
+          }
+        }
 
         if (stepIdx < lv.steps.length - 1) {
           phase = 'feedback';
@@ -875,11 +1146,30 @@
       if (wrongShakeTimer > 0) wrongShakeTimer = Math.max(0, wrongShakeTimer - dt);
       if (lockedShakeTimer > 0) lockedShakeTimer = Math.max(0, lockedShakeTimer - dt);
       if (comedy.timer > 0) comedy.timer = Math.max(0, comedy.timer - dt);
+      if (szdt.shakeTimer > 0) szdt.shakeTimer = Math.max(0, szdt.shakeTimer - dt);
+      if (szdt.farmerJump > 0) szdt.farmerJump = Math.max(0, szdt.farmerJump - dt * 1.1);
+
+      var lv = currentLevel();
+      if (phase !== 'story_select' && phase !== 'level_select' && lv && isSzdtScene(lv.sceneType)) {
+        var fdx = szdt.farmerTargetX - szdt.farmerX;
+        if (Math.abs(fdx) > 2) szdt.farmerX += (fdx > 0 ? 1 : -1) * Math.min(Math.abs(fdx), 165 * dt);
+        var rdx = szdt.rabbitTargetX - szdt.rabbitX;
+        if (Math.abs(rdx) > 2) szdt.rabbitX += (rdx > 0 ? 1 : -1) * Math.min(Math.abs(rdx), 340 * dt);
+        for (var um = 0; um < szdt.motes.length; um++) {
+          var mt = szdt.motes[um];
+          mt.x += mt.vx * dt;
+          mt.y += (mt.vy + Math.sin(elapsedSec * 1.4 + mt.p) * 10) * dt;
+          if (mt.x > WORLD_W + 15) mt.x = -15;
+          if (mt.y < -15) mt.y = WORLD_H + 15;
+          if (mt.y > WORLD_H + 15) mt.y = -15;
+        }
+        if (phase === 'finale' && lv.sceneType === 'szdt_harvest' && Math.random() < dt * 5) {
+          spawnParticles(140 + Math.random() * 680, 60 + Math.random() * 140, ['#fde047', '#ff5d9e', '#38bdf8', '#4ade80'][Math.floor(Math.random() * 4)], 12);
+        }
+      }
 
       var targetSlide = (phase === 'choosing') ? 1 : 0;
       cardSlide += (targetSlide - cardSlide) * Math.min(1, dt * 10);
-
-      var lv = currentLevel();
       if (phase !== 'story_select' && phase !== 'level_select' && lv) {
         var t = lv.sceneType;
 
@@ -997,10 +1287,10 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0f172a';
       ctx.font = '900 36px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('📖 造句大冒险 · 选择故事书', WORLD_W / 2, 72);
+      ctx.fillText('📖 绘本大冒险 · 选择故事书', WORLD_W / 2, 72);
       ctx.fillStyle = '#64748b';
       ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('先选一本故事书，按 OK 进入 8 关连贯大冒险！', WORLD_W / 2, 110);
+      ctx.fillText('先选一本有声绘本，按 OK 开始多关互动大冒险！', WORLD_W / 2, 110);
 
       storyCardRects = [];
       var cardW = 264, cardH = 316, gap = 28;
@@ -1037,7 +1327,24 @@
         cg.addColorStop(1, s.playable ? '#86efac' : '#e2e8f0');
         ctx.fillStyle = cg; ctx.fillRect(-cardW / 2, -cardH / 2, cardW, 180);
 
-        if (s.playable) {
+        if (s.playable && s.id === 'shou-zhu-dai-tu') {
+          var bgCov = szdtImgs.field_stump;
+          if (bgCov && bgCov.complete && bgCov.naturalWidth > 0) {
+            ctx.drawImage(bgCov, -cardW / 2 + 8, -cardH / 2 + 8, cardW - 16, 162);
+          }
+          var fCov = szdtImgs.farmer_idle;
+          if (fCov && fCov.complete && fCov.naturalWidth > 0) {
+            var fh = 108;
+            var fw = fh * (fCov.naturalWidth / fCov.naturalHeight);
+            ctx.drawImage(fCov, -88, -102, fw, fh);
+          }
+          var rCov = szdtImgs.rabbit_run;
+          if (rCov && rCov.complete && rCov.naturalWidth > 0) {
+            var rh = 52;
+            var rw = rh * (rCov.naturalWidth / rCov.naturalHeight);
+            ctx.drawImage(rCov, -18 + Math.sin(elapsedSec * 2.5) * 8, -54, rw, rh);
+          }
+        } else if (s.playable) {
           drawCottage(ctx, 56, -42, elapsedSec, false, 0.5, 0.4, false);
           drawAnimatedDog(ctx, -38, -26, 'walk', elapsedSec, 1, 0.78);
         } else {
@@ -1099,12 +1406,13 @@
       ctx.fillText('◂ 换故事', backBtnRect.x + backBtnRect.w / 2, backBtnRect.y + 21);
 
       ctx.fillStyle = '#0f172a'; ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('🐶 ' + s.title + '（共 ' + levels.length + ' 关）', WORLD_W / 2, 54);
+      ctx.fillText((s.badge || '📖') + ' ' + s.title + '（共 ' + levels.length + ' 关）', WORLD_W / 2, 54);
       ctx.fillStyle = '#64748b'; ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
       ctx.fillText('每通关一关自动解锁下一关 · ↑↓←→ 选择关卡，OK 开始', WORLD_W / 2, 92);
 
-      // 2 行 x 4 列卡片坐标
-      var cols = 4, cardW = 196, cardH = 164, gapX = 22, gapY = 26;
+      // 2 行 x 3 列（6关）或 2 行 x 4 列（8关）
+      var cols = levels.length <= 6 ? 3 : 4;
+      var cardW = cols === 3 ? 250 : 196, cardH = 164, gapX = 24, gapY = 26;
       var startX = (WORLD_W - (cols * cardW + (cols - 1) * gapX)) / 2;
       var startY = 128;
 
@@ -1114,8 +1422,8 @@
       ctx.lineWidth = 4; ctx.setLineDash([8, 8]);
       ctx.beginPath();
       ctx.moveTo(startX + cardW / 2, startY + cardH / 2);
-      ctx.lineTo(startX + 3 * (cardW + gapX) + cardW / 2, startY + cardH / 2);
-      ctx.lineTo(startX + 3 * (cardW + gapX) + cardW / 2, startY + cardH + gapY + cardH / 2);
+      ctx.lineTo(startX + (cols - 1) * (cardW + gapX) + cardW / 2, startY + cardH / 2);
+      ctx.lineTo(startX + (cols - 1) * (cardW + gapX) + cardW / 2, startY + cardH + gapY + cardH / 2);
       ctx.lineTo(startX + cardW / 2, startY + cardH + gapY + cardH / 2);
       ctx.stroke();
       ctx.restore();
@@ -1204,7 +1512,9 @@
     function renderLevelScene(lv) {
       var t = lv.sceneType;
 
-      if (t === 'morning_door') {
+      if (isSzdtScene(t)) {
+        renderSzdtScene(lv);
+      } else if (t === 'morning_door') {
         renderDaySkyAndMeadow();
         ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(120, 316, 720, 44, 22); ctx.fill();
         drawForestTree(ctx, 140, 240, 1.1, elapsedSec, 0, false, false);
@@ -1427,10 +1737,10 @@
         ctx.fillText(lv.winTitle, WORLD_W / 2, 228);
 
         ctx.fillStyle = '#16a34a'; ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(hasNext ? ('已解锁第 ' + (levelIdx + 2) + ' 关：《' + s.levels[levelIdx + 1].title + '》！') : ('恭喜通关《' + s.title + '》全部 8 关！'), WORLD_W / 2, 268);
+        ctx.fillText(hasNext ? ('已解锁第 ' + (levelIdx + 2) + ' 关：《' + s.levels[levelIdx + 1].title + '》！') : ('恭喜通关《' + s.title + '》全部 ' + s.levels.length + ' 关！'), WORLD_W / 2, 268);
 
         ctx.fillStyle = '#ff5d9e'; ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(hasNext ? '按【OK / 空格】进入下一关 ▸' : '按【OK / 空格】回到 8 关故事地图', WORLD_W / 2, 328);
+        ctx.fillText(hasNext ? '按【OK / 空格】进入下一关 ▸' : '按【OK / 空格】回到故事地图', WORLD_W / 2, 328);
         ctx.restore();
       }
     }
@@ -1562,9 +1872,10 @@
 
         if (phase === 'level_select') {
           var count = currentStory().levels.length;
+          var cols = count <= 6 ? 3 : 4;
           if (action === 'LEFT') { levelFocus = (levelFocus - 1 + count) % count; sdk.audio.playFocus(); return true; }
           if (action === 'RIGHT') { levelFocus = (levelFocus + 1) % count; sdk.audio.playFocus(); return true; }
-          if (action === 'UP' || action === 'DOWN') { levelFocus = (levelFocus + 4) % count; sdk.audio.playFocus(); return true; }
+          if (action === 'UP' || action === 'DOWN') { levelFocus = (levelFocus + cols) % count; sdk.audio.playFocus(); return true; }
           if (action === 'OK') { tryStartLevel(levelFocus); return true; }
           return false;
         }
@@ -1588,8 +1899,18 @@
         if (phase === 'choosing') {
           var st = currentStep();
           var cLen = st ? st.choices.length : 3;
-          if (action === 'LEFT') { focusChoice = (focusChoice - 1 + cLen) % cLen; sdk.audio.playFocus(); return true; }
-          if (action === 'RIGHT') { focusChoice = (focusChoice + 1) % cLen; sdk.audio.playFocus(); return true; }
+          if (action === 'LEFT') {
+            focusChoice = (focusChoice - 1 + cLen) % cLen;
+            sdk.audio.playFocus();
+            if (st && st.choices[focusChoice]) speakCardWord(st.choices[focusChoice].text, voiceEnabled);
+            return true;
+          }
+          if (action === 'RIGHT') {
+            focusChoice = (focusChoice + 1) % cLen;
+            sdk.audio.playFocus();
+            if (st && st.choices[focusChoice]) speakCardWord(st.choices[focusChoice].text, voiceEnabled);
+            return true;
+          }
           if (action === 'UP') { if (st) speakExpressive(st.introVoice, voiceEnabled); return true; }
           if (action === 'OK') { handleSelectChoice(); return true; }
         }
