@@ -30,7 +30,8 @@
       farmer_wait: 'farmer_wait.png',
       farmer_sad: 'farmer_sad.png',
       rabbit_run: 'rabbit_run.png',
-      rabbit_dizzy: 'rabbit_dizzy.png'
+      rabbit_dizzy: 'rabbit_dizzy.png',
+      dog_idle: 'dog_idle.png'
     };
     Object.keys(files).forEach(function (k) {
       var img = new global.Image();
@@ -399,6 +400,24 @@
     ctx.translate(0, hopY + (isSleep ? 12 : 0));
     if (isPush) ctx.rotate(0.16);
 
+    var dImg = szdtImgs.dog_idle;
+    if (dImg && dImg.complete && dImg.naturalWidth > 0) {
+      var dh = 108;
+      var dw = dh * (dImg.naturalWidth / dImg.naturalHeight);
+      var breath = Math.sin(t * 3) * 2.5;
+      ctx.save();
+      if (isSleep) ctx.rotate(-0.22);
+      ctx.drawImage(dImg, -dw / 2, 36 - dh - breath, dw, dh);
+      ctx.restore();
+      if (isSleep) {
+        var zOff2 = (t * 20) % 28;
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px sans-serif'; ctx.globalAlpha = 1 - zOff2 / 28;
+        ctx.fillText('Zzz', 30, -48 - zOff2);
+      }
+      ctx.restore();
+      return;
+    }
+
     var wag = Math.sin(t * (isHappy ? 18 : 10)) * 8;
     ctx.strokeStyle = '#d97706'; ctx.lineWidth = 7; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-24, 6); ctx.quadraticCurveTo(-40, -6 + wag, -34, -18 + wag); ctx.stroke();
@@ -719,6 +738,311 @@
       return typeof sceneType === 'string' && sceneType.indexOf('szdt_') === 0;
     }
 
+    function isNewStoryScene(sceneType) {
+      return typeof sceneType === 'string' && (
+        sceneType.indexOf('gt_') === 0 ||
+        sceneType.indexOf('xm_') === 0 ||
+        sceneType.indexOf('sz_') === 0
+      );
+    }
+
+    // 3本新绘本通用动画状态（龟兔赛跑 / 小马过河 / 三只小猪）
+    var storyAnim = {
+      aX: 220, aTargetX: 220, aJump: 0,
+      bX: 620, bTargetX: 620, bJump: 0,
+      blowing: 0, houseFall: 0, windPhase: 0,
+      sleeping: false, wonGlow: false
+    };
+
+    function drawStoryTurtle(c, x, y, t, scale, hasCrown) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale || 1, scale || 1);
+      var bob = Math.abs(Math.sin(t * 5)) * 3;
+      c.fillStyle = 'rgba(48, 34, 15, 0.24)';
+      c.beginPath(); c.ellipse(0, 26, 42, 10, 0, 0, Math.PI * 2); c.fill();
+      // 小腿
+      c.fillStyle = '#84cc16'; c.strokeStyle = '#3f6212'; c.lineWidth = 2.4;
+      var leg = Math.sin(t * 6) * 5;
+      c.beginPath(); c.ellipse(-20 + leg, 20, 10, 7, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(18 - leg, 20, 10, 7, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 绿龟壳
+      c.fillStyle = '#22c55e'; c.strokeStyle = '#14532d'; c.lineWidth = 3;
+      c.beginPath(); c.arc(0, 14 - bob, 36, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#4ade80';
+      c.beginPath(); c.arc(0, 6 - bob, 22, Math.PI, 0); c.closePath(); c.fill();
+      // 乌龟头
+      c.fillStyle = '#a3e635'; c.strokeStyle = '#3f6212'; c.lineWidth = 2.4;
+      c.beginPath(); c.arc(42, 4 - bob, 16, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(47, 0 - bob, 3.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(48, -1 - bob, 1.2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#3f6212'; c.lineWidth = 2;
+      c.beginPath(); c.arc(46, 6 - bob, 5, 0.1, Math.PI - 0.3); c.stroke();
+      if (hasCrown) {
+        c.fillStyle = '#fde047'; c.strokeStyle = '#b45309'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(31, -11 - bob); c.lineTo(35, -24 - bob); c.lineTo(42, -16 - bob); c.lineTo(49, -24 - bob); c.lineTo(53, -11 - bob); c.closePath(); c.fill(); c.stroke();
+      }
+      c.restore();
+    }
+
+    function drawStoryHorse(c, x, y, t, scale, carrySack) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale || 1, scale || 1);
+      var bob = Math.abs(Math.sin(t * 7)) * 5;
+      c.fillStyle = 'rgba(48, 34, 15, 0.24)';
+      c.beginPath(); c.ellipse(0, 52, 46, 11, 0, 0, Math.PI * 2); c.fill();
+      // 四条腿
+      c.strokeStyle = '#78350f'; c.lineWidth = 9; c.lineCap = 'round';
+      var sw = Math.sin(t * 7) * 8;
+      c.beginPath(); c.moveTo(-24, 14 - bob); c.lineTo(-28 + sw, 48); c.stroke();
+      c.beginPath(); c.moveTo(-10, 14 - bob); c.lineTo(-10 - sw, 48); c.stroke();
+      c.beginPath(); c.moveTo(16, 14 - bob); c.lineTo(14 + sw, 48); c.stroke();
+      c.beginPath(); c.moveTo(28, 14 - bob); c.lineTo(30 - sw, 48); c.stroke();
+      // 尾巴
+      c.strokeStyle = '#451a03'; c.lineWidth = 7;
+      c.beginPath(); c.moveTo(-36, -2 - bob); c.quadraticCurveTo(-56, 8 + Math.sin(t * 6) * 5, -50, 26); c.stroke();
+      // 身体
+      c.fillStyle = '#d97706'; c.strokeStyle = '#78350f'; c.lineWidth = 2.8;
+      c.beginPath(); c.ellipse(0, 0 - bob, 40, 24, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 麦袋
+      if (carrySack) {
+        c.fillStyle = '#fef3c7'; c.strokeStyle = '#b45309'; c.lineWidth = 2.4;
+        c.beginPath(); c.ellipse(-2, -22 - bob, 24, 15, -0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+      }
+      // 脖子与头
+      c.fillStyle = '#d97706'; c.strokeStyle = '#78350f'; c.lineWidth = 2.8;
+      c.beginPath(); c.roundRect(22, -46 - bob, 22, 42, 10); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(44, -44 - bob, 22, 16, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 耳朵与眼睛
+      c.fillStyle = '#b45309';
+      c.beginPath(); c.moveTo(32, -56 - bob); c.lineTo(36, -72 - bob); c.lineTo(44, -56 - bob); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(46, -47 - bob, 3.6, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff'; c.beginPath(); c.arc(47.5, -48.5 - bob, 1.3, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawStoryOx(c, x, y, t, scale) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale || 1, scale || 1);
+      var bob = Math.sin(t * 2.5) * 2.5;
+      c.fillStyle = 'rgba(48, 34, 15, 0.26)';
+      c.beginPath(); c.ellipse(0, 62, 58, 13, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#451a03'; c.lineWidth = 12; c.lineCap = 'round';
+      [-34, -14, 18, 36].forEach(function (lx) {
+        c.beginPath(); c.moveTo(lx, 18 - bob); c.lineTo(lx, 56); c.stroke();
+      });
+      c.fillStyle = '#92400e'; c.strokeStyle = '#451a03'; c.lineWidth = 3;
+      c.beginPath(); c.ellipse(0, 0 - bob, 54, 34, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 朝左看小马的牛头与弯角
+      c.beginPath(); c.ellipse(-48, -14 - bob, 26, 22, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = '#fef3c7'; c.lineWidth = 5;
+      c.beginPath(); c.arc(-48, -32 - bob, 18, Math.PI * 0.15, Math.PI * 0.85, true); c.stroke();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(-56, -18 - bob, 3.8, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawStorySquirrel(c, x, y, t, scale) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale || 1, scale || 1);
+      var hop = Math.abs(Math.sin(t * 7)) * 6;
+      // 蓬松大尾巴
+      c.fillStyle = '#ea580c'; c.strokeStyle = '#9a3412'; c.lineWidth = 2.4;
+      c.beginPath(); c.ellipse(22, -16 - hop, 18, 28, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#fb923c';
+      c.beginPath(); c.ellipse(0, 4 - hop, 14, 18, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.arc(-4, -18 - hop, 13, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(-9, -20 - hop, 2.8, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawStoryPig(c, x, y, t, scale, shirtColor) {
+      c.save();
+      c.translate(x, y);
+      c.scale(scale || 1, scale || 1);
+      var bob = Math.abs(Math.sin(t * 5.5 + x)) * 5;
+      c.fillStyle = 'rgba(48, 34, 15, 0.22)';
+      c.beginPath(); c.ellipse(0, 44, 30, 8, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = shirtColor || '#38bdf8'; c.strokeStyle = '#1e293b'; c.lineWidth = 2.4;
+      c.beginPath(); c.roundRect(-20, 4 - bob, 40, 36, 12); c.fill(); c.stroke();
+      c.fillStyle = '#fbcfe8'; c.strokeStyle = '#be185d'; c.lineWidth = 2.6;
+      c.beginPath(); c.arc(0, -14 - bob, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 猪耳朵
+      c.beginPath(); c.ellipse(-16, -34 - bob, 8, 10, -0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(16, -34 - bob, 8, 10, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 猪鼻子
+      c.fillStyle = '#f472b6';
+      c.beginPath(); c.ellipse(0, -10 - bob, 11, 7.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#831843';
+      c.beginPath(); c.arc(-4, -10 - bob, 2, 0, Math.PI * 2); c.arc(4, -10 - bob, 2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#1e293b';
+      c.beginPath(); c.arc(-9, -20 - bob, 3, 0, Math.PI * 2); c.arc(9, -20 - bob, 3, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawStoryWolf(c, x, y, t, scale, puffing, facing) {
+      c.save();
+      c.translate(x, y);
+      c.scale((facing || -1) * (scale || 1), scale || 1);
+      var bob = Math.abs(Math.sin(t * 7)) * 5;
+      c.fillStyle = 'rgba(48, 34, 15, 0.26)';
+      c.beginPath(); c.ellipse(0, 56, 36, 10, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#64748b'; c.strokeStyle = '#1e293b'; c.lineWidth = 2.8;
+      c.beginPath(); c.roundRect(-24, -4 - bob, 48, 54, 16); c.fill(); c.stroke();
+      c.beginPath(); c.arc(0, -24 - bob, 24, 0, Math.PI * 2); c.fill(); c.stroke();
+      // 尖耳朵
+      c.beginPath(); c.moveTo(-18, -42 - bob); c.lineTo(-10, -64 - bob); c.lineTo(-2, -44 - bob); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(2, -44 - bob); c.lineTo(12, -64 - bob); c.lineTo(18, -42 - bob); c.closePath(); c.fill(); c.stroke();
+      // 鼓腮帮子
+      c.fillStyle = '#cbd5e1';
+      c.beginPath(); c.ellipse(18, -18 - bob, puffing ? 18 : 13, puffing ? 15 : 10, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(8, -30 - bob, 3.5, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function drawStoryHouse(c, x, y, kind, tilted) {
+      c.save();
+      c.translate(x, y);
+      if (tilted) c.rotate(0.28);
+      if (kind === 'straw') {
+        c.fillStyle = '#fde68a'; c.strokeStyle = '#b45309'; c.lineWidth = 3;
+        c.beginPath(); c.roundRect(-55, -20, 110, 84, 8); c.fill(); c.stroke();
+        c.fillStyle = '#f59e0b';
+        c.beginPath(); c.moveTo(-72, -14); c.lineTo(0, -82); c.lineTo(72, -14); c.closePath(); c.fill(); c.stroke();
+      } else if (kind === 'wood') {
+        c.fillStyle = '#d97706'; c.strokeStyle = '#78350f'; c.lineWidth = 3;
+        c.beginPath(); c.roundRect(-58, -22, 116, 86, 6); c.fill(); c.stroke();
+        c.fillStyle = '#92400e';
+        c.beginPath(); c.moveTo(-74, -16); c.lineTo(0, -84); c.lineTo(74, -16); c.closePath(); c.fill(); c.stroke();
+      } else {
+        // 坚固红砖屋 + 烟囱
+        c.fillStyle = '#991b1b'; c.fillRect(32, -84, 20, 42);
+        c.fillStyle = '#dc2626'; c.strokeStyle = '#7f1d1d'; c.lineWidth = 3.2;
+        c.beginPath(); c.roundRect(-66, -26, 132, 92, 6); c.fill(); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.6;
+        for (var by = -6; by < 56; by += 18) {
+          c.beginPath(); c.moveTo(-64, by); c.lineTo(64, by); c.stroke();
+        }
+        c.fillStyle = '#b91c1c'; c.strokeStyle = '#450a0a'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(-80, -20); c.lineTo(0, -90); c.lineTo(80, -20); c.closePath(); c.fill(); c.stroke();
+      }
+      c.fillStyle = '#78350f';
+      c.beginPath(); c.roundRect(-16, 16, 32, 48, [14, 14, 0, 0]); c.fill();
+      c.fillStyle = '#fef08a';
+      c.beginPath(); c.arc(0, -40, 11, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+
+    function renderGuiTuScene(lv) {
+      var t = lv.sceneType;
+      var bgImg = szdtImgs.field_harvest || szdtImgs.field_stump;
+      if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        var z = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+        ctx.drawImage(bgImg, (WORLD_W - WORLD_W * z) / 2, (WORLD_H - WORLD_H * z) / 2, WORLD_W * z, WORLD_H * z);
+      } else {
+        renderDaySkyAndMeadow();
+      }
+      // 森林赛道与终点红旗
+      ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
+      ctx.beginPath(); ctx.roundRect(-20, 360, WORLD_W + 40, 74, 24); ctx.fill();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3; ctx.setLineDash([16, 12]);
+      ctx.beginPath(); ctx.moveTo(0, 397); ctx.lineTo(WORLD_W, 397); ctx.stroke(); ctx.setLineDash([]);
+      if (t === 'gt_chase' || t === 'gt_win' || t === 'gt_pass') {
+        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(835, 250); ctx.lineTo(835, 434); ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(835, 252); ctx.lineTo(898, 274); ctx.lineTo(835, 296); ctx.closePath(); ctx.fill();
+      }
+      // 小白兔（复用素材库水彩透明图）
+      var rKey = storyAnim.sleeping ? 'rabbit_dizzy' : 'rabbit_run';
+      var rImg = szdtImgs[rKey];
+      if (rImg && rImg.complete && rImg.naturalWidth > 0) {
+        var rh = storyAnim.sleeping ? 112 : 104;
+        var rw = rh * (rImg.naturalWidth / rImg.naturalHeight);
+        var rHop = !storyAnim.sleeping ? Math.abs(Math.sin(elapsedSec * 12)) * 18 : 0;
+        ctx.drawImage(rImg, storyAnim.aX - rw / 2, 398 - rh - rHop, rw, rh);
+        if (storyAnim.sleeping) {
+          var zo = (elapsedSec * 22) % 34;
+          ctx.save(); ctx.fillStyle = '#ffffff'; ctx.font = '900 24px sans-serif'; ctx.globalAlpha = 1 - zo / 34;
+          ctx.fillText('Zzz', storyAnim.aX + 32, 290 - zo); ctx.restore();
+        }
+      }
+      // 小乌龟
+      drawStoryTurtle(ctx, storyAnim.bX, 398 - Math.abs(Math.sin(storyAnim.bJump * Math.PI * 2)) * 16, elapsedSec, 1.05, t === 'gt_win');
+    }
+
+    function renderXiaoMaScene(lv) {
+      var t = lv.sceneType;
+      renderDaySkyAndMeadow();
+      // 清澈小河
+      var rg = ctx.createLinearGradient(440, 268, 690, WORLD_H);
+      rg.addColorStop(0, '#38bdf8'); rg.addColorStop(1, '#0284c7');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.moveTo(475, 268); ctx.quadraticCurveTo(430, 380, 455, WORLD_H);
+      ctx.lineTo(700, WORLD_H); ctx.quadraticCurveTo(670, 380, 695, 268); ctx.closePath(); ctx.fill();
+      // 水波
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3;
+      for (var w = 0; w < 5; w++) {
+        var wy = 290 + w * 46, wx = 505 + ((elapsedSec * 24 + w * 32) % 100);
+        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 20, wy - 6, wx + 40, wy); ctx.stroke();
+      }
+      // 对岸风车磨坊
+      drawCottage(ctx, 835, 285, elapsedSec, false, 0.3, 0.3, false);
+      ctx.save(); ctx.translate(835, 222); ctx.rotate(elapsedSec * 1.4);
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
+      for (var b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -48); ctx.stroke(); }
+      ctx.restore();
+      drawForestTree(ctx, 110, 240, 1.05, elapsedSec, 0, false, false);
+
+      // 角色
+      drawStoryHorse(ctx, storyAnim.aX, 345 - Math.abs(Math.sin(storyAnim.aJump * Math.PI * 2)) * 16, elapsedSec, 1.05, true);
+      if (t === 'xm_ox') drawStoryOx(ctx, 415, 342, elapsedSec, 1.0);
+      if (t === 'xm_squirrel') drawStorySquirrel(ctx, 390, 295, elapsedSec, 1.15);
+    }
+
+    function renderSanZhuScene(lv) {
+      var t = lv.sceneType;
+      renderDaySkyAndMeadow();
+      drawForestTree(ctx, 105, 238, 1.0, elapsedSec, 0, false, false);
+      drawForestTree(ctx, 865, 238, 1.0, elapsedSec, 0, false, false);
+
+      if (t === 'sz_start') {
+        drawStoryPig(ctx, 320, 355, elapsedSec, 1.0, '#f59e0b');
+        drawStoryPig(ctx, 480, 355, elapsedSec + 1, 1.0, '#38bdf8');
+        drawStoryPig(ctx, 640, 355, elapsedSec + 2, 1.0, '#22c55e');
+      } else if (t === 'sz_straw') {
+        drawStoryHouse(ctx, 560, 316, 'straw', false);
+        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#f59e0b');
+      } else if (t === 'sz_wood') {
+        drawStoryHouse(ctx, 560, 316, 'wood', false);
+        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#38bdf8');
+      } else if (t === 'sz_brick') {
+        drawStoryHouse(ctx, 560, 316, 'brick', false);
+        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#22c55e');
+      } else if (t === 'sz_wolf') {
+        drawStoryHouse(ctx, 310, 316, 'straw', storyAnim.houseFall > 0);
+        drawStoryHouse(ctx, 670, 316, 'brick', false);
+        drawStoryWolf(ctx, storyAnim.bX, 345, elapsedSec, 1.05, storyAnim.blowing > 0, -1);
+        if (storyAnim.blowing > 0) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 4;
+          for (var wi = 0; wi < 3; wi++) {
+            var wx2 = storyAnim.bX - 60 - ((elapsedSec * 160 + wi * 45) % 140);
+            ctx.beginPath(); ctx.moveTo(wx2, 305 + wi * 18); ctx.lineTo(wx2 - 42, 305 + wi * 18); ctx.stroke();
+          }
+        }
+      } else if (t === 'sz_win') {
+        drawStoryHouse(ctx, 460, 316, 'brick', false);
+        drawStoryPig(ctx, 290, 358, elapsedSec, 0.95, '#f59e0b');
+        drawStoryPig(ctx, 360, 358, elapsedSec + 1, 0.95, '#38bdf8');
+        drawStoryPig(ctx, 610, 358, elapsedSec + 2, 0.95, '#22c55e');
+        if (storyAnim.bX < 1050) {
+          drawStoryWolf(ctx, storyAnim.bX, 345, elapsedSec, 1.0, false, 1);
+        }
+      }
+    }
+
     function drawSzdtStar(c, x, y, r, rot, color, alpha) {
       c.save();
       c.translate(x, y);
@@ -863,7 +1187,25 @@
     var wrongShakeTimer = 0;
     var lockedShakeIdx = -1;
     var lockedShakeTimer = 0;
+    var wonAutoTimer = -1;
+    var pageFade = { state: '', alpha: 0, targetLevel: -1 };
     var particles = [];
+
+    function enterWonPhase() {
+      var s = currentStory();
+      phase = 'won';
+      phaseTimer = 0;
+      wonAutoTimer = (s && levelIdx < s.levels.length - 1) ? 3.0 : -1;
+    }
+
+    function transitionToLevel(nextIdx) {
+      if (pageFade.state === 'out') return;
+      wonAutoTimer = -1;
+      stopVoice();
+      pageFade.state = 'out';
+      pageFade.alpha = 0;
+      pageFade.targetLevel = nextIdx;
+    }
 
     // 点击热区
     var storyCardRects = [];
@@ -1038,6 +1380,22 @@
           szdt.farmerPose = 'farmer_idle';
           szdt.rabbitVisible = false; szdt.dizzyStars = false;
         }
+      } else if (isNewStoryScene(t)) {
+        storyAnim.aJump = 0; storyAnim.bJump = 0; storyAnim.blowing = 0; storyAnim.houseFall = 0; storyAnim.sleeping = false;
+        if (t === 'gt_start') { storyAnim.aX = 300; storyAnim.aTargetX = 340; storyAnim.bX = 560; storyAnim.bTargetX = 540; }
+        else if (t === 'gt_run') { storyAnim.aX = 200; storyAnim.aTargetX = 680; storyAnim.bX = 140; storyAnim.bTargetX = 270; }
+        else if (t === 'gt_sleep') { storyAnim.aX = 540; storyAnim.aTargetX = 540; storyAnim.bX = 150; storyAnim.bTargetX = 240; storyAnim.sleeping = true; }
+        else if (t === 'gt_pass') { storyAnim.aX = 420; storyAnim.aTargetX = 420; storyAnim.bX = 280; storyAnim.bTargetX = 650; storyAnim.sleeping = true; }
+        else if (t === 'gt_chase') { storyAnim.aX = 220; storyAnim.aTargetX = 520; storyAnim.bX = 720; storyAnim.bTargetX = 790; }
+        else if (t === 'gt_win') { storyAnim.aX = 380; storyAnim.aTargetX = 420; storyAnim.bX = 780; storyAnim.bTargetX = 815; }
+        else if (t === 'xm_start') { storyAnim.aX = 180; storyAnim.aTargetX = 340; }
+        else if (t === 'xm_river' || t === 'xm_ox' || t === 'xm_squirrel' || t === 'xm_think') { storyAnim.aX = 240; storyAnim.aTargetX = 290; }
+        else if (t === 'xm_cross') { storyAnim.aX = idx === 0 ? 320 : 540; storyAnim.aTargetX = idx === 2 ? 730 : 560; }
+        else if (t.indexOf('sz_') === 0) {
+          storyAnim.aX = 320; storyAnim.aTargetX = 360;
+          storyAnim.bX = t === 'sz_win' ? 760 : 520;
+          storyAnim.bTargetX = t === 'sz_win' ? 760 : 490;
+        }
       }
 
       speakExpressive(st.introVoice, voiceEnabled, function () {
@@ -1084,6 +1442,15 @@
           } else if (choice.effect === 'farmer_sigh') {
             szdt.farmerPose = 'farmer_sad';
           }
+        } else if (isNewStoryScene(lv.sceneType)) {
+          storyAnim.aJump = 1.0;
+          if (choice.effect === 'rabbit_dash') storyAnim.aTargetX = Math.min(820, storyAnim.aTargetX + 160);
+          else if (choice.effect === 'turtle_pass' || choice.effect === 'turtle_win') { storyAnim.bJump = 1.0; storyAnim.bTargetX = Math.min(820, storyAnim.bTargetX + 120); }
+          else if (choice.effect === 'rabbit_sleep') storyAnim.sleeping = true;
+          else if (choice.effect === 'rabbit_wake') storyAnim.sleeping = false;
+          else if (choice.effect === 'horse_cross' || choice.effect === 'horse_win') storyAnim.aTargetX = Math.min(760, storyAnim.aTargetX + 160);
+          else if (choice.effect === 'wolf_blow') { storyAnim.blowing = 2.0; storyAnim.houseFall = 1; }
+          else if (choice.effect === 'wolf_run') storyAnim.bTargetX = 1120;
         }
 
         if (stepIdx < lv.steps.length - 1) {
@@ -1100,7 +1467,7 @@
           phaseTimer = 0;
           markLevelCleared(s.id, levelIdx);
           speakExpressive(choice.voice, voiceEnabled, function () {
-            if (!destroyed && phase === 'finale') phase = 'won';
+            if (!destroyed && phase === 'finale') enterWonPhase();
           });
         }
       } else {
@@ -1149,6 +1516,35 @@
       if (szdt.shakeTimer > 0) szdt.shakeTimer = Math.max(0, szdt.shakeTimer - dt);
       if (szdt.farmerJump > 0) szdt.farmerJump = Math.max(0, szdt.farmerJump - dt * 1.1);
 
+      // 柔和翻页淡入淡出转场
+      if (pageFade.state === 'out') {
+        pageFade.alpha = Math.min(1, pageFade.alpha + dt / 0.32);
+        if (pageFade.alpha >= 1) {
+          var nextLv = pageFade.targetLevel;
+          pageFade.state = 'in';
+          pageFade.targetLevel = -1;
+          tryStartLevel(nextLv);
+        }
+      } else if (pageFade.state === 'in') {
+        pageFade.alpha = Math.max(0, pageFade.alpha - dt / 0.45);
+        if (pageFade.alpha <= 0) {
+          pageFade.state = '';
+        }
+      }
+
+      // 过关后 3 秒自动进入下一关（不操作自动续播，减少打断感）
+      if (phase === 'won' && wonAutoTimer > 0 && !pageFade.state) {
+        wonAutoTimer -= dt;
+        if (wonAutoTimer <= 0) {
+          var stCur = currentStory();
+          if (stCur && levelIdx < stCur.levels.length - 1) {
+            transitionToLevel(levelIdx + 1);
+          } else {
+            wonAutoTimer = -1;
+          }
+        }
+      }
+
       var lv = currentLevel();
       if (phase !== 'story_select' && phase !== 'level_select' && lv && isSzdtScene(lv.sceneType)) {
         var fdx = szdt.farmerTargetX - szdt.farmerX;
@@ -1166,6 +1562,16 @@
         if (phase === 'finale' && lv.sceneType === 'szdt_harvest' && Math.random() < dt * 5) {
           spawnParticles(140 + Math.random() * 680, 60 + Math.random() * 140, ['#fde047', '#ff5d9e', '#38bdf8', '#4ade80'][Math.floor(Math.random() * 4)], 12);
         }
+      }
+
+      if (phase !== 'story_select' && phase !== 'level_select' && lv && isNewStoryScene(lv.sceneType)) {
+        if (storyAnim.aJump > 0) storyAnim.aJump = Math.max(0, storyAnim.aJump - dt * 1.2);
+        if (storyAnim.bJump > 0) storyAnim.bJump = Math.max(0, storyAnim.bJump - dt * 1.2);
+        if (storyAnim.blowing > 0) storyAnim.blowing = Math.max(0, storyAnim.blowing - dt);
+        var adx = storyAnim.aTargetX - storyAnim.aX;
+        if (Math.abs(adx) > 2) storyAnim.aX += (adx > 0 ? 1 : -1) * Math.min(Math.abs(adx), 200 * dt);
+        var bdx = storyAnim.bTargetX - storyAnim.bX;
+        if (Math.abs(bdx) > 2) storyAnim.bX += (bdx > 0 ? 1 : -1) * Math.min(Math.abs(bdx), 180 * dt);
       }
 
       var targetSlide = (phase === 'choosing') ? 1 : 0;
@@ -1197,7 +1603,7 @@
             doorOpen = Math.min(1, ft * 1.4);
             dog.pose = 'happy';
             if (ft > 0.7) { dog.x = Math.min(720, dog.x + 140 * dt); dog.pose = 'walk'; }
-            if (phase === 'finale' && ft > 3.2) phase = 'won';
+            if (phase === 'finale' && ft > 3.2) enterWonPhase();
           } else if (t === 'river') {
             if (ft < 2.1) {
               dog.pose = 'push'; dog.x = 435 + Math.sin(ft * 6) * 8;
@@ -1220,7 +1626,7 @@
               dog.y = 318 - Math.abs(Math.sin(wp * Math.PI * 4)) * 22;
             } else {
               dog.x = 775; dog.y = 318; dog.pose = 'happy';
-              if (phase === 'finale' && ft > 4.6) phase = 'won';
+              if (phase === 'finale' && ft > 4.6) enterWonPhase();
             }
           } else if (t === 'key_tree') {
             if (ft < 1.2) {
@@ -1235,36 +1641,36 @@
               if (ft > 2.2 && doorLocked) { doorLocked = false; bird.carryingKey = false; spawnParticles(760, 290, '#fde047', 22); }
             } else {
               doorOpen = Math.min(1, (ft - 2.6) * 1.4); dog.pose = 'happy'; dog.facing = 1;
-              if (phase === 'finale' && ft > 4.0) phase = 'won';
+              if (phase === 'finale' && ft > 4.0) enterWonPhase();
             }
           } else if (t === 'garden_flower') {
             elephantSpraying = ft < 2.2;
             flowersBloomed = Math.min(1, ft * 0.7);
             dog.pose = 'happy';
             if (ft < 2.0 && Math.random() < dt * 10) spawnParticles(580 + Math.random() * 160, 290 + Math.random() * 60, '#38bdf8', 3);
-            if (phase === 'finale' && ft > 3.2) phase = 'won';
+            if (phase === 'finale' && ft > 3.2) enterWonPhase();
           } else if (t === 'play_ball') {
             var bp = Math.min(1, ft / 1.8);
             ball.x = 495 + bp * 320;
             ball.y = 330 - Math.sin(bp * Math.PI) * 170;
             ball.rot += 12 * dt;
             dog.pose = 'happy';
-            if (phase === 'finale' && ft > 3.0) phase = 'won';
+            if (phase === 'finale' && ft > 3.0) enterWonPhase();
           } else if (t === 'eat_apple') {
             if (ft > 0.4 && !appleBitten) { appleBitten = true; spawnParticles(470, 320, '#fb7185', 14); }
             dog.pose = 'happy';
-            if (phase === 'finale' && ft > 3.0) phase = 'won';
+            if (phase === 'finale' && ft > 3.0) enterWonPhase();
           } else if (t === 'night_house') {
             if (ft > 0.45 && !lampLit) { lampLit = true; spawnParticles(540, 204, '#fde047', 24); }
             dog.pose = 'happy'; rabbit.pose = 'happy';
-            if (phase === 'finale' && ft > 3.6) phase = 'won';
+            if (phase === 'finale' && ft > 3.6) enterWonPhase();
           } else if (t === 'party_finale') {
             lampLit = true; dog.pose = 'dance'; rabbit.pose = 'happy';
             bird.y = 175 + Math.sin(elapsedSec * 7) * 18;
             if (Math.random() < dt * 5) {
               spawnParticles(140 + Math.random() * 680, 60 + Math.random() * 140, ['#ff5d9e', '#fde047', '#38bdf8', '#4ade80'][Math.floor(Math.random() * 4)], 14);
             }
-            if (phase === 'finale' && ft > 4.2) phase = 'won';
+            if (phase === 'finale' && ft > 4.2) enterWonPhase();
           }
         }
       }
@@ -1286,20 +1692,27 @@
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#0f172a';
-      ctx.font = '900 36px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('📖 绘本大冒险 · 选择故事书', WORLD_W / 2, 72);
+      ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText('📖 绘本大冒险 · 选择故事书', WORLD_W / 2, 46);
       ctx.fillStyle = '#64748b';
-      ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText('先选一本有声绘本，按 OK 开始多关互动大冒险！', WORLD_W / 2, 110);
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText('共 5 本有声绘本 · ↑↓←→ 选择故事书，按 OK 开始冒险！', WORLD_W / 2, 78);
 
       storyCardRects = [];
-      var cardW = 264, cardH = 316, gap = 28;
-      var startX = (WORLD_W - (stories.length * cardW + (stories.length - 1) * gap)) / 2;
-      var cardY = 146;
+      var useTwoRows = stories.length > 3;
+      var cardW = useTwoRows ? 260 : 264;
+      var cardH = useTwoRows ? 194 : 316;
+      var gapX = 24;
+      var gapY = 20;
 
       for (var i = 0; i < stories.length; i++) {
         var s = stories[i];
-        var cx = startX + i * (cardW + gap);
+        var row = useTwoRows ? (i < 3 ? 0 : 1) : 0;
+        var rowCount = useTwoRows ? (row === 0 ? 3 : stories.length - 3) : stories.length;
+        var col = useTwoRows ? (row === 0 ? i : i - 3) : i;
+        var rowStartX = (WORLD_W - (rowCount * cardW + (rowCount - 1) * gapX)) / 2;
+        var cx = rowStartX + col * (cardW + gapX);
+        var cardY = useTwoRows ? (102 + row * (cardH + gapY)) : 146;
         var focused = (i === storyFocus);
         storyCardRects.push({ idx: i, x: cx, y: cardY, w: cardW, h: cardH });
 
@@ -1308,81 +1721,81 @@
         if (focused) {
           var sc = 1.05 + Math.sin(elapsedSec * 6) * 0.012;
           ctx.scale(sc, sc);
-          ctx.shadowColor = 'rgba(255, 93, 158, 0.45)'; ctx.shadowBlur = 24;
+          ctx.shadowColor = 'rgba(255, 93, 158, 0.45)'; ctx.shadowBlur = 22;
         } else {
-          ctx.shadowColor = 'rgba(15, 23, 42, 0.16)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+          ctx.shadowColor = 'rgba(15, 23, 42, 0.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
         }
         if (!s.playable) ctx.globalAlpha = 0.78;
 
         ctx.fillStyle = '#ffffff';
         ctx.strokeStyle = focused ? '#ff5d9e' : '#cbd5e1';
-        ctx.lineWidth = focused ? 4.5 : 2.5;
-        ctx.beginPath(); ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 24); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = focused ? 4.2 : 2.2;
+        ctx.beginPath(); ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 20); ctx.fill(); ctx.stroke();
 
-        // 故事封面插画
+        // 故事封面插画区域
+        var covH = useTwoRows ? 106 : 162;
+        var covTop = -cardH / 2 + 8;
         ctx.save();
-        ctx.beginPath(); ctx.roundRect(-cardW / 2 + 8, -cardH / 2 + 8, cardW - 16, 162, 18); ctx.clip();
-        var cg = ctx.createLinearGradient(0, -150, 0, 20);
-        cg.addColorStop(0, s.playable ? '#7dd3fc' : '#cbd5e1');
-        cg.addColorStop(1, s.playable ? '#86efac' : '#e2e8f0');
-        ctx.fillStyle = cg; ctx.fillRect(-cardW / 2, -cardH / 2, cardW, 180);
+        ctx.beginPath(); ctx.roundRect(-cardW / 2 + 8, covTop, cardW - 16, covH, 14); ctx.clip();
+        var cg = ctx.createLinearGradient(0, covTop, 0, covTop + covH);
+        cg.addColorStop(0, '#7dd3fc');
+        cg.addColorStop(1, '#86efac');
+        ctx.fillStyle = cg; ctx.fillRect(-cardW / 2, covTop, cardW, covH);
 
-        if (s.playable && s.id === 'shou-zhu-dai-tu') {
+        if (s.id === 'shou-zhu-dai-tu') {
           var bgCov = szdtImgs.field_stump;
-          if (bgCov && bgCov.complete && bgCov.naturalWidth > 0) {
-            ctx.drawImage(bgCov, -cardW / 2 + 8, -cardH / 2 + 8, cardW - 16, 162);
-          }
+          if (bgCov && bgCov.complete && bgCov.naturalWidth > 0) ctx.drawImage(bgCov, -cardW / 2 + 8, covTop, cardW - 16, covH);
           var fCov = szdtImgs.farmer_idle;
           if (fCov && fCov.complete && fCov.naturalWidth > 0) {
-            var fh = 108;
-            var fw = fh * (fCov.naturalWidth / fCov.naturalHeight);
-            ctx.drawImage(fCov, -88, -102, fw, fh);
+            var fh = covH * 0.78, fw = fh * (fCov.naturalWidth / fCov.naturalHeight);
+            ctx.drawImage(fCov, -84, covTop + covH - fh - 2, fw, fh);
           }
           var rCov = szdtImgs.rabbit_run;
           if (rCov && rCov.complete && rCov.naturalWidth > 0) {
-            var rh = 52;
-            var rw = rh * (rCov.naturalWidth / rCov.naturalHeight);
-            ctx.drawImage(rCov, -18 + Math.sin(elapsedSec * 2.5) * 8, -54, rw, rh);
+            var rh = covH * 0.38, rw = rh * (rCov.naturalWidth / rCov.naturalHeight);
+            ctx.drawImage(rCov, -6 + Math.sin(elapsedSec * 2.5) * 8, covTop + covH - rh - 10, rw, rh);
           }
-        } else if (s.playable) {
-          drawCottage(ctx, 56, -42, elapsedSec, false, 0.5, 0.4, false);
-          drawAnimatedDog(ctx, -38, -26, 'walk', elapsedSec, 1, 0.78);
+        } else if (s.id === 'gui-tu-sai-pao') {
+          var bgGt = szdtImgs.field_harvest || szdtImgs.field_stump;
+          if (bgGt && bgGt.complete && bgGt.naturalWidth > 0) ctx.drawImage(bgGt, -cardW / 2 + 8, covTop, cardW - 16, covH);
+          var rCov2 = szdtImgs.rabbit_run;
+          if (rCov2 && rCov2.complete && rCov2.naturalWidth > 0) {
+            var rh2 = covH * 0.42, rw2 = rh2 * (rCov2.naturalWidth / rCov2.naturalHeight);
+            ctx.drawImage(rCov2, 16, covTop + covH - rh2 - 14, rw2, rh2);
+          }
+          drawStoryTurtle(ctx, -46, covTop + covH - 28, elapsedSec, 0.62, true);
+        } else if (s.id === 'xiao-ma-guo-he') {
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(10, covTop + covH * 0.52, 65, covH * 0.5);
+          drawStoryHorse(ctx, -38, covTop + covH - 36, elapsedSec, 0.56, true);
+          drawStoryOx(ctx, 76, covTop + covH - 34, elapsedSec, 0.44);
+        } else if (s.id === 'san-zhi-xiao-zhu') {
+          drawStoryHouse(ctx, 56, covTop + covH - 36, 'brick', false);
+          drawStoryPig(ctx, -56, covTop + covH - 26, elapsedSec, 0.55, '#f59e0b');
+          drawStoryPig(ctx, -14, covTop + covH - 26, elapsedSec + 1, 0.55, '#22c55e');
         } else {
-          ctx.font = '60px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(s.badge || '📖', 0, -68);
+          drawCottage(ctx, 56, covTop + covH - 36, elapsedSec, false, 0.5, 0.4, false);
+          drawAnimatedDog(ctx, -42, covTop + covH - 28, 'walk', elapsedSec, 1, 0.62);
         }
         ctx.restore();
 
         // 标题与进度
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillStyle = '#0f172a';
-        ctx.font = '900 24px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(s.title, 0, 48);
+        ctx.font = '900 21px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(s.title, 0, covTop + covH + 22);
 
         if (s.playable) {
           var clr = getClearedCount(s.id);
           var tot = s.levels.length;
           ctx.fillStyle = '#64748b';
-          ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-          ctx.fillText('已通关 ' + clr + ' / ' + tot + ' 关', 0, 80);
+          ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillText('已通关 ' + clr + ' / ' + tot + ' 关 · ' + (focused ? '按 OK 进入' : '共 ' + tot + ' 关'), 0, covTop + covH + 46);
 
-          // 进度条
           ctx.fillStyle = '#e2e8f0';
-          ctx.beginPath(); ctx.roundRect(-84, 96, 168, 8, 4); ctx.fill();
-          ctx.fillStyle = '#22c55e';
-          ctx.beginPath(); ctx.roundRect(-84, 96, Math.max(8, 168 * (clr / Math.max(1, tot))), 8, 4); ctx.fill();
-        } else {
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-          ctx.fillText(s.subtitle, 0, 84);
+          ctx.beginPath(); ctx.roundRect(-84, covTop + covH + 60, 168, 7, 3.5); ctx.fill();
+          ctx.fillStyle = focused ? '#ff5d9e' : '#22c55e';
+          ctx.beginPath(); ctx.roundRect(-84, covTop + covH + 60, Math.max(8, 168 * (clr / Math.max(1, tot))), 7, 3.5); ctx.fill();
         }
-
-        ctx.fillStyle = (focused && s.playable) ? '#ff5d9e' : '#e2e8f0';
-        ctx.beginPath(); ctx.roundRect(-82, 114, 164, 34, 17); ctx.fill();
-        ctx.fillStyle = (focused && s.playable) ? '#ffffff' : '#64748b';
-        ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(s.playable ? '▶ 打开故事书' : '敬请期待', 0, 131);
-
         ctx.restore();
       }
     }
@@ -1514,6 +1927,12 @@
 
       if (isSzdtScene(t)) {
         renderSzdtScene(lv);
+      } else if (t.indexOf('gt_') === 0) {
+        renderGuiTuScene(lv);
+      } else if (t.indexOf('xm_') === 0) {
+        renderXiaoMaScene(lv);
+      } else if (t.indexOf('sz_') === 0) {
+        renderSanZhuScene(lv);
       } else if (t === 'morning_door') {
         renderDaySkyAndMeadow();
         ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(120, 316, 720, 44, 22); ctx.fill();
@@ -1737,10 +2156,25 @@
         ctx.fillText(lv.winTitle, WORLD_W / 2, 228);
 
         ctx.fillStyle = '#16a34a'; ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(hasNext ? ('已解锁第 ' + (levelIdx + 2) + ' 关：《' + s.levels[levelIdx + 1].title + '》！') : ('恭喜通关《' + s.title + '》全部 ' + s.levels.length + ' 关！'), WORLD_W / 2, 268);
+        ctx.fillText(hasNext ? ('已解锁第 ' + (levelIdx + 2) + ' 关：《' + s.levels[levelIdx + 1].title + '》！') : ('恭喜通关《' + s.title + '》全部 ' + s.levels.length + ' 关！'), WORLD_W / 2, 264);
 
-        ctx.fillStyle = '#ff5d9e'; ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-        ctx.fillText(hasNext ? '按【OK / 空格】进入下一关 ▸' : '按【OK / 空格】回到故事地图', WORLD_W / 2, 328);
+        if (hasNext && wonAutoTimer > 0) {
+          var pct = Math.max(0, Math.min(1, wonAutoTimer / 3.0));
+          var barW = 320, barX = WORLD_W / 2 - barW / 2, barY = 292;
+          ctx.fillStyle = '#fef3c7';
+          ctx.beginPath(); ctx.roundRect(barX, barY, barW, 10, 5); ctx.fill();
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.roundRect(barX, barY, Math.max(10, barW * pct), 10, 5); ctx.fill();
+
+          var secs = Math.ceil(wonAutoTimer);
+          ctx.fillStyle = '#ea580c'; ctx.font = '800 19px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillText(secs + ' 秒后自动进入下一关 ▸', WORLD_W / 2, 330);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillText('按【OK】立即继续 · 按【返回】回到选关', WORLD_W / 2, 360);
+        } else {
+          ctx.fillStyle = '#ff5d9e'; ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.fillText(hasNext ? '按【OK / 空格】进入下一关 ▸' : '按【OK / 空格】回到故事地图', WORLD_W / 2, 328);
+        }
         ctx.restore();
       }
     }
@@ -1768,6 +2202,13 @@
       } else if (lv) {
         renderLevelScene(lv);
         renderLevelHUD(lv);
+      }
+
+      if (pageFade.alpha > 0.01) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 251, 235, ' + pageFade.alpha.toFixed(3) + ')';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.restore();
       }
 
       ctx.restore();
@@ -1819,8 +2260,8 @@
 
       if (phase === 'won') {
         var s = currentStory();
-        if (levelIdx < s.levels.length - 1) tryStartLevel(levelIdx + 1);
-        else { stopVoice(); phase = 'level_select'; }
+        if (levelIdx < s.levels.length - 1) transitionToLevel(levelIdx + 1);
+        else { wonAutoTimer = -1; stopVoice(); phase = 'level_select'; }
         return;
       }
 
@@ -1866,6 +2307,13 @@
         if (phase === 'story_select') {
           if (action === 'LEFT') { storyFocus = (storyFocus - 1 + stories.length) % stories.length; sdk.audio.playFocus(); return true; }
           if (action === 'RIGHT') { storyFocus = (storyFocus + 1) % stories.length; sdk.audio.playFocus(); return true; }
+          if (action === 'UP' || action === 'DOWN') {
+            if (stories.length > 3) {
+              storyFocus = storyFocus < 3 ? Math.min(stories.length - 1, storyFocus + 3) : (storyFocus - 3);
+              sdk.audio.playFocus();
+              return true;
+            }
+          }
           if (action === 'OK') { openStory(storyFocus); return true; }
           return false;
         }
@@ -1883,11 +2331,15 @@
         if (phase === 'won') {
           var s = currentStory();
           if (action === 'OK') {
-            if (levelIdx < s.levels.length - 1) tryStartLevel(levelIdx + 1);
-            else { stopVoice(); phase = 'level_select'; }
+            if (levelIdx < s.levels.length - 1) transitionToLevel(levelIdx + 1);
+            else { wonAutoTimer = -1; stopVoice(); phase = 'level_select'; }
             return true;
           }
-          if (action === 'LEFT') { stopVoice(); phase = 'level_select'; sdk.audio.playBack(); return true; }
+          if (action === 'LEFT' || action === 'BACK') {
+            wonAutoTimer = -1; pageFade.state = ''; pageFade.alpha = 0;
+            stopVoice(); phase = 'level_select'; sdk.audio.playBack();
+            return true;
+          }
           return false;
         }
 

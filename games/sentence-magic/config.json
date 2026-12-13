@@ -4,7 +4,7 @@
     {
       "id": "dog-day",
       "title": "小狗的一天",
-      "subtitle": "8 关连贯冒险 · 清晨到星夜",
+      "subtitle": "温馨成长绘本 · 8关连贯冒险",
       "badge": "🐶",
       "playable": true,
       "themeColor": "#f59e0b",
@@ -1515,7 +1515,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "太棒啦！农夫扛着锄头种庄稼！第一关过关啦！"
+                      "text": "太棒啦！农夫扛着锄头种庄稼！"
                     }
                   ]
                 }
@@ -1655,7 +1655,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "答对啦！小白兔撞在大树桩上晕倒了！第二关过关啦！"
+                      "text": "答对啦！小白兔撞在大树桩上晕倒了！"
                     }
                   ]
                 }
@@ -1795,7 +1795,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "答对啦！农夫开心地抱起小白兔回到了小木屋！第三关过关啦！"
+                      "text": "答对啦！农夫开心地抱起小白兔回到了小木屋！"
                     }
                   ]
                 }
@@ -1935,7 +1935,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "答对啦！农夫放下锄头守在树桩旁等小白兔！第四关过关啦！"
+                      "text": "答对啦！农夫放下锄头，守在树桩旁等小白兔！"
                     }
                   ]
                 }
@@ -2075,7 +2075,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "答对啦！兔子没来，田野长满了杂草，农夫心里好后悔！第五关过关啦！"
+                      "text": "答对啦！兔子没来，田野长满了杂草，农夫心里好后悔！"
                     }
                   ]
                 }
@@ -2215,7 +2215,7 @@
                   "effect": "level_win",
                   "voice": [
                     {
-                      "text": "答对啦！农夫勤劳干活迎来了大丰收！小朋友，你真棒，已经通关《守株待兔》全部六关啦！记住哦，不能靠运气傻等，勤劳努力才会有好收获！"
+                      "text": "答对啦！农夫勤劳干活迎来了大丰收！小朋友，你真棒！记住哦，不能靠运气傻等，勤劳努力才会有好收获！"
                     }
                   ]
                 }
@@ -2226,13 +2226,2551 @@
       ]
     },
     {
-      "id": "forest-detective",
-      "title": "森林小侦探",
-      "subtitle": "8 关解谜 · 敬请期待",
-      "badge": "🔍",
-      "playable": false,
-      "themeColor": "#06b6d4",
-      "levels": []
+      "id": "gui-tu-sai-pao",
+      "title": "龟兔赛跑",
+      "subtitle": "坚持就是胜利 · 6关绘本",
+      "badge": "🐢",
+      "playable": true,
+      "levels": [
+        {
+          "id": "gt-lv1",
+          "num": 1,
+          "timeTag": "第1幕 · 森林起点",
+          "title": "骄傲的小白兔",
+          "sceneType": "gt_start",
+          "sentence": "小白兔约小乌龟去赛跑",
+          "winTitle": "第 1 关完成：比赛约好啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "（ ？ ）觉得自己跑得最快",
+              "introVoice": [
+                {
+                  "text": "阳光明媚的森林里，有一只长耳朵的小动物，总是得意洋洋地说自己跑得比风还快！小朋友，快按左右键听一听卡片，画面里最骄傲的是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小乌龟",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小乌龟可谦虚啦，再听听别的卡片哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小白兔",
+                  "correct": true,
+                  "effect": "rabbit_hop",
+                  "voice": [
+                    {
+                      "text": "答对啦！是骄傲的小白兔！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小蜗牛",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小蜗牛背着壳慢慢爬呢，不是它哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小白兔笑话（ ？ ）爬得慢",
+              "introVoice": [
+                {
+                  "text": "小白兔蹦蹦跳跳地走到一位背着绿壳的小伙伴面前，笑话它走路慢吞吞的。小朋友，小白兔在笑话谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小乌龟",
+                  "correct": true,
+                  "effect": "turtle_step",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔在笑话背着绿壳的小乌龟！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小老鹰",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小老鹰在天上飞呢，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小蜜蜂",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小蜜蜂忙着采蜜呢，不是它哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "它们决定一起去（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小乌龟一点也不生气，勇敢地接受了挑战！它们站在画好线的草地上，准备一起做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "去游泳",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "森林赛道上没有泳池哦，再选一次吧！"
+                    }
+                  ]
+                },
+                {
+                  "text": "去画画",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "今天它们不是来画画的呀，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "去赛跑",
+                  "correct": true,
+                  "effect": "cheer",
+                  "voice": [
+                    {
+                      "text": "太棒啦！小白兔约小乌龟去赛跑！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-lv2",
+          "num": 2,
+          "timeTag": "第2幕 · 发令起跑",
+          "title": "像风一样飞奔",
+          "sceneType": "gt_run",
+          "sentence": "小白兔飞快冲出把乌龟甩在后面",
+          "winTitle": "第 2 关完成：起跑冲刺！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "哨声一响，小白兔跑得（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "预备，开始！哨声刚刚吹响，小白兔撒开四条腿嗖的一声窜了出去！小朋友，小白兔跑得怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "飞快",
+                  "correct": true,
+                  "effect": "rabbit_dash",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔像一阵风一样跑得飞快！"
+                    }
+                  ]
+                },
+                {
+                  "text": "慢吞吞",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小白兔跑得可快啦，不是慢吞吞哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "倒着走",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哈哈，小白兔可没有倒着走呀！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小白兔一下子冲到了（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "转眼之间，小白兔就跑出了好远好远，回头几乎都看不见小乌龟啦！小朋友，小白兔现在跑在什么位置呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "最后面",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小白兔跑得最快，可不在最后面哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "最前面",
+                  "correct": true,
+                  "effect": "rabbit_dash",
+                  "voice": [
+                    {
+                      "text": "真聪明！小白兔一下子冲到了最前面！"
+                    }
+                  ]
+                },
+                {
+                  "text": "水池里",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它一直在赛道上跑，没掉进水池哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小乌龟落在了后面，但依然（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "虽然被甩在了后面，可小乌龟没有放弃，迈着短短的小腿一步一步向前走。小朋友，小乌龟的表现怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "哭鼻子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "勇敢的小乌龟才没有哭鼻子呢！"
+                    }
+                  ]
+                },
+                {
+                  "text": "回家了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它可没有半途回家哦，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "坚持爬",
+                  "correct": true,
+                  "effect": "turtle_step",
+                  "voice": [
+                    {
+                      "text": "太棒啦！小白兔飞快冲在前面，小乌龟一步一步坚持爬！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-lv3",
+          "num": 3,
+          "timeTag": "第3幕 · 大树荫下",
+          "title": "骄傲睡大觉",
+          "sceneType": "gt_sleep",
+          "sentence": "小白兔在大树下呼呼睡大觉",
+          "winTitle": "第 3 关完成：贪睡的小白兔！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小白兔跑到一棵（ ？ ）下面",
+              "introVoice": [
+                {
+                  "text": "小白兔跑了一大截，回头一看，连小乌龟的影子都看不见！它走到路边一片凉快的地方停了下来。小朋友，那是哪里呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "大树",
+                  "correct": true,
+                  "effect": "rabbit_rest",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔停在了一棵凉快的大树下面！"
+                    }
+                  ]
+                },
+                {
+                  "text": "冰山",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "温暖的森林里没有冰山哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大楼",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "森林赛道旁边是大树，不是大楼哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小白兔心想小乌龟太慢，决定先（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小白兔打了个大大的哈欠，心想反正稳赢啦，不如先躺下来休息一会儿！小朋友，它竟然在比赛途中做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "做作业",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "森林草地上可没有作业本哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "睡大觉",
+                  "correct": true,
+                  "effect": "rabbit_sleep",
+                  "voice": [
+                    {
+                      "text": "哎呀，答对啦！骄傲的小白兔竟然躺下来睡大觉！"
+                    }
+                  ]
+                },
+                {
+                  "text": "放鞭炮",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它闭上眼睛呼呼睡着啦，没放鞭炮哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "微风一吹，小白兔很快就（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "暖暖的阳光洒在身上，微风轻轻吹过，没过一会儿，小白兔发出了呼噜呼噜的声音。小朋友，它怎么啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "跳起舞",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它正闭着眼睛躺着呢，没跳舞哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "唱起歌",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "呼噜呼噜的声音可不是唱歌呀！"
+                    }
+                  ]
+                },
+                {
+                  "text": "睡着了",
+                  "correct": true,
+                  "effect": "rabbit_sleep",
+                  "voice": [
+                    {
+                      "text": "真棒！小白兔在大树下呼呼睡着了！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-lv4",
+          "num": 4,
+          "timeTag": "第4幕 · 坚持赶超",
+          "title": "永不放弃的乌龟",
+          "sceneType": "gt_pass",
+          "sentence": "小乌龟悄悄超过睡觉的小白兔",
+          "winTitle": "第 4 关完成：小乌龟超过去啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小乌龟满头大汗，还是（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "太阳越升越高，小乌龟爬得满头大汗，可是它看着前方的终点，始终没有停下脚步！小朋友，小乌龟一直在做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "不放弃",
+                  "correct": true,
+                  "effect": "turtle_pass",
+                  "voice": [
+                    {
+                      "text": "答对啦！小乌龟咬紧牙关，一点也不放弃！"
+                    }
+                  ]
+                },
+                {
+                  "text": "坐下来",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小乌龟可没有偷懒坐下来哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "往回爬",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它一直朝着终点往前爬呢，再选一次吧！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小乌龟爬到大树下，看见小白兔正在（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "终于，小乌龟一步一步爬到了大树旁边，听见草地上响起了呼噜声。小朋友，小乌龟看见小白兔正在干嘛呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "吃萝卜",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小白兔闭着眼睛呢，没吃萝卜哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "睡懒觉",
+                  "correct": true,
+                  "effect": "turtle_pass",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔还在大树下睡懒觉呢！"
+                    }
+                  ]
+                },
+                {
+                  "text": "捉迷藏",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小白兔不是在捉迷藏，是真的睡着啦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小乌龟没有吵醒它，悄悄地（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小乌龟看了一眼熟睡的小白兔，什么也没说，继续稳稳地迈开步子往前爬。小朋友，小乌龟把小白兔怎么啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "留下来",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小乌龟没有留下来睡觉哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "躲起来",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它一直沿着赛道往前走，没躲起来哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "超过了",
+                  "correct": true,
+                  "effect": "turtle_pass",
+                  "voice": [
+                    {
+                      "text": "太棒啦！小乌龟悄悄超过了睡觉的小白兔！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-lv5",
+          "num": 5,
+          "timeTag": "第5幕 · 紧急追赶",
+          "title": "小白兔惊醒啦",
+          "sceneType": "gt_chase",
+          "sentence": "小白兔醒来拼命往终点追",
+          "winTitle": "第 5 关完成：最后冲刺！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "一阵风吹过，小白兔突然（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "太阳快要下山啦，一片树叶飘落在小白兔的鼻子上，它打了个喷嚏，猛地睁开了大眼睛！小朋友，小白兔怎么啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "醒过来",
+                  "correct": true,
+                  "effect": "rabbit_wake",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔终于猛地醒过来啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "变小了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它没有变小哦，是睁开眼睛醒啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "隐身了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哈哈，小白兔可不会隐身呀！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小白兔一看，小乌龟已经快到（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小白兔急忙朝远处张望，天哪！小乌龟居然已经爬到插着小红旗的地方啦！小朋友，那是什么地方呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "学校",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "赛跑的尽头不是学校哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "终点",
+                  "correct": true,
+                  "effect": "rabbit_dash",
+                  "voice": [
+                    {
+                      "text": "答对啦！小乌龟已经快到终点线啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "超市",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "森林赛道尽头可没有超市哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小白兔急得大喊一声，赶紧（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小白兔心里好着急，再也不敢骄傲啦，迈开大步拼命往前跑！小朋友，小白兔正在做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "坐下哭",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它没有坐下哭，正在拼命往终点跑呢！"
+                    }
+                  ]
+                },
+                {
+                  "text": "继续睡",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "这回它可不敢再睡啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "拼命追",
+                  "correct": true,
+                  "effect": "rabbit_dash",
+                  "voice": [
+                    {
+                      "text": "答对啦！小白兔醒来后急忙拼命往终点追！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gt-lv6",
+          "num": 6,
+          "timeTag": "第6幕 · 终点领奖",
+          "title": "坚持赢得冠军",
+          "sceneType": "gt_win",
+          "sentence": "坚持不懈的小乌龟赢得了冠军",
+          "winTitle": "《龟兔赛跑》圆满结束！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "最后第一个冲过终点线的是（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "加油！加油！就在小白兔拼命追赶的时候，一个小身影稳稳地跨过了终点线！小朋友，最先到达终点的是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小乌龟",
+                  "correct": true,
+                  "effect": "turtle_win",
+                  "voice": [
+                    {
+                      "text": "太棒啦！是坚持不懈的小乌龟第一个冲过了终点线！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小白兔",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小白兔睡太久啦，差了一大截没追上哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大黑熊",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "大黑熊是裁判，不是赛跑选手哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小白兔红着脸，知道自己太（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小白兔气喘吁吁地跑过来，不好意思地低下了长耳朵。小朋友，小白兔为什么输掉了比赛呀？因为它太怎么样了？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "勇敢",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "勇敢是优点哦，小白兔输是因为骄傲偷懒啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "骄傲",
+                  "correct": true,
+                  "effect": "rabbit_shy",
+                  "voice": [
+                    {
+                      "text": "说得真对！小白兔太骄傲轻敌了！"
+                    }
+                  ]
+                },
+                {
+                  "text": "善良",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "善良不是输掉比赛的原因哦，再听听看！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小乌龟靠着努力坚持，赢得了（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "森林里响起了热烈的掌声！小乌龟虽然天生跑得慢，但它一步一个脚印从不放弃。小朋友，小乌龟最终赢得了什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "一朵云",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "云朵飘在天上，不是比赛奖品哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "一把伞",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "赛跑第一名拿的可不是雨伞哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大冠军",
+                  "correct": true,
+                  "effect": "turtle_win",
+                  "voice": [
+                    {
+                      "text": "答对啦！坚持不懈的小乌龟赢得了大冠军！小朋友记住哦，骄傲使人落后，坚持努力一定能成功！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiao-ma-guo-he",
+      "title": "小马过河",
+      "subtitle": "勇敢动脑筋 · 6关绘本",
+      "badge": "🐴",
+      "playable": true,
+      "levels": [
+        {
+          "id": "xm-lv1",
+          "num": 1,
+          "timeTag": "第1幕 · 接受任务",
+          "title": "帮妈妈驮麦子",
+          "sceneType": "xm_start",
+          "sentence": "小马背着麦子去磨坊",
+          "winTitle": "第 1 关完成：出发去磨坊！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "清晨，妈妈请（ ？ ）帮忙干活",
+              "introVoice": [
+                {
+                  "text": "暖暖的早晨，马棚里有一匹长大了的小动物，它可想帮妈妈分担家务啦！小朋友，快按左右键听卡片，画面里准备出发的是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小青蛙",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "画面里不是小青蛙哦，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小马",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "答对啦！是勇敢懂事的小马！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小鸭子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小鸭子不在马棚里哦，再选一次吧！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小马背上驮着一袋沉甸甸的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "妈妈把一袋金黄色的粮食稳稳放在了小马的背上。小朋友，小马背着什么东西要送去磨成面粉呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "麦子",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "真聪明！小马背上驮着半口袋麦子！"
+                    }
+                  ]
+                },
+                {
+                  "text": "积木",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "积木可不能磨成面粉哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "气球",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "气球轻飘飘的，不是沉甸甸的粮食哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小马高高兴兴地准备送去（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马甩甩尾巴，迈着欢快的步子出发啦！小朋友，要把麦子磨成白白的面粉，小马要送去什么地方呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "游乐场",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "游乐场是玩耍的地方，不能磨麦子哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "电影院",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "电影院不能磨面粉呀，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "磨坊",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "太棒啦！小马背着麦子高高兴兴地去磨坊！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xm-lv2",
+          "num": 2,
+          "timeTag": "第2幕 · 遇到小河",
+          "title": "河水挡住去路",
+          "sceneType": "xm_river",
+          "sentence": "一条小河挡住了小马的去路",
+          "winTitle": "第 2 关完成：前面有条小河！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小马哒哒地跑着，前面出现一条（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马沿着田野小路跑呀跑，忽然听见哗啦啦的水声，不得不停下了脚步！小朋友，是什么挡住了小马的路呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小河",
+                  "correct": true,
+                  "effect": "horse_stop",
+                  "voice": [
+                    {
+                      "text": "答对啦！一条清澈哗啦啦流淌的小河挡住了去路！"
+                    }
+                  ]
+                },
+                {
+                  "text": "高墙",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哗啦啦流淌的不是高墙哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "滑梯",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "田野小路上没有滑梯呀！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "磨坊就在小河的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马抬起头往前望去，转呀转的大风车就在河水另一边呢！小朋友，磨坊在哪里呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "天空上",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "磨坊建在陆地上，不在天空上哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "对岸",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "真聪明！磨坊就在小河的对岸！"
+                    }
+                  ]
+                },
+                {
+                  "text": "地底下",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "磨坊可不在地底下呀，再选一次吧！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小马不知道河水深不深，心里有点（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马从来没有独自过过河，看着哗啦啦的河水，不知道自己能不能走过去。小朋友，小马现在心里怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "犯愁了",
+                  "correct": true,
+                  "effect": "horse_stop",
+                  "voice": [
+                    {
+                      "text": "答对啦！一条小河挡住了去路，小马不知道深浅，犯愁了！"
+                    }
+                  ]
+                },
+                {
+                  "text": "想睡觉",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它正发愁怎么过河呢，可不想睡觉哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "饿极了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它不是肚子饿，是在发愁过河的事哦！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xm-lv3",
+          "num": 3,
+          "timeTag": "第3幕 · 问老牛",
+          "title": "老牛说河水很浅",
+          "sceneType": "xm_ox",
+          "sentence": "高大的老牛说河水很浅",
+          "winTitle": "第 3 关完成：听听老牛怎么说！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小马看见河边正在吃草的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马向四周望了望，看见河边有一位身材高大、长着弯弯犄角的老爷爷正在悠闲地吃青草！小朋友，那是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小蚂蚁",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小蚂蚁小小的，没有弯弯的犄角哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "老牛",
+                  "correct": true,
+                  "effect": "ox_nod",
+                  "voice": [
+                    {
+                      "text": "答对啦！是高大慈祥的老牛伯伯！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小猫咪",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小猫咪可不吃青草呀，再听听看！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "老牛伯伯说，这条河的水（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马礼貌地问老牛伯伯：我能蹚过这条河吗？老牛伯伯笑着拍拍大腿说，水才刚没过我的小腿呢！小朋友，老牛觉得河水怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "很浅",
+                  "correct": true,
+                  "effect": "ox_nod",
+                  "voice": [
+                    {
+                      "text": "真聪明！高大的老牛伯伯觉得河水很浅！"
+                    }
+                  ]
+                },
+                {
+                  "text": "像大海",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "水才没过老牛的小腿，可不像大海那么深哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "结冰了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "河水正哗啦啦流着呢，没有结冰哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "听了老牛的话，小马立刻准备（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "太好啦！原来河水这么浅呀！小马放下心来，抬起前蹄就准备迈进水里。小朋友，小马准备做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "往回跑",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "听到水很浅，它可没往回跑哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "爬大树",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小马不会爬大树呀，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "蹚过河",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "太棒啦！听了老牛说河水很浅，小马准备蹚过河！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xm-lv4",
+          "num": 4,
+          "timeTag": "第4幕 · 问松鼠",
+          "title": "松鼠说河水很深",
+          "sceneType": "xm_squirrel",
+          "sentence": "小小的松鼠说河水很深",
+          "winTitle": "第 4 关完成：咦？怎么不一样？",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "突然树上跳下一只着急的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马刚要下水，突然从大树上跳下一只蓬松大尾巴的小动物，大喊着：别下去！危险！小朋友，拦住小马的是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小松鼠",
+                  "correct": true,
+                  "effect": "sq_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！是大尾巴的小松鼠！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大河马",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "大河马可不会从大树上跳下来哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小金鱼",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小金鱼住在水里，不会在树上哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小松鼠认真地说，这条河的水（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小松鼠着急地说，昨天我的一个小伙伴不小心掉进河里，差点被水淹没啦！小朋友，小松鼠觉得河水怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "干透了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "河水满满的，可没有干透哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "很深",
+                  "correct": true,
+                  "effect": "sq_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！小小的松鼠觉得河水很深很深！"
+                    }
+                  ]
+                },
+                {
+                  "text": "热乎乎",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小松鼠说的是河水深浅，不是温度哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "一个说浅一个说深，小马不知道该（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "老牛伯伯说水很浅，小松鼠却说水很深，它们说的完全相反！小马立刻收回脚步，呆呆地站在河边。小朋友，小马现在不知道该怎么办啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "听谁的",
+                  "correct": true,
+                  "effect": "horse_stop",
+                  "voice": [
+                    {
+                      "text": "答对啦！老牛说很浅，松鼠说很深，小马不知道该听谁的了！"
+                    }
+                  ]
+                },
+                {
+                  "text": "吃什么",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小马不是在想吃什么，是在纠结听谁的呀！"
+                    }
+                  ]
+                },
+                {
+                  "text": "穿哪件",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小马没在挑衣服，是在纠结过不过河哦！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xm-lv5",
+          "num": 5,
+          "timeTag": "第5幕 · 动脑思考",
+          "title": "听妈妈讲道理",
+          "sceneType": "xm_think",
+          "sentence": "妈妈教小马要自己动脑试一试",
+          "winTitle": "第 5 关完成：明白道理啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小马跑回家，把事情告诉了（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马甩甩尾巴，决定先跑回家找最亲近的人商量商量。小朋友，小马回家去问谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "妈妈",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "答对啦！小马跑回家问温柔智慧的妈妈！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大灰狼",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小马可不会去找大灰狼商量哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "陌生人",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "遇到问题，小马回家问了自己的妈妈哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "妈妈提醒小马：老牛高大，小松鼠却很（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "妈妈温柔地摸摸小马的头说：光听别人说，自己不动脑筋是不行的。你想想，老牛身材又高又大，而小松鼠的个子怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "巨大",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小松鼠可一点也不巨大哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "矮小",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "真聪明！小松鼠个子小小的、很矮小，所以觉得水很深！"
+                    }
+                  ]
+                },
+                {
+                  "text": "笨重",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小松鼠灵巧又小巧，不是笨重哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "河水到底深不深，应该自己去（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马的身高既不像老牛那么高，也不像松鼠那么矮。妈妈鼓励小马说，想知道真实答案，要自己去怎么做呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "猜一猜",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "光靠瞎猜可不行哦，要亲自实践！"
+                    }
+                  ]
+                },
+                {
+                  "text": "哭一哭",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哭一哭可解决不了问题呀！"
+                    }
+                  ]
+                },
+                {
+                  "text": "试一试",
+                  "correct": true,
+                  "effect": "horse_step",
+                  "voice": [
+                    {
+                      "text": "说得太好啦！妈妈教小马要自己动脑筋，亲自去试一试！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xm-lv6",
+          "num": 6,
+          "timeTag": "第6幕 · 勇敢过河",
+          "title": "安全到达磨坊",
+          "sceneType": "xm_cross",
+          "sentence": "小马勇敢试一试安全过了河",
+          "winTitle": "《小马过河》圆满结束！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "小马回到河边，小心翼翼地（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "小马谢过妈妈，鼓起勇气重新回到河边。这一次它不慌也不怕，轻轻迈开了前蹄。小朋友，小马开始做什么啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "下水试",
+                  "correct": true,
+                  "effect": "horse_cross",
+                  "voice": [
+                    {
+                      "text": "答对啦！小马勇敢地迈出一步，小心翼翼地下水试探！"
+                    }
+                  ]
+                },
+                {
+                  "text": "躺下睡",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它没有躺下睡，而是勇敢地下河啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "扔麦子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小马背稳了麦子，可没有扔掉哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "小马发现，河水既不像老牛说的那么浅，也不像松鼠说的那么（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "哗啦啦，清凉的河水刚好漫过小马的膝盖！小马开心地笑了起来，原来河水既不浅，也不像松鼠说的那么怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "甜",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "河水不是甜甜的饮料哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "深",
+                  "correct": true,
+                  "effect": "horse_cross",
+                  "voice": [
+                    {
+                      "text": "答对啦！河水既没有那么浅，也没有松鼠说的那么深！"
+                    }
+                  ]
+                },
+                {
+                  "text": "烫",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "河水清清凉凉的，一点也不烫哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "小马稳稳当当地趟过小河，安全到达了（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "哒哒哒，小马一步步稳稳地走上了对岸，把麦子顺利送到了！小朋友，小马最终安全到达了哪里呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "山顶",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "磨坊在河对岸，不在高高的山顶哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "沙漠",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "绿油油的河岸边可没有沙漠哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "磨坊",
+                  "correct": true,
+                  "effect": "horse_win",
+                  "voice": [
+                    {
+                      "text": "太棒啦！小马勇敢试一试，安全过了河到达了磨坊！小朋友记住哦，遇到事情要多动脑筋，亲自试一试才知道真答案！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "san-zhi-xiao-zhu",
+      "title": "三只小猪",
+      "subtitle": "踏实最牢固 · 6关绘本",
+      "badge": "🐷",
+      "playable": true,
+      "levels": [
+        {
+          "id": "sz-lv1",
+          "num": 1,
+          "timeTag": "第1幕 · 各自建房",
+          "title": "三只小猪盖房子",
+          "sceneType": "sz_start",
+          "sentence": "三只小猪长大决定盖新房",
+          "winTitle": "第 1 关完成：准备盖新房！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "森林草地上住着三只可爱的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "绿油油的大草地上，有三只胖乎乎、粉嫩嫩的小兄弟长大啦，妈妈鼓励它们各自盖一间属于自己的小屋！小朋友，它们是谁呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "小鸭子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "粉嫩嫩胖乎乎的不是小鸭子哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "三只小猪",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！是三只可爱的小猪兄弟！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小狐狸",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "不是尖耳朵的小狐狸哦，再听听看！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "为了遮风挡雨、防备大灰狼，它们决定盖（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "森林里偶尔会有调皮的大灰狼出没，三只小猪商量着，要亲手盖一座结实的什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "新房子",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "真聪明！它们决定各自盖一座属于自己的新房子！"
+                    }
+                  ]
+                },
+                {
+                  "text": "纸飞机",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "纸飞机可不能住在里面遮风挡雨哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小秋千",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小秋千虽然好玩，但挡不住风雨和大灰狼哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "猪老大、猪老二爱偷懒，只有猪小弟最（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪大哥和猪二哥都想快点盖完去玩耍，可是猪小弟决定踏踏实实干活。小朋友，猪小弟最怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "爱哭",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "猪小弟可坚强啦，一点也不爱哭！"
+                    }
+                  ]
+                },
+                {
+                  "text": "调皮",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "猪小弟最认真踏实，不调皮哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "勤劳",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "太棒啦！只有猪小弟最勤劳认真！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sz-lv2",
+          "num": 2,
+          "timeTag": "第2幕 · 大哥盖屋",
+          "title": "轻轻的茅草屋",
+          "sceneType": "sz_straw",
+          "sentence": "猪大哥用稻草搭了茅草屋",
+          "winTitle": "第 2 关完成：茅草屋搭好啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "猪大哥想偷懒，找来一大捆轻飘飘的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪大哥不想费力气，看见路边堆着金黄色的干草，乐滋滋地抱了回来！小朋友，猪大哥选了什么材料盖房子呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "稻草",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！猪大哥找来了轻飘飘的稻草！"
+                    }
+                  ]
+                },
+                {
+                  "text": "铁块",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "铁块那么重，爱偷懒的猪大哥可搬不动哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "大石头",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "猪大哥嫌石头太沉，没选大石头哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "没过半天，猪大哥就搭好了一座（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "捆一捆，堆一堆，猪大哥三下五除二就完工了，开心地躺在草地上玩耍！小朋友，它搭好了一座什么屋子呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "水晶宫",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "稻草可搭不出水晶宫哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "茅草屋",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "真聪明！猪大哥很快搭好了一座茅草屋！"
+                    }
+                  ]
+                },
+                {
+                  "text": "冰淇淋屋",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "太阳一晒冰淇淋就化啦，不是冰淇淋屋哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "稻草搭的房子风一吹就晃，一点也不（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪小弟走过来看了看，摇摇头提醒大哥：稻草太轻啦，要是大灰狼来了可怎么办呀？小朋友，茅草屋怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "漂亮",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "猪小弟担心的不是漂亮不漂亮，是结不结实哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "温暖",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "再听听别的卡片，想想风一吹就晃说明什么！"
+                    }
+                  ]
+                },
+                {
+                  "text": "牢固",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！稻草搭的茅草屋一点也不牢固！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sz-lv3",
+          "num": 3,
+          "timeTag": "第3幕 · 二哥盖屋",
+          "title": "简易的木头屋",
+          "sceneType": "sz_wood",
+          "sentence": "猪二哥用木头钉了木头屋",
+          "winTitle": "第 3 关完成：木头屋钉好啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "猪二哥比大哥勤快一点，砍来了一些（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪二哥觉得茅草屋确实太松散了，于是找来锤子和钉子，准备用硬一点的材料！小朋友，猪二哥选了什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "木头",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！猪二哥选了木头来盖房子！"
+                    }
+                  ]
+                },
+                {
+                  "text": "棉花",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "棉花软绵绵的，可盖不成房子哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "树叶",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "树叶太薄啦，猪二哥用的是木头哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "叮叮当当两天后，它盖好了一座（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪二哥叮叮当当地敲着钉子，只花了两天就觉得差不多啦，赶紧丢下锤子去玩游戏！小朋友，它盖好了一座什么屋子呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "大城堡",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "两天可盖不出大城堡哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "木头屋",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "真棒！猪二哥盖好了一座简易的木头屋！"
+                    }
+                  ]
+                },
+                {
+                  "text": "玻璃屋",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "木头搭出来的不是玻璃屋哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "猪二哥还没钉紧就跑去玩，木板之间还有（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "因为太着急去玩耍，猪二哥没有把木板钉牢，风呼呼地往屋里灌呢。小朋友，木板之间留下了什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "大缝隙",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！偷工减料的木头屋留下了好多大缝隙！"
+                    }
+                  ]
+                },
+                {
+                  "text": "巧克力",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哈哈，木板之间可不会夹着巧克力呀！"
+                    }
+                  ]
+                },
+                {
+                  "text": "彩虹桥",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "木板上没有彩虹桥哦，再选一次吧！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sz-lv4",
+          "num": 4,
+          "timeTag": "第4幕 · 小弟盖屋",
+          "title": "坚固的红砖屋",
+          "sceneType": "sz_brick",
+          "sentence": "猪小弟辛勤砌了坚固的砖头屋",
+          "winTitle": "第 4 关完成：红砖小屋落成啦！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "猪小弟不怕累，一块一块搬来结实的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "猪小弟满头大汗，从早忙到晚，一点也不偷懒！它选了最重、最结实的建筑材料。小朋友，猪小弟用的是什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "红砖头",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "答对啦！猪小弟搬来一块块结实的红砖头！"
+                    }
+                  ]
+                },
+                {
+                  "text": "泡沫箱",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "泡沫箱轻轻一踩就碎啦，猪小弟可不用它！"
+                    }
+                  ]
+                },
+                {
+                  "text": "纸箱子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "纸箱子淋雨就湿透啦，再听听别的卡片！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "猪小弟抹上水泥，认真砌成了一座（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "一块砖，一勺泥，猪小弟花了好几天功夫，连烟囱和厚木门都修得整整齐齐！小朋友，它盖出了一座什么屋子呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "帐篷",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "砖头水泥砌出来的不是帐篷哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "砖头屋",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "真聪明！猪小弟盖出了一座漂漂亮亮的红砖头屋！"
+                    }
+                  ]
+                },
+                {
+                  "text": "鸟窝",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "哈哈，小猪可不住在树上的鸟窝里哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "用力推一推墙壁，红砖屋纹丝不动，非常（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "大功告成！猪小弟骄傲地拍了拍厚厚的砖墙，不管是刮大风还是下大雨都不怕啦！小朋友，这座砖头屋怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "脆弱",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "红砖屋一点也不脆弱哦，再听听看！"
+                    }
+                  ]
+                },
+                {
+                  "text": "摇晃",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它纹丝不动，可不会摇晃哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "坚固",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "太棒啦！猪小弟辛勤砌出了一座非常坚固的砖头屋！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sz-lv5",
+          "num": 5,
+          "timeTag": "第5幕 · 灰狼来了",
+          "title": "吹倒草屋和木屋",
+          "sceneType": "sz_wolf",
+          "sentence": "大灰狼呼呼吹倒了草屋和木屋",
+          "winTitle": "第 5 关完成：快跑进砖头屋！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "有一天，草丛里溜出了一只坏坏的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "不好啦！这天下午，森林里溜出一只尖耳朵、大尾巴的家伙，肚子里咕噜噜叫着，盯上了小猪们的房子！小朋友，是谁来了呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "大灰狼",
+                  "correct": true,
+                  "effect": "wolf_blow",
+                  "voice": [
+                    {
+                      "text": "答对啦！是调皮坏坏的大灰狼来了！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小白兔",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "温柔的小白兔可不会欺负小猪哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "小绵羊",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "小绵羊很善良，不是它哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "大灰狼鼓起腮帮子，对着草屋和木屋用力（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "大灰狼走到茅草屋和木头屋门前，深吸了一大口气，腮帮子鼓得像个大气球！小朋友，大灰狼用力做什么呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "唱歌",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "大灰狼鼓起腮帮子可不是在唱歌哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "吹气",
+                  "correct": true,
+                  "effect": "wolf_blow",
+                  "voice": [
+                    {
+                      "text": "呼——！答对啦！大灰狼用力吹气，把不牢固的草屋和木屋都吹倒啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "写字",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它没有在写字，正在用力呼呼吹气呢！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "猪大哥和猪二哥吓得赶紧跑进了小弟的（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "茅草飞上了天，木板散了一地！猪大哥和猪二哥撒腿就跑，冲向了最安全的地方！小朋友，它们躲进了哪里呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "草丛里",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "躲在草丛里马上就会被发现哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "河水里",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它们没有跳进河水里，而是跑去找猪小弟啦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "砖头屋",
+                  "correct": true,
+                  "effect": "pig_jump",
+                  "voice": [
+                    {
+                      "text": "太棒啦！兄弟俩赶紧跑进了猪小弟坚固的砖头屋！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sz-lv6",
+          "num": 6,
+          "timeTag": "第6幕 · 赶跑灰狼",
+          "title": "团结勤劳胜利啦",
+          "sceneType": "sz_win",
+          "sentence": "坚固砖头屋赶跑了大灰狼",
+          "winTitle": "《三只小猪》圆满结束！",
+          "steps": [
+            {
+              "slotIndex": 0,
+              "template": "大灰狼对着红砖屋使劲吹，砖头屋（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "大灰狼追到砖头屋门口，鼓足全身力气呼呼吹了好几回，吹得自己脸都红了！小朋友，坚固的砖头屋怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "纹丝不动",
+                  "correct": true,
+                  "effect": "wolf_fail",
+                  "voice": [
+                    {
+                      "text": "答对啦！厚厚的红砖屋纹丝不动，大灰狼一点办法也没有！"
+                    }
+                  ]
+                },
+                {
+                  "text": "飞走了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "红砖屋这么结实，才不会被吹飞呢！"
+                    }
+                  ]
+                },
+                {
+                  "text": "散架了",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "只有偷懒盖的草屋木屋会散架，砖头屋稳稳的哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 1,
+              "template": "大灰狼又累又晕，最后夹着尾巴（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "大灰狼气喘吁吁、头晕眼花，再也没力气捣乱啦！它知道打不开这扇厚木门，只好灰溜溜地离开了。小朋友，大灰狼最后怎么啦？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "逃跑了",
+                  "correct": true,
+                  "effect": "wolf_run",
+                  "voice": [
+                    {
+                      "text": "太棒啦！大灰狼夹着尾巴灰溜溜地逃跑了！"
+                    }
+                  ]
+                },
+                {
+                  "text": "请吃饭",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "大灰狼可没有请大家吃饭哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "盖房子",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "它吓得赶紧逃跑了，没留下来盖房子哦！"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "slotIndex": 2,
+              "template": "三只小猪明白了，做事不能偷懒，要（ ？ ）",
+              "introVoice": [
+                {
+                  "text": "大灰狼再也不敢来啦！猪大哥和猪二哥紧紧抱住猪小弟，再也不贪玩偷懒了。小朋友，这个故事告诉我们做事要怎么样呀？",
+                  "rate": 0.9,
+                  "pitch": 1.1
+                }
+              ],
+              "choices": [
+                {
+                  "text": "马马虎虎",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "马马虎虎盖的房子可不牢固哦！"
+                    }
+                  ]
+                },
+                {
+                  "text": "半途而废",
+                  "correct": false,
+                  "effect": "shake",
+                  "voice": [
+                    {
+                      "text": "半途而废是不行的哦，再听听别的卡片！"
+                    }
+                  ]
+                },
+                {
+                  "text": "踏实认真",
+                  "correct": true,
+                  "effect": "pig_win",
+                  "voice": [
+                    {
+                      "text": "说得太棒啦！坚固的砖头屋赶跑了大灰狼！小朋友记住哦，做任何事情都要像猪小弟一样踏实认真，不偷懒！"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
