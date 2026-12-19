@@ -1,62 +1,964 @@
 {
-  "style": "Studio Ghibli meets soft Chinese watercolor/gouache children picture book",
+  "version": "2.0.0",
+  "defaultStyle": "ghibli-watercolor",
+  "styles": [
+    {
+      "id": "ghibli-watercolor",
+      "name": "吉卜力水彩绘本风",
+      "prompt": "Studio Ghibli meets soft Chinese watercolor/gouache children picture book"
+    },
+    {
+      "id": "pixar-3d",
+      "name": "皮克斯 3D 绘本风（预留）",
+      "prompt": "Warm Pixar 3D animated film children storybook style"
+    },
+    {
+      "id": "chinese-ink",
+      "name": "国风淡彩水墨风（预留）",
+      "prompt": "Gentle traditional Chinese ink-wash watercolor children storybook"
+    },
+    {
+      "id": "anime-cel",
+      "name": "日系清新动漫风",
+      "prompt": "2D Japanese children anime cel-shaded style, clean dark brown ink outlines, expressive anime eyes, Studio Ghibli bright sky scenery"
+    }
+  ],
+  "categories": [
+    {
+      "id": "animals",
+      "name": "动物",
+      "icon": "🐾"
+    },
+    {
+      "id": "people",
+      "name": "人物",
+      "icon": "🧑‍🌾"
+    },
+    {
+      "id": "fruits",
+      "name": "水果食物",
+      "icon": "🍎"
+    },
+    {
+      "id": "scenes",
+      "name": "场景底图",
+      "icon": "🏞️"
+    },
+    {
+      "id": "props",
+      "name": "道具插画",
+      "icon": "🎈"
+    }
+  ],
   "voice": {
     "engine": "edge-tts",
     "voice": "zh-CN-XiaoxiaoNeural",
     "rate": "-15%",
     "pitch": "+2Hz"
   },
-  "scenes": {
-    "field_stump": {
+  "items": [
+    {
+      "id": "dog_idle",
+      "name": "红围巾小狗",
+      "pose": "站立微笑",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/dog/idle.png",
+      "tags": [
+        "小狗",
+        "动物",
+        "主角",
+        "红围巾",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 359,
+      "height": 380,
+      "sizeKB": 205.2,
+      "transparent": true
+    },
+    {
+      "id": "dog_happy",
+      "name": "红围巾小狗",
+      "pose": "开心跳跃",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/dog/happy.png",
+      "tags": [
+        "小狗",
+        "动物",
+        "开心",
+        "跳跃",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 379,
+      "height": 380,
+      "sizeKB": 196.9,
+      "transparent": true
+    },
+    {
+      "id": "rabbit_run",
+      "name": "小白兔",
+      "pose": "疾驰奔跑",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/rabbit/run.png",
+      "tags": [
+        "兔子",
+        "动物",
+        "奔跑",
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "usedIn": [
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "width": 360,
+      "height": 227,
+      "sizeKB": 95.7,
+      "transparent": true
+    },
+    {
+      "id": "rabbit_dizzy",
+      "name": "小白兔",
+      "pose": "撞晕螺旋眼",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/rabbit/dizzy.png",
+      "tags": [
+        "兔子",
+        "动物",
+        "晕倒",
+        "睡觉",
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "usedIn": [
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "width": 222,
+      "height": 320,
+      "sizeKB": 93.0,
+      "transparent": true
+    },
+    {
+      "id": "rabbit_happy",
+      "name": "小白兔",
+      "pose": "温柔微笑",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/rabbit/happy.png",
+      "tags": [
+        "兔子",
+        "动物",
+        "微笑",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 154,
+      "height": 340,
+      "sizeKB": 79.8,
+      "transparent": true
+    },
+    {
+      "id": "bird_fly",
+      "name": "蓝羽小鸟",
+      "pose": "展翅飞翔",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/bird/fly.png",
+      "tags": [
+        "小鸟",
+        "动物",
+        "飞翔",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 280,
+      "height": 219,
+      "sizeKB": 77.6,
+      "transparent": true
+    },
+    {
+      "id": "elephant_spray",
+      "name": "小蓝象",
+      "pose": "扬鼻浇花",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/elephant/spray.png",
+      "tags": [
+        "大象",
+        "小象",
+        "动物",
+        "浇花",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 380,
+      "height": 342,
+      "sizeKB": 169.1,
+      "transparent": true
+    },
+    {
+      "id": "farmer_idle",
+      "name": "宋代小农夫",
+      "pose": "扛锄劳作",
+      "category": "people",
+      "style": "ghibli-watercolor",
+      "path": "characters/farmer/idle.png",
+      "tags": [
+        "农夫",
+        "人物",
+        "锄头",
+        "守株待兔"
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 283,
+      "height": 480,
+      "sizeKB": 158.1,
+      "transparent": true
+    },
+    {
+      "id": "farmer_happy",
+      "name": "宋代小农夫",
+      "pose": "开心抱起小白兔",
+      "category": "people",
+      "style": "ghibli-watercolor",
+      "path": "characters/farmer/happy_hold_rabbit.png",
+      "tags": [
+        "农夫",
+        "人物",
+        "开心",
+        "抱兔子",
+        "守株待兔"
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 191,
+      "height": 480,
+      "sizeKB": 145.2,
+      "transparent": true
+    },
+    {
+      "id": "farmer_wait",
+      "name": "宋代小农夫",
+      "pose": "盘腿托腮傻等",
+      "category": "people",
+      "style": "ghibli-watercolor",
+      "path": "characters/farmer/sitting_wait.png",
+      "tags": [
+        "农夫",
+        "人物",
+        "等待",
+        "守株待兔"
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 338,
+      "height": 440,
+      "sizeKB": 212.9,
+      "transparent": true
+    },
+    {
+      "id": "farmer_sad",
+      "name": "宋代小农夫",
+      "pose": "挠头懊悔叹气",
+      "category": "people",
+      "style": "ghibli-watercolor",
+      "path": "characters/farmer/sad_sigh.png",
+      "tags": [
+        "农夫",
+        "人物",
+        "后悔",
+        "守株待兔"
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 236,
+      "height": 480,
+      "sizeKB": 154.9,
+      "transparent": true
+    },
+    {
+      "id": "fruit_apple",
+      "name": "红苹果",
+      "pose": "水彩单果",
+      "category": "fruits",
+      "style": "ghibli-watercolor",
+      "path": "fruits/apple.png",
+      "tags": [
+        "苹果",
+        "水果",
+        "野餐",
+        "食物"
+      ],
+      "usedIn": [
+        "通用实验素材"
+      ],
+      "width": 231,
+      "height": 280,
+      "sizeKB": 103.1,
+      "transparent": true
+    },
+    {
+      "id": "fruit_carrot",
+      "name": "脆胡萝卜",
+      "pose": "水彩蔬菜",
+      "category": "fruits",
+      "style": "ghibli-watercolor",
+      "path": "fruits/carrot.png",
+      "tags": [
+        "胡萝卜",
+        "蔬菜",
+        "水果",
+        "兔子食物"
+      ],
+      "usedIn": [
+        "通用实验素材"
+      ],
+      "width": 203,
+      "height": 280,
+      "sizeKB": 65.5,
+      "transparent": true
+    },
+    {
+      "id": "scene_dog_morning",
+      "name": "清晨童话木屋草地",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
+      "path": "scenes/dog_morning_cottage.jpg",
+      "tags": [
+        "清晨",
+        "木屋",
+        "草地",
+        "小路",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 269.7,
+      "transparent": false
+    },
+    {
+      "id": "scene_dog_river",
+      "name": "阳光森林小河",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
+      "path": "scenes/dog_river_forest.jpg",
+      "tags": [
+        "小河",
+        "森林",
+        "大树",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 254.3,
+      "transparent": false
+    },
+    {
+      "id": "scene_dog_garden",
+      "name": "鲜花花园与野餐草坪",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
+      "path": "scenes/dog_garden_picnic.jpg",
+      "tags": [
+        "花园",
+        "鲜花",
+        "野餐",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 261.5,
+      "transparent": false
+    },
+    {
+      "id": "scene_dog_night",
+      "name": "星空暖灯木屋夜晚",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
+      "path": "scenes/dog_night_party.jpg",
+      "tags": [
+        "星空",
+        "月亮",
+        "夜晚",
+        "派对",
+        "小狗的一天"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 231.9,
+      "transparent": false
+    },
+    {
+      "id": "scene_field_stump",
+      "name": "金黄田野与大树桩",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
       "path": "scenes/field_stump.jpg",
       "tags": [
         "田野",
-        "树桩",
+        "大树桩",
         "农舍",
         "守株待兔"
-      ]
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 260.5,
+      "transparent": false
     },
-    "field_weeds": {
+    {
+      "id": "scene_field_weeds",
+      "name": "荒芜杂草田野",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
       "path": "scenes/field_weeds.jpg",
       "tags": [
         "荒芜",
         "杂草",
+        "阴天",
         "守株待兔"
-      ]
+      ],
+      "usedIn": [
+        "守株待兔"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 246.3,
+      "transparent": false
     },
-    "field_harvest": {
+    {
+      "id": "scene_field_harvest",
+      "name": "金黄大丰收田野",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
       "path": "scenes/field_harvest.jpg",
       "tags": [
         "丰收",
-        "金黄田野",
-        "守株待兔"
-      ]
-    }
-  },
-  "characters": {
-    "farmer": {
-      "idle": "characters/farmer/idle.png",
-      "happy_hold_rabbit": "characters/farmer/happy_hold_rabbit.png",
-      "sitting_wait": "characters/farmer/sitting_wait.png",
-      "sad_sigh": "characters/farmer/sad_sigh.png"
+        "秋天",
+        "阳光",
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "usedIn": [
+        "守株待兔",
+        "龟兔赛跑"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 264.8,
+      "transparent": false
     },
-    "rabbit": {
-      "run": "characters/rabbit/run.png",
-      "dizzy": "characters/rabbit/dizzy.png"
-    }
-  },
-  "cards": {
-    "river": {
-      "label": "小河",
-      "path": "cards/river.jpg"
+    {
+      "id": "prop_card_river",
+      "name": "小河绘本卡",
+      "pose": "方形插画",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "cards/river.jpg",
+      "tags": [
+        "小河",
+        "卡片",
+        "道具"
+      ],
+      "usedIn": [
+        "守株待兔 Demo"
+      ],
+      "width": 256,
+      "height": 256,
+      "sizeKB": 11.2,
+      "transparent": false
     },
-    "stump": {
-      "label": "大树桩",
-      "path": "cards/stump.jpg"
+    {
+      "id": "prop_card_stump",
+      "name": "大树桩绘本卡",
+      "pose": "方形插画",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "cards/stump.jpg",
+      "tags": [
+        "大树桩",
+        "卡片",
+        "道具"
+      ],
+      "usedIn": [
+        "守株待兔 Demo"
+      ],
+      "width": 256,
+      "height": 256,
+      "sizeKB": 12.7,
+      "transparent": false
     },
-    "cottage": {
-      "label": "小木屋",
-      "path": "cards/cottage.jpg"
+    {
+      "id": "prop_card_cottage",
+      "name": "小木屋绘本卡",
+      "pose": "方形插画",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "cards/cottage.jpg",
+      "tags": [
+        "小木屋",
+        "卡片",
+        "道具"
+      ],
+      "usedIn": [
+        "守株待兔 Demo"
+      ],
+      "width": 256,
+      "height": 256,
+      "sizeKB": 10.5,
+      "transparent": false
+    },
+    {
+      "id": "prop_river_stone",
+      "name": "河边苔藓圆石",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/river_stone.png",
+      "tags": [
+        "石头",
+        "鹅卵石",
+        "苔藓",
+        "小狗的一天",
+        "道具"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 240,
+      "height": 150,
+      "sizeKB": 58.7,
+      "transparent": true
+    },
+    {
+      "id": "prop_flower_pink",
+      "name": "粉红水彩小花",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/flower_pink.png",
+      "tags": [
+        "鲜花",
+        "粉红花",
+        "花园",
+        "小狗的一天",
+        "道具"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 146,
+      "height": 260,
+      "sizeKB": 40.3,
+      "transparent": true
+    },
+    {
+      "id": "prop_flower_yellow",
+      "name": "金黄水彩小花",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/flower_yellow.png",
+      "tags": [
+        "鲜花",
+        "向日葵",
+        "雏菊",
+        "花园",
+        "小狗的一天",
+        "道具"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 165,
+      "height": 260,
+      "sizeKB": 62.7,
+      "transparent": true
+    },
+    {
+      "id": "prop_beach_ball",
+      "name": "水彩复古彩条皮球",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/beach_ball.png",
+      "tags": [
+        "皮球",
+        "球",
+        "玩具",
+        "小狗的一天",
+        "道具"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 237,
+      "height": 240,
+      "sizeKB": 67.4,
+      "transparent": true
+    },
+    {
+      "id": "horse_walk",
+      "name": "驮麦小棕马",
+      "pose": "微笑行走",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/horse/walk.png",
+      "tags": [
+        "小马",
+        "动物",
+        "麦子",
+        "小马过河",
+        "DrawThings本机生成"
+      ],
+      "usedIn": [
+        "小马过河"
+      ],
+      "width": 235,
+      "height": 347,
+      "sizeKB": 71.2,
+      "transparent": true
+    },
+    {
+      "id": "prop_lantern",
+      "name": "水彩暖光红灯笼",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/lantern.png",
+      "tags": [
+        "灯笼",
+        "小灯",
+        "夜晚",
+        "小狗的一天",
+        "道具"
+      ],
+      "usedIn": [
+        "小狗的一天"
+      ],
+      "width": 113,
+      "height": 260,
+      "sizeKB": 28.4,
+      "transparent": true
+    },
+    {
+      "id": "scene_race_track",
+      "name": "森林阳光赛道与终点旗",
+      "pose": "16:9 场景",
+      "category": "scenes",
+      "style": "ghibli-watercolor",
+      "path": "scenes/race_track.jpg",
+      "tags": [
+        "赛道",
+        "森林",
+        "终点旗",
+        "龟兔赛跑"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 1280,
+      "height": 720,
+      "sizeKB": 229.3,
+      "transparent": false
+    },
+    {
+      "id": "turtle_walk",
+      "name": "努力小乌龟",
+      "pose": "认真爬行",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/turtle/walk.png",
+      "tags": [
+        "乌龟",
+        "动物",
+        "龟兔赛跑"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 340,
+      "height": 312,
+      "sizeKB": 134.9,
+      "transparent": true
+    },
+    {
+      "id": "ox_idle",
+      "name": "慈祥老黄牛",
+      "pose": "河边微笑",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/ox/idle.png",
+      "tags": [
+        "老牛",
+        "黄牛",
+        "动物",
+        "小马过河"
+      ],
+      "usedIn": [
+        "小马过河"
+      ],
+      "width": 282,
+      "height": 380,
+      "sizeKB": 129.1,
+      "transparent": true
+    },
+    {
+      "id": "squirrel_alert",
+      "name": "大尾巴小松鼠",
+      "pose": "着急提醒",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/squirrel/alert.png",
+      "tags": [
+        "松鼠",
+        "动物",
+        "小马过河"
+      ],
+      "usedIn": [
+        "小马过河"
+      ],
+      "width": 229,
+      "height": 300,
+      "sizeKB": 91.4,
+      "transparent": true
+    },
+    {
+      "id": "pig_happy",
+      "name": "背带裤小粉猪",
+      "pose": "开心微笑",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/pig/happy.png",
+      "tags": [
+        "小猪",
+        "动物",
+        "三只小猪"
+      ],
+      "usedIn": [
+        "三只小猪"
+      ],
+      "width": 213,
+      "height": 340,
+      "sizeKB": 91.4,
+      "transparent": true
+    },
+    {
+      "id": "wolf_blow",
+      "name": "滑稽大灰狼",
+      "pose": "鼓腮吹风",
+      "category": "animals",
+      "style": "ghibli-watercolor",
+      "path": "characters/wolf/blow.png",
+      "tags": [
+        "大灰狼",
+        "动物",
+        "三只小猪"
+      ],
+      "usedIn": [
+        "三只小猪"
+      ],
+      "width": 292,
+      "height": 380,
+      "sizeKB": 102.1,
+      "transparent": true
+    },
+    {
+      "id": "prop_house_straw",
+      "name": "水彩茅草屋",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/house_straw.png",
+      "tags": [
+        "茅草屋",
+        "房子",
+        "三只小猪",
+        "道具"
+      ],
+      "usedIn": [
+        "三只小猪"
+      ],
+      "width": 380,
+      "height": 348,
+      "sizeKB": 171.8,
+      "transparent": true
+    },
+    {
+      "id": "prop_house_wood",
+      "name": "水彩木头屋",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/house_wood.png",
+      "tags": [
+        "木头屋",
+        "房子",
+        "三只小猪",
+        "道具"
+      ],
+      "usedIn": [
+        "三只小猪"
+      ],
+      "width": 380,
+      "height": 333,
+      "sizeKB": 177.9,
+      "transparent": true
+    },
+    {
+      "id": "prop_house_brick",
+      "name": "水彩红砖屋",
+      "pose": "透明道具",
+      "category": "props",
+      "style": "ghibli-watercolor",
+      "path": "props/house_brick.png",
+      "tags": [
+        "红砖屋",
+        "砖头屋",
+        "房子",
+        "三只小猪",
+        "道具"
+      ],
+      "usedIn": [
+        "三只小猪"
+      ],
+      "width": 380,
+      "height": 366,
+      "sizeKB": 267.5,
+      "transparent": true
+    },
+    {
+      "id": "scene_race_track_anime",
+      "name": "动漫风森林赛跑赛道",
+      "pose": "白昼清新草地",
+      "category": "scenes",
+      "style": "anime-cel",
+      "path": "scenes/scene_race_track_anime.jpg",
+      "tags": [
+        "赛道",
+        "龟兔赛跑",
+        "草地",
+        "大树",
+        "蓝天白云",
+        "动漫"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 1024,
+      "height": 576,
+      "sizeKB": 166.4,
+      "transparent": false
+    },
+    {
+      "id": "animal_turtle_anime",
+      "name": "动漫小乌龟",
+      "pose": "四足朝右稳步前进",
+      "category": "animals",
+      "style": "anime-cel",
+      "path": "animals/animal_turtle_anime.png",
+      "tags": [
+        "乌龟",
+        "龟兔赛跑",
+        "动物",
+        "运动发带",
+        "动漫"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 360,
+      "height": 274,
+      "sizeKB": 87.0,
+      "transparent": true
+    },
+    {
+      "id": "animal_rabbit_run_anime",
+      "name": "动漫小白兔",
+      "pose": "红发带开心奔跑",
+      "category": "animals",
+      "style": "anime-cel",
+      "path": "animals/animal_rabbit_run_anime.png",
+      "tags": [
+        "兔子",
+        "小白兔",
+        "龟兔赛跑",
+        "奔跑",
+        "运动发带",
+        "动漫"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 244,
+      "height": 358,
+      "sizeKB": 82.7,
+      "transparent": true
+    },
+    {
+      "id": "animal_rabbit_sleep_anime",
+      "name": "动漫小白兔",
+      "pose": "红发带蜷缩打盹",
+      "category": "animals",
+      "style": "anime-cel",
+      "path": "animals/animal_rabbit_sleep_anime.png",
+      "tags": [
+        "兔子",
+        "小白兔",
+        "龟兔赛跑",
+        "睡觉",
+        "打盹",
+        "动漫"
+      ],
+      "usedIn": [
+        "龟兔赛跑"
+      ],
+      "width": 358,
+      "height": 360,
+      "sizeKB": 84.4,
+      "transparent": true
     }
-  }
+  ]
 }

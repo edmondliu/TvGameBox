@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TvGameBox · 绘本素材库管理后台</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --surface-warm: #fffbf2;
+      --border: #e6dac6;
+      --text: #2c1d0e;
+      --muted: #78644f;
+      --accent: #ea580c;
+      --accent-soft: #fff1e6;
+      --gold: #d97706;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* 顶栏 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25);
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; }
+    .brand p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .header-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-btn {
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      border-color: var(--gold);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 28px 60px;
+    }
+
+    /* 统计卡片 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 4px 12px rgba(69, 26, 3, 0.04);
+    }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 28px; font-weight: 900; margin-top: 6px; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--gold); margin-top: 4px; font-weight: 600; }
+
+    /* 筛选工具栏 */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--gold); }
+    .pill.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    }
+    .pill .cnt {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .pill.active .cnt { background: rgba(255, 255, 255, 0.25); }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .search-box::before {
+      content: "🔍";
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+    }
+
+    /* 素材网格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(69, 26, 3, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #f59e0b;
+      box-shadow: 0 14px 28px rgba(69, 26, 3, 0.12);
+    }
+    .thumb-wrap {
+      position: relative;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid #f0e6d6;
+    }
+    .thumb-wrap.checker {
+      background-color: #f3f4f6;
+      background-image:
+        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+    }
+    .thumb-wrap.scene { background: #1e293b; }
+    .thumb-wrap img {
+      max-width: 92%;
+      max-height: 90%;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .thumb-wrap.scene img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+    }
+    .card:hover .thumb-wrap img { transform: scale(1.04); }
+
+    .badge-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 251, 242, 0.92);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      font-size: 12px;
+      font-weight: 800;
+      color: #92400e;
+    }
+    .badge-fmt {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .card-pose {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 11px;
+      color: #6b543b;
+      background: #f5ede0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    .act-btn {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .act-btn:hover {
+      border-color: var(--gold);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* 大图预览灯箱 */
+    .lightbox {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: rgba(15, 23, 42, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-box {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 920px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-stage {
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: background 0.2s ease;
+    }
+    .lb-stage.bg-checker {
+      background-color: #f3f4f6;
+      background-image:
+        linear-gradient(45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(-45deg, #d1d5db 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d1d5db 75%),
+        linear-gradient(-45deg, transparent 75%, #d1d5db 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .lb-stage.bg-dark { background: #1e293b; }
+    .lb-stage.bg-warm { background: #fef3c7; }
+    .lb-stage.bg-white { background: #ffffff; }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .lb-footer {
+      padding: 16px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .bg-switch { display: flex; gap: 6px; align-items: center; }
+    .bg-dot {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bg-dot.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c1d0e;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎨</div>
+      <div>
+        <h1>TvGameBox · 绘本素材库管理后台</h1>
+        <p>统一管理动物、人物、水果、场景与道具素材 · 供 AI Skill 优先复用做实验</p>
+      </div>
+    </div>
+    <div class="header-links">
+      <a class="nav-btn" href="/platform/index.html" target="_blank">🎮 打开游戏大厅</a>
+      <a class="nav-btn" href="/admin/" target="_blank">🛠️ 游戏管理后台</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="pills" id="style-pills"></div>
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="搜索名称、ID、标签（如：小狗、水果、夜晚）..." />
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="pills" id="category-pills"></div>
+      </div>
+    </section>
+
+    <section class="grid" id="asset-grid"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-box">
+      <div class="lb-stage bg-checker" id="lb-stage">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lb-footer">
+        <div>
+          <strong id="lb-title" style="font-size:17px;"></strong>
+          <div id="lb-meta" style="font-size:12px;color:#78644f;margin-top:4px;"></div>
+        </div>
+        <div class="bg-switch">
+          <span style="font-size:12px;color:#78644f;">验抠图底色：</span>
+          <button class="bg-dot active" data-bg="bg-checker">棋盘格</button>
+          <button class="bg-dot" data-bg="bg-dark">深色</button>
+          <button class="bg-dot" data-bg="bg-warm">暖米色</button>
+          <button class="bg-dot" data-bg="bg-white">纯白</button>
+          <button class="bg-dot" id="lb-close" style="margin-left:8px;">✕ 关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var catalog = null;
+      var activeStyle = 'all';
+      var activeCat = 'all';
+      var searchKw = '';
+
+      var statsGrid = document.getElementById('stats-grid');
+      var stylePills = document.getElementById('style-pills');
+      var catPills = document.getElementById('category-pills');
+      var assetGrid = document.getElementById('asset-grid');
+      var searchInput = document.getElementById('search-input');
+      var lightbox = document.getElementById('lightbox');
+      var lbStage = document.getElementById('lb-stage');
+      var lbImg = document.getElementById('lb-img');
+      var lbTitle = document.getElementById('lb-title');
+      var lbMeta = document.getElementById('lb-meta');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+
+      function copyText(txt, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('已复制 ' + label + '：' + txt);
+          });
+        } else {
+          showToast(label + '：' + txt);
+        }
+      }
+
+      function catInfo(catId) {
+        var cats = (catalog && catalog.categories) || [];
+        for (var i = 0; i < cats.length; i++) {
+          if (cats[i].id === catId) return cats[i];
+        }
+        return { id: catId, name: catId, icon: '📦' };
+      }
+
+      function styleName(styleId) {
+        var styles = (catalog && catalog.styles) || [];
+        for (var i = 0; i < styles.length; i++) {
+          if (styles[i].id === styleId) return styles[i].name;
+        }
+        return styleId;
+      }
+
+      function renderStats() {
+        var items = catalog.items || [];
+        var totalKB = items.reduce(function (acc, it) { return acc + (it.sizeKB || 0); }, 0);
+        var pngCnt = items.filter(function (it) { return it.transparent; }).length;
+        var sceneCnt = items.filter(function (it) { return it.category === 'scenes'; }).length;
+        var usedStyles = {};
+        items.forEach(function (it) { usedStyles[it.style] = true; });
+
+        var cards = [
+          { label: '素材总数', value: items.length, sub: '支持 Skill 优先复用' },
+          { label: '透明立绘 / 道具', value: pngCnt, sub: 'PNG 绿幕精抠透明通道' },
+          { label: '16:9 绘本场景', value: sceneCnt, sub: '1280×720 电视高清底图' },
+          { label: '已收录画风', value: Object.keys(usedStyles).length, sub: '主推：吉卜力水彩绘本风' },
+          { label: '素材库总占用', value: (totalKB / 1024).toFixed(2) + ' MB', sub: '本地零依赖秒加载' }
+        ];
+        statsGrid.innerHTML = cards.map(function (c) {
+          return '<div class="stat-card"><div class="stat-label">' + c.label + '</div><div class="stat-value">' + c.value + '</div><div class="stat-sub">' + c.sub + '</div></div>';
+        }).join('');
+      }
+
+      function renderFilters() {
+        var items = catalog.items || [];
+        var sHtml = '<span class="pill-label">画风：</span>';
+        sHtml += '<button class="pill ' + (activeStyle === 'all' ? 'active' : '') + '" data-style="all">全部风格 <span class="cnt">' + items.length + '</span></button>';
+        (catalog.styles || []).forEach(function (st) {
+          var cnt = items.filter(function (it) { return it.style === st.id; }).length;
+          sHtml += '<button class="pill ' + (activeStyle === st.id ? 'active' : '') + '" data-style="' + st.id + '">' + st.name + ' <span class="cnt">' + cnt + '</span></button>';
+        });
+        stylePills.innerHTML = sHtml;
+
+        var cHtml = '<span class="pill-label">分类：</span>';
+        var styleFiltered = items.filter(function (it) { return activeStyle === 'all' || it.style === activeStyle; });
+        cHtml += '<button class="pill ' + (activeCat === 'all' ? 'active' : '') + '" data-cat="all">📚 全部 <span class="cnt">' + styleFiltered.length + '</span></button>';
+        (catalog.categories || []).forEach(function (cat) {
+          var cnt = styleFiltered.filter(function (it) { return it.category === cat.id; }).length;
+          cHtml += '<button class="pill ' + (activeCat === cat.id ? 'active' : '') + '" data-cat="' + cat.id + '">' + cat.icon + ' ' + cat.name + ' <span class="cnt">' + cnt + '</span></button>';
+        });
+        catPills.innerHTML = cHtml;
+      }
+
+      function renderGrid() {
+        var items = (catalog.items || []).filter(function (it) {
+          if (activeStyle !== 'all' && it.style !== activeStyle) return false;
+          if (activeCat !== 'all' && it.category !== activeCat) return false;
+          if (searchKw) {
+            var hay = [it.id, it.name, it.pose || '', (it.tags || []).join(' '), (it.usedIn || []).join(' ')].join(' ').toLowerCase();
+            if (hay.indexOf(searchKw) === -1) return false;
+          }
+          return true;
+        });
+
+        if (items.length === 0) {
+          assetGrid.innerHTML = '<div class="empty">当前筛选条件下暂无素材，可让 AI 助手按统一画风补充生成并自动入库。</div>';
+          return;
+        }
+
+        assetGrid.innerHTML = items.map(function (it) {
+          var ci = catInfo(it.category);
+          var wrapCls = it.transparent ? 'thumb-wrap checker' : 'thumb-wrap scene';
+          var fmt = it.transparent ? '透明 PNG' : 'JPG';
+          var tagsHtml = (it.tags || []).slice(0, 4).map(function (t) { return '<span class="tag">#' + t + '</span>'; }).join('');
+          return (
+            '<article class="card" data-id="' + it.id + '">' +
+              '<div class="' + wrapCls + '" data-preview="' + it.id + '">' +
+                '<span class="badge-cat">' + ci.icon + ' ' + ci.name + '</span>' +
+                '<span class="badge-fmt">' + fmt + '</span>' +
+                '<img src="' + it.path + '" alt="' + it.name + '" loading="lazy" />' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<div class="card-title-row">' +
+                  '<div class="card-title">' + it.name + '</div>' +
+                  '<span class="card-pose">' + (it.pose || '') + '</span>' +
+                '</div>' +
+                '<div class="card-meta">' +
+                  '<span>' + styleName(it.style) + '</span>' +
+                  '<span>' + (it.width || 0) + '×' + (it.height || 0) + ' · ' + (it.sizeKB || 0) + ' KB</span>' +
+                '</div>' +
+                '<div class="tags">' + tagsHtml + '</div>' +
+                '<div class="card-actions">' +
+                  '<button class="act-btn" data-copy-id="' + it.id + '">复制 ID</button>' +
+                  '<button class="act-btn" data-copy-path="assets-library/' + it.path + '">复制路径</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function openLightbox(itemId) {
+        var it = (catalog.items || []).filter(function (x) { return x.id === itemId; })[0];
+        if (!it) return;
+        lbImg.src = it.path;
+        lbTitle.textContent = it.name + (it.pose ? (' · ' + it.pose) : '');
+        lbMeta.textContent = 'ID: ' + it.id + '  |  尺寸: ' + it.width + '×' + it.height + '  |  大小: ' + it.sizeKB + ' KB  |  路径: assets-library/' + it.path;
+        lightbox.classList.add('open');
+      }
+
+      stylePills.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-style]');
+        if (!btn) return;
+        activeStyle = btn.getAttribute('data-style');
+        renderFilters();
+        renderGrid();
+      });
+
+      catPills.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat');
+        renderFilters();
+        renderGrid();
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchKw = searchInput.value.trim().toLowerCase();
+        renderGrid();
+      });
+
+      assetGrid.addEventListener('click', function (e) {
+        var cid = e.target.getAttribute('data-copy-id');
+        if (cid) { copyText(cid, '素材 ID'); return; }
+        var cpath = e.target.getAttribute('data-copy-path');
+        if (cpath) { copyText(cpath, '素材路径'); return; }
+        var prev = e.target.closest('[data-preview]');
+        if (prev) openLightbox(prev.getAttribute('data-preview'));
+      });
+
+      document.getElementById('lb-close').addEventListener('click', function () { lightbox.classList.remove('open'); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.classList.remove('open'); });
+      document.querySelectorAll('.bg-dot[data-bg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.bg-dot[data-bg]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          lbStage.className = 'lb-stage ' + btn.getAttribute('data-bg');
+        });
+      });
+
+      fetch('catalog.json?t=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          catalog = data;
+          renderStats();
+          renderFilters();
+          renderGrid();
+        })
+        .catch(function (err) {
+          assetGrid.innerHTML = '<div class="empty">加载 catalog.json 失败：' + err.message + '</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

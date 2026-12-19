@@ -510,8 +510,16 @@ function serveStatic(req, res, pathname) {
   if (pathname === '/admin' || pathname === '/admin/') {
     pathname = '/admin/index.html';
   }
+  if (pathname === '/assets-library' || pathname === '/assets-library/') {
+    pathname = '/assets-library/index.html';
+  }
 
-  if (!pathname.startsWith('/platform/') && !pathname.startsWith('/games/') && !pathname.startsWith('/admin/')) {
+  if (
+    !pathname.startsWith('/platform/') &&
+    !pathname.startsWith('/games/') &&
+    !pathname.startsWith('/admin/') &&
+    !pathname.startsWith('/assets-library/')
+  ) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('404 Not Found');
     return;
@@ -554,5 +562,6 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, HOST, () => {
   console.log(`🎮 TvGameBox 游戏大厅: http://${HOST}:${PORT}/platform/index.html`);
   console.log(`🛠️  TvGameBox 管理后台: http://${HOST}:${PORT}/admin/`);
+  console.log(`🎨 TvGameBox 绘本素材库: http://${HOST}:${PORT}/assets-library/`);
   console.log('⌨️  键盘模拟遥控器：↑↓ 选择游戏 | Enter/空格 确认 | Esc 返回 | M 静音');
 });

@@ -31,7 +31,33 @@
       farmer_sad: 'farmer_sad.png',
       rabbit_run: 'rabbit_run.png',
       rabbit_dizzy: 'rabbit_dizzy.png',
-      dog_idle: 'dog_idle.png'
+      dog_idle: 'dog_idle.png',
+      dog_happy: 'dog_happy.png',
+      dog_morning_cottage: 'dog_morning_cottage.jpg',
+      dog_river_forest: 'dog_river_forest.jpg',
+      dog_garden_picnic: 'dog_garden_picnic.jpg',
+      dog_night_party: 'dog_night_party.jpg',
+      bird_fly: 'bird_fly.png',
+      elephant_spray: 'elephant_spray.png',
+      rabbit_happy: 'rabbit_happy.png',
+      prop_stone: 'prop_stone.png',
+      prop_apple: 'prop_apple.png',
+      prop_flower_pink: 'prop_flower_pink.png',
+      prop_flower_yellow: 'prop_flower_yellow.png',
+      prop_ball: 'prop_ball.png',
+      prop_lantern: 'prop_lantern.png',
+      race_track: 'race_track.jpg',
+      turtle_walk: 'turtle_walk.png',
+      gt_rabbit_run: 'gt_rabbit_run.png',
+      gt_rabbit_sleep: 'gt_rabbit_sleep.png',
+      horse_walk: 'horse_walk.png',
+      ox_idle: 'ox_idle.png',
+      squirrel_alert: 'squirrel_alert.png',
+      pig_happy: 'pig_happy.png',
+      wolf_blow: 'wolf_blow.png',
+      house_straw: 'house_straw.png',
+      house_wood: 'house_wood.png',
+      house_brick: 'house_brick.png'
     };
     Object.keys(files).forEach(function (k) {
       var img = new global.Image();
@@ -371,9 +397,17 @@
       glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, r * 1.9, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
-    ctx.beginPath(); ctx.ellipse(0, r * 0.88, r * 0.96, r * 0.28, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+    ctx.beginPath(); ctx.ellipse(0, r * 0.88, r * 1.05, r * 0.3, 0, 0, Math.PI * 2); ctx.fill();
     ctx.rotate(rot || 0);
+    var stImg = szdtImgs.prop_stone;
+    if (stImg && stImg.complete && stImg.naturalWidth > 0) {
+      var sw = r * 2.55;
+      var sh = sw * (stImg.naturalHeight / stImg.naturalWidth);
+      ctx.drawImage(stImg, -sw / 2, -sh / 2, sw, sh);
+      ctx.restore();
+      return;
+    }
     var g = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.15, 0, 0, r * 1.1);
     g.addColorStop(0, '#e2e8f0'); g.addColorStop(0.55, '#94a3b8'); g.addColorStop(1, '#475569');
     ctx.fillStyle = g; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
@@ -400,14 +434,16 @@
     ctx.translate(0, hopY + (isSleep ? 12 : 0));
     if (isPush) ctx.rotate(0.16);
 
-    var dImg = szdtImgs.dog_idle;
+    var dImg = (isHappy && szdtImgs.dog_happy && szdtImgs.dog_happy.complete && szdtImgs.dog_happy.naturalWidth > 0)
+      ? szdtImgs.dog_happy
+      : szdtImgs.dog_idle;
     if (dImg && dImg.complete && dImg.naturalWidth > 0) {
-      var dh = 108;
+      var dh = isHappy ? 132 : 126;
       var dw = dh * (dImg.naturalWidth / dImg.naturalHeight);
       var breath = Math.sin(t * 3) * 2.5;
       ctx.save();
       if (isSleep) ctx.rotate(-0.22);
-      ctx.drawImage(dImg, -dw / 2, 36 - dh - breath, dw, dh);
+      ctx.drawImage(dImg, -dw / 2, 38 - dh - breath, dw, dh);
       ctx.restore();
       if (isSleep) {
         var zOff2 = (t * 20) % 28;
@@ -479,6 +515,16 @@
     ctx.translate(x, y);
     if (facing < 0) ctx.scale(-1, 1);
     if (funnyMode === 'swim') ctx.rotate(Math.sin(t * 18) * 0.35);
+    var bImg = szdtImgs.bird_fly;
+    if (bImg && bImg.complete && bImg.naturalWidth > 0) {
+      var bh = 74;
+      var bw = bh * (bImg.naturalWidth / bImg.naturalHeight);
+      var bob = Math.sin(t * 9) * 5;
+      ctx.drawImage(bImg, -bw / 2, -bh / 2 + bob, bw, bh);
+      if (carryingKey) drawGoldenKey(ctx, bw * 0.44, 6 + bob, 0.25, 0.9);
+      ctx.restore();
+      return;
+    }
     var flap = Math.sin(t * 14) * 14;
     var g = ctx.createRadialGradient(-4, -5, 4, 0, 0, 26);
     g.addColorStop(0, '#bae6fd'); g.addColorStop(0.55, '#38bdf8'); g.addColorStop(1, '#0284c7');
@@ -503,6 +549,20 @@
     ctx.beginPath(); ctx.ellipse(0, 44, 38, 10, 0, 0, Math.PI * 2); ctx.fill();
     var bob = Math.sin(t * 4) * 3;
     ctx.translate(0, bob);
+
+    var eImg = szdtImgs.elephant_spray;
+    if (eImg && eImg.complete && eImg.naturalWidth > 0) {
+      var eh = 158;
+      var ew = eh * (eImg.naturalWidth / eImg.naturalHeight);
+      ctx.drawImage(eImg, -ew / 2, 46 - eh, ew, eh);
+      if (spraying) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 5; ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(ew * 0.42, -56); ctx.quadraticCurveTo(ew * 0.85, -108, ew * 1.15, 22); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+      return;
+    }
 
     // 胖胖腿
     ctx.fillStyle = '#60a5fa'; ctx.strokeStyle = '#1e40af'; ctx.lineWidth = 2.4;
@@ -546,6 +606,20 @@
   function drawAnimatedRabbit(ctx, x, y, pose, t, scale) {
     ctx.save();
     ctx.translate(x, y); ctx.scale(scale || 1, scale || 1);
+    var rImg = szdtImgs.rabbit_happy;
+    if (rImg && rImg.complete && rImg.naturalWidth > 0) {
+      var rh = 132;
+      var rw = rh * (rImg.naturalWidth / rImg.naturalHeight);
+      var hop = (pose === 'happy' || pose === 'hop') ? Math.abs(Math.sin(t * 6)) * 10 : Math.sin(t * 3) * 2.5;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+      ctx.beginPath(); ctx.ellipse(0, 38, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(rImg, -rw / 2, 40 - rh - hop, rw, rh);
+      ctx.restore();
+      return;
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.translate(x, y); ctx.scale(scale || 1, scale || 1);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
     ctx.beginPath(); ctx.ellipse(0, 38, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
     var hop = (pose === 'happy' || pose === 'hop') ? Math.abs(Math.sin(t * 9)) * -16 : Math.sin(t * 3) * -2;
@@ -578,14 +652,26 @@
   function drawLantern(ctx, x, y, lit, highlight, t) {
     ctx.save();
     ctx.translate(x, y); ctx.rotate(Math.sin(t * 2.5) * 0.06);
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(0, -24); ctx.stroke();
+    var lanImg = szdtImgs.prop_lantern;
+    var hasLanImg = !!(lanImg && lanImg.complete && lanImg.naturalWidth > 0);
+    if (!hasLanImg) {
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(0, -24); ctx.stroke();
+    }
     if (lit || highlight) {
-      var r = lit ? 240 : 62;
+      var r = lit ? 240 : 68;
       var glow = ctx.createRadialGradient(0, 0, 12, 0, 0, r);
       glow.addColorStop(0, lit ? 'rgba(254, 240, 138, 0.82)' : 'rgba(254, 240, 138, 0.45)');
       glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (hasLanImg) {
+      var lh = 128;
+      var lw = lh * (lanImg.naturalWidth / lanImg.naturalHeight);
+      if (!lit) ctx.globalAlpha = 0.78;
+      ctx.drawImage(lanImg, -lw / 2, -lh * 0.36, lw, lh);
+      ctx.restore();
+      return;
     }
     var lg = ctx.createRadialGradient(-6, -6, 4, 0, 0, 30);
     lg.addColorStop(0, lit ? '#fef08a' : '#fca5a5'); lg.addColorStop(0.55, lit ? '#f97316' : '#ef4444'); lg.addColorStop(1, '#991b1b');
@@ -606,6 +692,13 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.rotate(rot || 0);
+    var bImg = szdtImgs.prop_ball;
+    if (bImg && bImg.complete && bImg.naturalWidth > 0) {
+      var bs = r * 2.35;
+      ctx.drawImage(bImg, -bs / 2, -bs / 2, bs, bs);
+      ctx.restore();
+      return;
+    }
     var colors = ['#ef4444', '#facc15', '#38bdf8', '#22c55e', '#f472b6', '#ffffff'];
     for (var i = 0; i < 6; i++) {
       ctx.fillStyle = colors[i];
@@ -627,6 +720,18 @@
       g.addColorStop(0, 'rgba(254, 240, 138, ' + (0.6 + 0.3 * Math.sin(t * 6)) + ')');
       g.addColorStop(1, 'rgba(254, 240, 138, 0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 2, 0, Math.PI * 2); ctx.fill();
+    }
+    var apImg = szdtImgs.prop_apple;
+    if (apImg && apImg.complete && apImg.naturalWidth > 0) {
+      var ah = r * 2.55;
+      var aw = ah * (apImg.naturalWidth / apImg.naturalHeight);
+      ctx.drawImage(apImg, -aw / 2, -ah / 2 - 4, aw, ah);
+      if (bitten) {
+        ctx.fillStyle = '#fff1f2';
+        ctx.beginPath(); ctx.arc(r * 0.62, -r * 0.1, r * 0.42, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      return;
     }
     ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.arc(0, 2, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -758,9 +863,29 @@
       c.save();
       c.translate(x, y);
       c.scale(scale || 1, scale || 1);
-      var bob = Math.abs(Math.sin(t * 5)) * 3;
+      var bob = Math.abs(Math.sin(t * 5)) * 4;
       c.fillStyle = 'rgba(48, 34, 15, 0.24)';
-      c.beginPath(); c.ellipse(0, 26, 42, 10, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(0, 28, 44, 10, 0, 0, Math.PI * 2); c.fill();
+      var tImg = szdtImgs.turtle_walk;
+      if (tImg && tImg.complete && tImg.naturalWidth > 0) {
+        var th = 108;
+        var tw = th * (tImg.naturalWidth / tImg.naturalHeight);
+        var wobble = Math.sin(t * 6.5) * 0.055;
+        var stretchX = 1 + Math.sin(t * 13) * 0.03;
+        var stretchY = 1 - Math.sin(t * 13) * 0.03;
+        c.save();
+        c.translate(0, 26 - bob);
+        c.rotate(wobble);
+        c.scale(stretchX, stretchY);
+        c.drawImage(tImg, -tw / 2, -th + 6, tw, th);
+        if (hasCrown) {
+          c.fillStyle = '#fde047'; c.strokeStyle = '#b45309'; c.lineWidth = 2.2;
+          c.beginPath(); c.moveTo(tw * 0.06, -th + 12); c.lineTo(tw * 0.10, -th - 6); c.lineTo(tw * 0.18, -th + 4); c.lineTo(tw * 0.26, -th - 6); c.lineTo(tw * 0.30, -th + 12); c.closePath(); c.fill(); c.stroke();
+        }
+        c.restore();
+        c.restore();
+        return;
+      }
       // 小腿
       c.fillStyle = '#84cc16'; c.strokeStyle = '#3f6212'; c.lineWidth = 2.4;
       var leg = Math.sin(t * 6) * 5;
@@ -792,6 +917,14 @@
       var bob = Math.abs(Math.sin(t * 7)) * 5;
       c.fillStyle = 'rgba(48, 34, 15, 0.24)';
       c.beginPath(); c.ellipse(0, 52, 46, 11, 0, 0, Math.PI * 2); c.fill();
+      var hImg = szdtImgs.horse_walk;
+      if (hImg && hImg.complete && hImg.naturalWidth > 0) {
+        var hh = 178;
+        var hw = hh * (hImg.naturalWidth / hImg.naturalHeight);
+        c.drawImage(hImg, -hw / 2, 56 - hh - bob, hw, hh);
+        c.restore();
+        return;
+      }
       // 四条腿
       c.strokeStyle = '#78350f'; c.lineWidth = 9; c.lineCap = 'round';
       var sw = Math.sin(t * 7) * 8;
@@ -829,6 +962,14 @@
       var bob = Math.sin(t * 2.5) * 2.5;
       c.fillStyle = 'rgba(48, 34, 15, 0.26)';
       c.beginPath(); c.ellipse(0, 62, 58, 13, 0, 0, Math.PI * 2); c.fill();
+      var oImg = szdtImgs.ox_idle;
+      if (oImg && oImg.complete && oImg.naturalWidth > 0) {
+        var oh = 196;
+        var ow = oh * (oImg.naturalWidth / oImg.naturalHeight);
+        c.drawImage(oImg, -ow / 2, 66 - oh - bob, ow, oh);
+        c.restore();
+        return;
+      }
       c.strokeStyle = '#451a03'; c.lineWidth = 12; c.lineCap = 'round';
       [-34, -14, 18, 36].forEach(function (lx) {
         c.beginPath(); c.moveTo(lx, 18 - bob); c.lineTo(lx, 56); c.stroke();
@@ -848,6 +989,19 @@
       c.translate(x, y);
       c.scale(scale || 1, scale || 1);
       var hop = Math.abs(Math.sin(t * 7)) * 6;
+      c.fillStyle = 'rgba(35, 58, 28, 0.22)';
+      c.beginPath(); c.ellipse(0, 24, 26, 6, 0, 0, Math.PI * 2); c.fill();
+      var sImg = szdtImgs.squirrel_alert;
+      if (sImg && sImg.complete && sImg.naturalWidth > 0) {
+        var sh = 76;
+        var sw = sh * (sImg.naturalWidth / sImg.naturalHeight);
+        c.save();
+        c.scale(-1, 1);
+        c.drawImage(sImg, -sw / 2, 26 - sh - hop, sw, sh);
+        c.restore();
+        c.restore();
+        return;
+      }
       // 蓬松大尾巴
       c.fillStyle = '#ea580c'; c.strokeStyle = '#9a3412'; c.lineWidth = 2.4;
       c.beginPath(); c.ellipse(22, -16 - hop, 18, 28, 0.4, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -865,6 +1019,14 @@
       var bob = Math.abs(Math.sin(t * 5.5 + x)) * 5;
       c.fillStyle = 'rgba(48, 34, 15, 0.22)';
       c.beginPath(); c.ellipse(0, 44, 30, 8, 0, 0, Math.PI * 2); c.fill();
+      var pImg = szdtImgs.pig_happy;
+      if (pImg && pImg.complete && pImg.naturalWidth > 0) {
+        var ph = 148;
+        var pw = ph * (pImg.naturalWidth / pImg.naturalHeight);
+        c.drawImage(pImg, -pw / 2, 48 - ph - bob, pw, ph);
+        c.restore();
+        return;
+      }
       c.fillStyle = shirtColor || '#38bdf8'; c.strokeStyle = '#1e293b'; c.lineWidth = 2.4;
       c.beginPath(); c.roundRect(-20, 4 - bob, 40, 36, 12); c.fill(); c.stroke();
       c.fillStyle = '#fbcfe8'; c.strokeStyle = '#be185d'; c.lineWidth = 2.6;
@@ -889,6 +1051,17 @@
       var bob = Math.abs(Math.sin(t * 7)) * 5;
       c.fillStyle = 'rgba(48, 34, 15, 0.26)';
       c.beginPath(); c.ellipse(0, 56, 36, 10, 0, 0, Math.PI * 2); c.fill();
+      var wImg = szdtImgs.wolf_blow;
+      if (wImg && wImg.complete && wImg.naturalWidth > 0) {
+        var wh = 196;
+        var ww = wh * (wImg.naturalWidth / wImg.naturalHeight);
+        c.save();
+        if (facing > 0) c.scale(-1, 1);
+        c.drawImage(wImg, -ww / 2, 60 - wh - bob, ww, wh);
+        c.restore();
+        c.restore();
+        return;
+      }
       c.fillStyle = '#64748b'; c.strokeStyle = '#1e293b'; c.lineWidth = 2.8;
       c.beginPath(); c.roundRect(-24, -4 - bob, 48, 54, 16); c.fill(); c.stroke();
       c.beginPath(); c.arc(0, -24 - bob, 24, 0, Math.PI * 2); c.fill(); c.stroke();
@@ -906,6 +1079,15 @@
       c.save();
       c.translate(x, y);
       if (tilted) c.rotate(0.28);
+      var hKey = kind === 'straw' ? 'house_straw' : (kind === 'wood' ? 'house_wood' : 'house_brick');
+      var hImg = szdtImgs[hKey];
+      if (hImg && hImg.complete && hImg.naturalWidth > 0) {
+        var hh = 216;
+        var hw = hh * (hImg.naturalWidth / hImg.naturalHeight);
+        c.drawImage(hImg, -hw / 2, 72 - hh, hw, hh);
+        c.restore();
+        return;
+      }
       if (kind === 'straw') {
         c.fillStyle = '#fde68a'; c.strokeStyle = '#b45309'; c.lineWidth = 3;
         c.beginPath(); c.roundRect(-55, -20, 110, 84, 8); c.fill(); c.stroke();
@@ -937,108 +1119,149 @@
 
     function renderGuiTuScene(lv) {
       var t = lv.sceneType;
-      var bgImg = szdtImgs.field_harvest || szdtImgs.field_stump;
+      var bgImg = (szdtImgs.race_track && szdtImgs.race_track.complete && szdtImgs.race_track.naturalWidth > 0)
+        ? szdtImgs.race_track
+        : (szdtImgs.field_harvest || szdtImgs.field_stump);
       if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
         var z = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
         ctx.drawImage(bgImg, (WORLD_W - WORLD_W * z) / 2, (WORLD_H - WORLD_H * z) / 2, WORLD_W * z, WORLD_H * z);
       } else {
         renderDaySkyAndMeadow();
       }
-      // 森林赛道与终点红旗
-      ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
-      ctx.beginPath(); ctx.roundRect(-20, 360, WORLD_W + 40, 74, 24); ctx.fill();
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3; ctx.setLineDash([16, 12]);
-      ctx.beginPath(); ctx.moveTo(0, 397); ctx.lineTo(WORLD_W, 397); ctx.stroke(); ctx.setLineDash([]);
-      if (t === 'gt_chase' || t === 'gt_win' || t === 'gt_pass') {
-        ctx.strokeStyle = '#b91c1c'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(835, 250); ctx.lineTo(835, 434); ctx.stroke();
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.moveTo(835, 252); ctx.lineTo(898, 274); ctx.lineTo(835, 296); ctx.closePath(); ctx.fill();
+      // 柔和晨光尘埃粒子
+      for (var gm = 0; gm < szdt.motes.length; gm++) {
+        var gmt = szdt.motes[gm];
+        ctx.save(); ctx.globalAlpha = gmt.a * (0.6 + 0.4 * Math.sin(elapsedSec * 1.8 + gmt.p));
+        ctx.fillStyle = '#fff9d6'; ctx.beginPath(); ctx.arc(gmt.x, gmt.y, gmt.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
-      // 小白兔（复用素材库水彩透明图）
-      var rKey = storyAnim.sleeping ? 'rabbit_dizzy' : 'rabbit_run';
-      var rImg = szdtImgs[rKey];
+      // 动漫风小白兔（红发带奔跑 / 大树下蜷缩打盹，带弹性动画与尘土特效）
+      var rKey = storyAnim.sleeping ? 'gt_rabbit_sleep' : 'gt_rabbit_run';
+      var rImg = szdtImgs[rKey] || szdtImgs[storyAnim.sleeping ? 'rabbit_dizzy' : 'rabbit_run'];
       if (rImg && rImg.complete && rImg.naturalWidth > 0) {
-        var rh = storyAnim.sleeping ? 112 : 104;
+        var rh = storyAnim.sleeping ? 104 : 128;
         var rw = rh * (rImg.naturalWidth / rImg.naturalHeight);
-        var rHop = !storyAnim.sleeping ? Math.abs(Math.sin(elapsedSec * 12)) * 18 : 0;
-        ctx.drawImage(rImg, storyAnim.aX - rw / 2, 398 - rh - rHop, rw, rh);
+        var rBaseY = storyAnim.sleeping ? 386 : 412;
+        var hopPhase = Math.sin(elapsedSec * 11);
+        var rHop = !storyAnim.sleeping ? Math.abs(hopPhase) * 24 : 0;
+        // 动态地面阴影
+        ctx.save();
+        ctx.fillStyle = 'rgba(25, 48, 22, 0.24)';
+        var shScale = storyAnim.sleeping ? 0.92 : Math.max(0.58, 1 - rHop / 52);
+        ctx.beginPath();
+        ctx.ellipse(storyAnim.aX, rBaseY, rw * 0.36 * shScale, 8 * shScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 奔跑时的动漫小尘土云团
+        if (!storyAnim.sleeping) {
+          for (var di = 0; di < 3; di++) {
+            var dProg = (elapsedSec * 2.4 + di * 0.33) % 1;
+            var dx = storyAnim.aX - rw * 0.32 - dProg * 46;
+            var dy = rBaseY - 6 - dProg * 14;
+            ctx.save();
+            ctx.globalAlpha = (1 - dProg) * 0.55;
+            ctx.fillStyle = '#fef9c3';
+            ctx.beginPath();
+            ctx.arc(dx, dy, 5 + dProg * 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        ctx.save();
+        ctx.translate(storyAnim.aX, rBaseY - rHop);
+        if (storyAnim.sleeping) {
+          var breath = Math.sin(elapsedSec * 2.6) * 0.035;
+          ctx.scale(1 + breath, 1 - breath);
+          ctx.drawImage(rImg, -rw / 2, -rh + 6, rw, rh);
+        } else {
+          var rStretchX = 1 + Math.abs(hopPhase) * 0.05;
+          var rStretchY = 1 - Math.abs(hopPhase) * 0.04;
+          ctx.rotate(0.05 + hopPhase * 0.04);
+          ctx.scale(rStretchX, rStretchY);
+          ctx.drawImage(rImg, -rw / 2, -rh + 6, rw, rh);
+        }
+        ctx.restore();
+
         if (storyAnim.sleeping) {
           var zo = (elapsedSec * 22) % 34;
-          ctx.save(); ctx.fillStyle = '#ffffff'; ctx.font = '900 24px sans-serif'; ctx.globalAlpha = 1 - zo / 34;
-          ctx.fillText('Zzz', storyAnim.aX + 32, 290 - zo); ctx.restore();
+          ctx.save();
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 4;
+          ctx.font = '900 24px sans-serif';
+          ctx.globalAlpha = 1 - zo / 34;
+          ctx.strokeText('Zzz', storyAnim.aX + 30, rBaseY - rh + 6 - zo);
+          ctx.fillText('Zzz', storyAnim.aX + 30, rBaseY - rh + 6 - zo);
+          ctx.restore();
         }
       }
-      // 小乌龟
-      drawStoryTurtle(ctx, storyAnim.bX, 398 - Math.abs(Math.sin(storyAnim.bJump * Math.PI * 2)) * 16, elapsedSec, 1.05, t === 'gt_win');
+      // 动漫风小乌龟（蓝发带朝右稳步前进）
+      drawStoryTurtle(ctx, storyAnim.bX, 404 - Math.abs(Math.sin(storyAnim.bJump * Math.PI * 2)) * 16, elapsedSec, 1.08, t === 'gt_win');
     }
 
     function renderXiaoMaScene(lv) {
       var t = lv.sceneType;
-      renderDaySkyAndMeadow();
-      // 清澈小河
-      var rg = ctx.createLinearGradient(440, 268, 690, WORLD_H);
-      rg.addColorStop(0, '#38bdf8'); rg.addColorStop(1, '#0284c7');
-      ctx.fillStyle = rg;
-      ctx.beginPath(); ctx.moveTo(475, 268); ctx.quadraticCurveTo(430, 380, 455, WORLD_H);
-      ctx.lineTo(700, WORLD_H); ctx.quadraticCurveTo(670, 380, 695, 268); ctx.closePath(); ctx.fill();
-      // 水波
-      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 3;
-      for (var w = 0; w < 5; w++) {
-        var wy = 290 + w * 46, wx = 505 + ((elapsedSec * 24 + w * 32) % 100);
-        ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 20, wy - 6, wx + 40, wy); ctx.stroke();
+      var xmBg = szdtImgs.dog_river_forest;
+      if (xmBg && xmBg.complete && xmBg.naturalWidth > 0) {
+        var xz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+        ctx.drawImage(xmBg, (WORLD_W - WORLD_W * xz) / 2, (WORLD_H - WORLD_H * xz) / 2, WORLD_W * xz, WORLD_H * xz);
+      } else {
+        renderDaySkyAndMeadow();
       }
-      // 对岸风车磨坊
-      drawCottage(ctx, 835, 285, elapsedSec, false, 0.3, 0.3, false);
-      ctx.save(); ctx.translate(835, 222); ctx.rotate(elapsedSec * 1.4);
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
-      for (var b = 0; b < 4; b++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -48); ctx.stroke(); }
-      ctx.restore();
-      drawForestTree(ctx, 110, 240, 1.05, elapsedSec, 0, false, false);
-
-      // 角色
-      drawStoryHorse(ctx, storyAnim.aX, 345 - Math.abs(Math.sin(storyAnim.aJump * Math.PI * 2)) * 16, elapsedSec, 1.05, true);
-      if (t === 'xm_ox') drawStoryOx(ctx, 415, 342, elapsedSec, 1.0);
-      if (t === 'xm_squirrel') drawStorySquirrel(ctx, 390, 295, elapsedSec, 1.15);
+      // 柔和阳光粒子
+      for (var xm2 = 0; xm2 < szdt.motes.length; xm2++) {
+        var xmt = szdt.motes[xm2];
+        ctx.save(); ctx.globalAlpha = xmt.a * (0.6 + 0.4 * Math.sin(elapsedSec * 1.8 + xmt.p));
+        ctx.fillStyle = '#fff9d6'; ctx.beginPath(); ctx.arc(xmt.x, xmt.y, xmt.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+      // 水彩角色：驮麦小棕马 / 慈祥老黄牛 / 蓬尾小松鼠
+      drawStoryHorse(ctx, storyAnim.aX, 370 - Math.abs(Math.sin(storyAnim.aJump * Math.PI * 2)) * 16, elapsedSec, 1.05, true);
+      if (t === 'xm_ox') drawStoryOx(ctx, 435, 368, elapsedSec, 1.0);
+      if (t === 'xm_squirrel') drawStorySquirrel(ctx, 468, 398, elapsedSec, 1.0);
     }
 
     function renderSanZhuScene(lv) {
       var t = lv.sceneType;
-      renderDaySkyAndMeadow();
-      drawForestTree(ctx, 105, 238, 1.0, elapsedSec, 0, false, false);
-      drawForestTree(ctx, 865, 238, 1.0, elapsedSec, 0, false, false);
+      var szBg = szdtImgs.dog_garden_picnic || szdtImgs.dog_morning_cottage;
+      if (szBg && szBg.complete && szBg.naturalWidth > 0) {
+        var szz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+        ctx.drawImage(szBg, (WORLD_W - WORLD_W * szz) / 2, (WORLD_H - WORLD_H * szz) / 2, WORLD_W * szz, WORLD_H * szz);
+      } else {
+        renderDaySkyAndMeadow();
+      }
 
       if (t === 'sz_start') {
-        drawStoryPig(ctx, 320, 355, elapsedSec, 1.0, '#f59e0b');
-        drawStoryPig(ctx, 480, 355, elapsedSec + 1, 1.0, '#38bdf8');
-        drawStoryPig(ctx, 640, 355, elapsedSec + 2, 1.0, '#22c55e');
+        drawStoryPig(ctx, 300, 388, elapsedSec, 1.0, '#f59e0b');
+        drawStoryPig(ctx, 480, 384, elapsedSec + 1, 1.05, '#38bdf8');
+        drawStoryPig(ctx, 660, 388, elapsedSec + 2, 1.0, '#22c55e');
       } else if (t === 'sz_straw') {
-        drawStoryHouse(ctx, 560, 316, 'straw', false);
-        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#f59e0b');
+        drawStoryHouse(ctx, 595, 344, 'straw', false);
+        drawStoryPig(ctx, storyAnim.aX, 390, elapsedSec, 1.02, '#f59e0b');
       } else if (t === 'sz_wood') {
-        drawStoryHouse(ctx, 560, 316, 'wood', false);
-        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#38bdf8');
+        drawStoryHouse(ctx, 595, 344, 'wood', false);
+        drawStoryPig(ctx, storyAnim.aX, 390, elapsedSec, 1.02, '#38bdf8');
       } else if (t === 'sz_brick') {
-        drawStoryHouse(ctx, 560, 316, 'brick', false);
-        drawStoryPig(ctx, storyAnim.aX, 358, elapsedSec, 1.05, '#22c55e');
+        drawStoryHouse(ctx, 595, 344, 'brick', false);
+        drawStoryPig(ctx, storyAnim.aX, 390, elapsedSec, 1.02, '#22c55e');
       } else if (t === 'sz_wolf') {
-        drawStoryHouse(ctx, 310, 316, 'straw', storyAnim.houseFall > 0);
-        drawStoryHouse(ctx, 670, 316, 'brick', false);
-        drawStoryWolf(ctx, storyAnim.bX, 345, elapsedSec, 1.05, storyAnim.blowing > 0, -1);
+        drawStoryHouse(ctx, 290, 346, 'straw', storyAnim.houseFall > 0);
+        drawStoryHouse(ctx, 710, 346, 'brick', false);
+        drawStoryWolf(ctx, storyAnim.bX, 376, elapsedSec, 1.02, storyAnim.blowing > 0, -1);
         if (storyAnim.blowing > 0) {
           ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 4;
           for (var wi = 0; wi < 3; wi++) {
             var wx2 = storyAnim.bX - 60 - ((elapsedSec * 160 + wi * 45) % 140);
-            ctx.beginPath(); ctx.moveTo(wx2, 305 + wi * 18); ctx.lineTo(wx2 - 42, 305 + wi * 18); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(wx2, 325 + wi * 18); ctx.lineTo(wx2 - 42, 325 + wi * 18); ctx.stroke();
           }
         }
       } else if (t === 'sz_win') {
-        drawStoryHouse(ctx, 460, 316, 'brick', false);
-        drawStoryPig(ctx, 290, 358, elapsedSec, 0.95, '#f59e0b');
-        drawStoryPig(ctx, 360, 358, elapsedSec + 1, 0.95, '#38bdf8');
-        drawStoryPig(ctx, 610, 358, elapsedSec + 2, 0.95, '#22c55e');
+        drawStoryHouse(ctx, 470, 344, 'brick', false);
+        drawStoryPig(ctx, 270, 392, elapsedSec, 0.92, '#f59e0b');
+        drawStoryPig(ctx, 355, 392, elapsedSec + 1, 0.92, '#38bdf8');
+        drawStoryPig(ctx, 635, 392, elapsedSec + 2, 0.92, '#22c55e');
         if (storyAnim.bX < 1050) {
-          drawStoryWolf(ctx, storyAnim.bX, 345, elapsedSec, 1.0, false, 1);
+          drawStoryWolf(ctx, storyAnim.bX, 376, elapsedSec, 0.98, false, 1);
         }
       }
     }
@@ -1382,12 +1605,12 @@
         }
       } else if (isNewStoryScene(t)) {
         storyAnim.aJump = 0; storyAnim.bJump = 0; storyAnim.blowing = 0; storyAnim.houseFall = 0; storyAnim.sleeping = false;
-        if (t === 'gt_start') { storyAnim.aX = 300; storyAnim.aTargetX = 340; storyAnim.bX = 560; storyAnim.bTargetX = 540; }
-        else if (t === 'gt_run') { storyAnim.aX = 200; storyAnim.aTargetX = 680; storyAnim.bX = 140; storyAnim.bTargetX = 270; }
-        else if (t === 'gt_sleep') { storyAnim.aX = 540; storyAnim.aTargetX = 540; storyAnim.bX = 150; storyAnim.bTargetX = 240; storyAnim.sleeping = true; }
-        else if (t === 'gt_pass') { storyAnim.aX = 420; storyAnim.aTargetX = 420; storyAnim.bX = 280; storyAnim.bTargetX = 650; storyAnim.sleeping = true; }
-        else if (t === 'gt_chase') { storyAnim.aX = 220; storyAnim.aTargetX = 520; storyAnim.bX = 720; storyAnim.bTargetX = 790; }
-        else if (t === 'gt_win') { storyAnim.aX = 380; storyAnim.aTargetX = 420; storyAnim.bX = 780; storyAnim.bTargetX = 815; }
+        if (t === 'gt_start') { storyAnim.aX = 320; storyAnim.aTargetX = 355; storyAnim.bX = 185; storyAnim.bTargetX = 220; }
+        else if (t === 'gt_run') { storyAnim.aX = 240; storyAnim.aTargetX = 680; storyAnim.bX = 120; storyAnim.bTargetX = 240; }
+        else if (t === 'gt_sleep') { storyAnim.aX = 210; storyAnim.aTargetX = 210; storyAnim.bX = 95; storyAnim.bTargetX = 140; storyAnim.sleeping = true; }
+        else if (t === 'gt_pass') { storyAnim.aX = 210; storyAnim.aTargetX = 210; storyAnim.bX = 275; storyAnim.bTargetX = 640; storyAnim.sleeping = true; }
+        else if (t === 'gt_chase') { storyAnim.aX = 210; storyAnim.aTargetX = 540; storyAnim.bX = 720; storyAnim.bTargetX = 795; }
+        else if (t === 'gt_win') { storyAnim.aX = 440; storyAnim.aTargetX = 520; storyAnim.bX = 795; storyAnim.bTargetX = 845; }
         else if (t === 'xm_start') { storyAnim.aX = 180; storyAnim.aTargetX = 340; }
         else if (t === 'xm_river' || t === 'xm_ox' || t === 'xm_squirrel' || t === 'xm_think') { storyAnim.aX = 240; storyAnim.aTargetX = 290; }
         else if (t === 'xm_cross') { storyAnim.aX = idx === 0 ? 320 : 540; storyAnim.aTargetX = idx === 2 ? 730 : 560; }
@@ -1756,25 +1979,35 @@
             ctx.drawImage(rCov, -6 + Math.sin(elapsedSec * 2.5) * 8, covTop + covH - rh - 10, rw, rh);
           }
         } else if (s.id === 'gui-tu-sai-pao') {
-          var bgGt = szdtImgs.field_harvest || szdtImgs.field_stump;
+          var bgGt = (szdtImgs.race_track && szdtImgs.race_track.complete && szdtImgs.race_track.naturalWidth > 0)
+            ? szdtImgs.race_track
+            : (szdtImgs.field_harvest || szdtImgs.field_stump);
           if (bgGt && bgGt.complete && bgGt.naturalWidth > 0) ctx.drawImage(bgGt, -cardW / 2 + 8, covTop, cardW - 16, covH);
-          var rCov2 = szdtImgs.rabbit_run;
+          var rCov2 = szdtImgs.gt_rabbit_run || szdtImgs.rabbit_run;
           if (rCov2 && rCov2.complete && rCov2.naturalWidth > 0) {
-            var rh2 = covH * 0.42, rw2 = rh2 * (rCov2.naturalWidth / rCov2.naturalHeight);
-            ctx.drawImage(rCov2, 16, covTop + covH - rh2 - 14, rw2, rh2);
+            var rh2 = covH * 0.54, rw2 = rh2 * (rCov2.naturalWidth / rCov2.naturalHeight);
+            ctx.drawImage(rCov2, 18, covTop + covH - rh2 - 12, rw2, rh2);
           }
-          drawStoryTurtle(ctx, -46, covTop + covH - 28, elapsedSec, 0.62, true);
+          drawStoryTurtle(ctx, -46, covTop + covH - 28, elapsedSec, 0.56, true);
         } else if (s.id === 'xiao-ma-guo-he') {
-          ctx.fillStyle = '#38bdf8'; ctx.fillRect(10, covTop + covH * 0.52, 65, covH * 0.5);
-          drawStoryHorse(ctx, -38, covTop + covH - 36, elapsedSec, 0.56, true);
-          drawStoryOx(ctx, 76, covTop + covH - 34, elapsedSec, 0.44);
+          var bgXm = szdtImgs.dog_river_forest;
+          if (bgXm && bgXm.complete && bgXm.naturalWidth > 0) ctx.drawImage(bgXm, -cardW / 2 + 8, covTop, cardW - 16, covH);
+          drawStoryHorse(ctx, -42, covTop + covH - 30, elapsedSec, 0.46, true);
+          drawStoryOx(ctx, 56, covTop + covH - 28, elapsedSec, 0.36);
         } else if (s.id === 'san-zhi-xiao-zhu') {
-          drawStoryHouse(ctx, 56, covTop + covH - 36, 'brick', false);
-          drawStoryPig(ctx, -56, covTop + covH - 26, elapsedSec, 0.55, '#f59e0b');
-          drawStoryPig(ctx, -14, covTop + covH - 26, elapsedSec + 1, 0.55, '#22c55e');
+          var bgSz = szdtImgs.dog_garden_picnic || szdtImgs.dog_morning_cottage;
+          if (bgSz && bgSz.complete && bgSz.naturalWidth > 0) ctx.drawImage(bgSz, -cardW / 2 + 8, covTop, cardW - 16, covH);
+          drawStoryHouse(ctx, 54, covTop + covH - 30, 'brick', false);
+          drawStoryPig(ctx, -58, covTop + covH - 24, elapsedSec, 0.46, '#f59e0b');
+          drawStoryPig(ctx, -12, covTop + covH - 24, elapsedSec + 1, 0.46, '#22c55e');
         } else {
-          drawCottage(ctx, 56, covTop + covH - 36, elapsedSec, false, 0.5, 0.4, false);
-          drawAnimatedDog(ctx, -42, covTop + covH - 28, 'walk', elapsedSec, 1, 0.62);
+          var bgDog = szdtImgs.dog_morning_cottage;
+          if (bgDog && bgDog.complete && bgDog.naturalWidth > 0) {
+            ctx.drawImage(bgDog, -cardW / 2 + 8, covTop, cardW - 16, covH);
+          } else {
+            drawCottage(ctx, 56, covTop + covH - 36, elapsedSec, false, 0.5, 0.4, false);
+          }
+          drawAnimatedDog(ctx, -38, covTop + covH - 26, 'happy', elapsedSec, 1, 0.52);
         }
         ctx.restore();
 
@@ -1934,113 +2167,185 @@
       } else if (t.indexOf('sz_') === 0) {
         renderSanZhuScene(lv);
       } else if (t === 'morning_door') {
-        renderDaySkyAndMeadow();
-        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(120, 316, 720, 44, 22); ctx.fill();
-        drawForestTree(ctx, 140, 240, 1.1, elapsedSec, 0, false, false);
-        drawForestTree(ctx, 845, 232, 1.0, elapsedSec, 0, false, false);
-        var hiDoor = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
-        drawCottage(ctx, 640, 272, elapsedSec, doorLocked, doorOpen, doorOpen, hiDoor);
-        drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, dog.facing, 1);
+        var mBg = szdtImgs.dog_morning_cottage;
+        if (mBg && mBg.complete && mBg.naturalWidth > 0) {
+          var mz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(mBg, (WORLD_W - WORLD_W * mz) / 2, (WORLD_H - WORLD_H * mz) / 2, WORLD_W * mz, WORLD_H * mz);
+
+          // 清晨暖阳光晕
+          var mg = ctx.createRadialGradient(WORLD_W * 0.36, WORLD_H * 0.14, 10, WORLD_W * 0.36, WORLD_H * 0.14, 420);
+          var mSunA = 0.2 + 0.07 * Math.sin(elapsedSec * 1.4);
+          mg.addColorStop(0, 'rgba(255, 246, 198, ' + mSunA + ')');
+          mg.addColorStop(1, 'rgba(255, 246, 198, 0)');
+          ctx.fillStyle = mg; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+          // 第 2 步高亮木门 / 过关开门暖光效果（精准对应木屋拱门位置）
+          var hiDoor = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+          if (hiDoor || doorOpen > 0.05) {
+            var dGlowR = doorOpen > 0.05 ? (95 + doorOpen * 55) : 72;
+            var dGlowA = doorOpen > 0.05 ? (0.45 + doorOpen * 0.35) : (0.35 + 0.25 * Math.sin(elapsedSec * 6));
+            var dg2 = ctx.createRadialGradient(688, 326, 8, 688, 326, dGlowR);
+            dg2.addColorStop(0, 'rgba(254, 240, 138, ' + dGlowA + ')');
+            dg2.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = dg2;
+            ctx.beginPath(); ctx.arc(688, 326, dGlowR, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // 漂浮晨光尘埃粒子
+          for (var dm = 0; dm < szdt.motes.length; dm++) {
+            var dmt = szdt.motes[dm];
+            ctx.save();
+            ctx.globalAlpha = dmt.a * (0.6 + 0.4 * Math.sin(elapsedSec * 1.8 + dmt.p));
+            ctx.fillStyle = '#fff9d6';
+            ctx.beginPath(); ctx.arc(dmt.x, dmt.y, dmt.r, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          // 水彩小狗在林间小路上（双姿态：站立/行走 <-> 开心跳跃）
+          drawAnimatedDog(ctx, Math.min(620, dog.x), 382, dog.pose, elapsedSec, dog.facing, 1.18);
+        } else {
+          renderDaySkyAndMeadow();
+          ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(120, 316, 720, 44, 22); ctx.fill();
+          drawForestTree(ctx, 140, 240, 1.1, elapsedSec, 0, false, false);
+          drawForestTree(ctx, 845, 232, 1.0, elapsedSec, 0, false, false);
+          var hiDoorFb = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+          drawCottage(ctx, 640, 272, elapsedSec, doorLocked, doorOpen, doorOpen, hiDoorFb);
+          drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, dog.facing, 1);
+        }
 
       } else if (t === 'river') {
-        renderDaySkyAndMeadow();
-        ctx.fillStyle = '#fef3c7';
-        ctx.beginPath(); ctx.roundRect(-20, 314, 560, 44, 22); ctx.fill();
-        ctx.beginPath(); ctx.roundRect(720, 314, 260, 44, 22); ctx.fill();
-
-        var rg = ctx.createLinearGradient(532, 268, 736, WORLD_H);
-        rg.addColorStop(0, '#38bdf8'); rg.addColorStop(1, '#0284c7');
-        ctx.fillStyle = rg;
-        ctx.beginPath(); ctx.moveTo(560, 268); ctx.quadraticCurveTo(516, 360, 540, WORLD_H);
-        ctx.lineTo(748, WORLD_H); ctx.quadraticCurveTo(714, 360, 742, 268); ctx.closePath(); ctx.fill();
-
-        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2.6;
-        for (var wv = 0; wv < 5; wv++) {
-          var wy = 290 + wv * 46, wx = 576 + ((elapsedSec * 22 + wv * 35) % 85);
-          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 18, wy - 5, wx + 36, wy); ctx.stroke();
+        var rBg = szdtImgs.dog_river_forest;
+        if (rBg && rBg.complete && rBg.naturalWidth > 0) {
+          var rz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(rBg, (WORLD_W - WORLD_W * rz) / 2, (WORLD_H - WORLD_H * rz) / 2, WORLD_W * rz, WORLD_H * rz);
+          var hiStones = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+          for (var si = 0; si < stones.length; si++) drawBoulder(ctx, stones[si].x, stones[si].y + 42, stones[si].r, stones[si].rot, hiStones, elapsedSec);
+          drawAnimatedDog(ctx, dog.x, dog.y + 52, dog.pose, elapsedSec, dog.facing, 1.12);
+        } else {
+          renderDaySkyAndMeadow();
+          var hiStonesFb = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+          for (var si2 = 0; si2 < stones.length; si2++) drawBoulder(ctx, stones[si2].x, stones[si2].y, stones[si2].r, stones[si2].rot, hiStonesFb, elapsedSec);
+          drawAnimatedDog(ctx, dog.x, dog.y, dog.pose, elapsedSec, dog.facing, 1);
         }
-        drawForestTree(ctx, 118, 240, 1.1, elapsedSec, comedy.kind === 'shake_tree' ? comedy.timer / 2.2 : 0, false, false);
-        drawCottage(ctx, 845, 268, elapsedSec, true, 0, 0, false);
-        var hiStones = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
-        for (var si = 0; si < stones.length; si++) drawBoulder(ctx, stones[si].x, stones[si].y, stones[si].r, stones[si].rot, hiStones, elapsedSec);
-        drawAnimatedDog(ctx, dog.x, dog.y, dog.pose, elapsedSec, dog.facing, 1);
 
       } else if (t === 'key_tree') {
-        renderDaySkyAndMeadow();
-        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(140, 322, 680, 44, 22); ctx.fill();
-        drawForestTree(ctx, 232, 240, 1.48, elapsedSec, 0, keyOnTree, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
-        drawCottage(ctx, 760, 282, elapsedSec, doorLocked, doorOpen, doorOpen, false);
-        drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, dog.facing, 1);
-        drawAnimatedBird(ctx, bird.x, bird.y, elapsedSec, bird.facing, bird.carryingKey, bird.funnyMode);
+        var kBg = szdtImgs.dog_river_forest;
+        if (kBg && kBg.complete && kBg.naturalWidth > 0) {
+          var kz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(kBg, (WORLD_W - WORLD_W * kz) / 2, (WORLD_H - WORLD_H * kz) / 2, WORLD_W * kz, WORLD_H * kz);
+          if (keyOnTree) {
+            var hiKey = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+            if (hiKey) {
+              var kg2 = ctx.createRadialGradient(210, 210, 6, 210, 210, 42);
+              kg2.addColorStop(0, 'rgba(254, 240, 138, ' + (0.65 + 0.3 * Math.sin(elapsedSec * 7)) + ')');
+              kg2.addColorStop(1, 'rgba(254, 240, 138, 0)');
+              ctx.fillStyle = kg2; ctx.beginPath(); ctx.arc(210, 210, 42, 0, Math.PI * 2); ctx.fill();
+            }
+            drawGoldenKey(ctx, 210, 210, Math.sin(elapsedSec * 4) * 0.18, 1.3);
+          }
+          drawAnimatedDog(ctx, dog.x, 378, dog.pose, elapsedSec, dog.facing, 1.12);
+          drawAnimatedBird(ctx, bird.x, bird.y, elapsedSec, bird.facing, bird.carryingKey, bird.funnyMode);
+        } else {
+          renderDaySkyAndMeadow();
+          drawForestTree(ctx, 232, 240, 1.48, elapsedSec, 0, keyOnTree, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
+          drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, dog.facing, 1);
+          drawAnimatedBird(ctx, bird.x, bird.y, elapsedSec, bird.facing, bird.carryingKey, bird.funnyMode);
+        }
 
       } else if (t === 'garden_flower') {
-        renderDaySkyAndMeadow();
-        drawForestTree(ctx, 120, 232, 1.0, elapsedSec, 0, false, false);
-        drawForestTree(ctx, 840, 232, 1.0, elapsedSec, 0, false, false);
-        drawAnimatedDog(ctx, 200, 318, dog.pose, elapsedSec, 1, 0.9);
-        drawAnimatedElephant(ctx, 415, 306, elapsedSec, elephantSpraying, 1.05);
+        var gBg = szdtImgs.dog_garden_picnic;
+        if (gBg && gBg.complete && gBg.naturalWidth > 0) {
+          var gz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(gBg, (WORLD_W - WORLD_W * gz) / 2, (WORLD_H - WORLD_H * gz) / 2, WORLD_W * gz, WORLD_H * gz);
+        } else {
+          renderDaySkyAndMeadow();
+        }
+        drawAnimatedDog(ctx, 185, 376, dog.pose, elapsedSec, 1, 1.05);
+        drawAnimatedElephant(ctx, 415, 362, elapsedSec, elephantSpraying, 1.12);
 
-        // 花园花苗 -> 浇水后绽放成五彩大花！
-        var fPos = [[580, 336, '#fb7185'], [642, 326, '#facc15'], [704, 338, '#c084fc'], [760, 328, '#38bdf8']];
+        // 花园水彩鲜花 -> 浇水前娇小花苞态，小象喷水后柔滑绽放并随风摇曳！
+        var fPos = [
+          [595, 412, 'prop_flower_pink', 0.95],
+          [658, 402, 'prop_flower_yellow', 1.05],
+          [724, 414, 'prop_flower_pink', 0.9],
+          [785, 404, 'prop_flower_yellow', 1.0]
+        ];
         var hiFlower = (stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'));
         for (var fi = 0; fi < fPos.length; fi++) {
-          var fx = fPos[fi][0], fy = fPos[fi][1], fc = fPos[fi][2];
-          var h = 18 + flowersBloomed * 32;
-          var r = 6 + flowersBloomed * 14;
+          var fx = fPos[fi][0], fy = fPos[fi][1], fKey = fPos[fi][2], fScale = fPos[fi][3];
+          var bloom = (0.52 + flowersBloomed * 0.56) * fScale;
+          var sway = Math.sin(elapsedSec * 2.6 + fi * 1.4) * 0.06;
+          var flImg = szdtImgs[fKey];
+          ctx.save();
+          ctx.translate(fx, fy);
           if (hiFlower) {
-            ctx.fillStyle = 'rgba(254, 240, 138, 0.45)';
-            ctx.beginPath(); ctx.arc(fx, fy - h, 24, 0, Math.PI * 2); ctx.fill();
+            var fg = ctx.createRadialGradient(0, -48 * bloom, 6, 0, -48 * bloom, 44 * bloom);
+            fg.addColorStop(0, 'rgba(254, 240, 138, ' + (0.65 + 0.25 * Math.sin(elapsedSec * 6)) + ')');
+            fg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            ctx.fillStyle = fg;
+            ctx.beginPath(); ctx.arc(0, -48 * bloom, 44 * bloom, 0, Math.PI * 2); ctx.fill();
           }
-          ctx.strokeStyle = '#15803d'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(fx, fy + 10); ctx.lineTo(fx, fy - h); ctx.stroke();
-          ctx.fillStyle = fc;
-          ctx.beginPath(); ctx.arc(fx, fy - h, r, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.beginPath(); ctx.arc(fx, fy - h, r * 0.42, 0, Math.PI * 2); ctx.fill();
+          ctx.rotate(sway);
+          if (flImg && flImg.complete && flImg.naturalWidth > 0) {
+            var fh = 112 * bloom;
+            var fw = fh * (flImg.naturalWidth / flImg.naturalHeight);
+            ctx.drawImage(flImg, -fw / 2, -fh, fw, fh);
+          } else {
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath(); ctx.arc(0, -34 * bloom, 14 * bloom, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
         }
 
       } else if (t === 'play_ball') {
-        renderDaySkyAndMeadow();
-        drawForestTree(ctx, 130, 234, 1.0, elapsedSec, 0, false, false);
-        drawForestTree(ctx, 830, 234, 1.0, elapsedSec, 0, false, false);
-        drawAnimatedBird(ctx, 240, 168 + Math.sin(elapsedSec * 4) * 10, elapsedSec, 1, false, '');
-        drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, 1, 1);
-        drawBeachBall(ctx, ball.x, ball.y, 26, ball.rot, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
+        var pbBg = szdtImgs.dog_morning_cottage;
+        if (pbBg && pbBg.complete && pbBg.naturalWidth > 0) {
+          var pbz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(pbBg, (WORLD_W - WORLD_W * pbz) / 2, (WORLD_H - WORLD_H * pbz) / 2, WORLD_W * pbz, WORLD_H * pbz);
+        } else {
+          renderDaySkyAndMeadow();
+        }
+        drawAnimatedBird(ctx, 250, 155 + Math.sin(elapsedSec * 4) * 10, elapsedSec, 1, false, '');
+        drawAnimatedDog(ctx, dog.x, 382, dog.pose, elapsedSec, 1, 1.15);
+        drawBeachBall(ctx, ball.x, ball.y + 52, 28, ball.rot, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
 
       } else if (t === 'eat_apple') {
-        renderDaySkyAndMeadow();
-        drawForestTree(ctx, 140, 236, 1.05, elapsedSec, 0, false, false);
-        drawForestTree(ctx, 820, 236, 1.05, elapsedSec, 0, false, false);
-        // 格纹野餐布
-        ctx.fillStyle = '#fecdd3'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.roundRect(410, 326, 210, 48, 14); ctx.fill(); ctx.stroke();
-        drawRedApple(ctx, 515, 330, 24, appleBitten, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
-        drawAnimatedDog(ctx, dog.x, 318, dog.pose, elapsedSec, 1, 1);
+        var eaBg = szdtImgs.dog_garden_picnic;
+        if (eaBg && eaBg.complete && eaBg.naturalWidth > 0) {
+          var eaz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(eaBg, (WORLD_W - WORLD_W * eaz) / 2, (WORLD_H - WORLD_H * eaz) / 2, WORLD_W * eaz, WORLD_H * eaz);
+        } else {
+          renderDaySkyAndMeadow();
+        }
+        // 柔和草地投影，让水彩红苹果自然落在草坪上
+        ctx.save();
+        ctx.fillStyle = 'rgba(48, 34, 15, 0.24)';
+        ctx.beginPath(); ctx.ellipse(520, 404, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        drawRedApple(ctx, 520, 376, 26, appleBitten, stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
+        drawAnimatedDog(ctx, dog.x, 378, dog.pose, elapsedSec, 1, 1.15);
 
       } else if (t === 'night_house' || t === 'party_finale') {
         var lit = (t === 'party_finale') || lampLit;
-        var nSky = ctx.createLinearGradient(0, 0, 0, WORLD_H);
-        if (lit) { nSky.addColorStop(0, '#312e81'); nSky.addColorStop(0.55, '#4c1d95'); nSky.addColorStop(1, '#451a03'); }
-        else { nSky.addColorStop(0, '#0f172a'); nSky.addColorStop(0.6, '#1e1b4b'); nSky.addColorStop(1, '#1e293b'); }
-        ctx.fillStyle = nSky; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        var nBg = szdtImgs.dog_night_party;
+        if (nBg && nBg.complete && nBg.naturalWidth > 0) {
+          var nz = 1.02 + Math.sin(elapsedSec * 0.35) * 0.016;
+          ctx.drawImage(nBg, (WORLD_W - WORLD_W * nz) / 2, (WORLD_H - WORLD_H * nz) / 2, WORLD_W * nz, WORLD_H * nz);
+          if (!lit) {
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.36)';
+            ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+          }
+        } else {
+          var nSky = ctx.createLinearGradient(0, 0, 0, WORLD_H);
+          nSky.addColorStop(0, '#0f172a'); nSky.addColorStop(1, '#1e293b');
+          ctx.fillStyle = nSky; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        }
 
-        ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(140, 82, 26, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = lit ? '#312e81' : '#131a35'; ctx.beginPath(); ctx.arc(152, 74, 22, 0, Math.PI * 2); ctx.fill();
-        [[260, 56], [410, 44], [620, 62], [790, 48], [860, 96], [330, 108]].forEach(function (st, idx) {
-          ctx.fillStyle = 'rgba(254, 249, 195, ' + (0.4 + 0.55 * Math.sin(elapsedSec * 4 + idx)) + ')';
-          ctx.beginPath(); ctx.arc(st[0], st[1], 2.8, 0, Math.PI * 2); ctx.fill();
-        });
-
-        ctx.fillStyle = lit ? '#78350f' : '#1e293b'; ctx.fillRect(0, 290, WORLD_W, WORLD_H - 290);
-        drawCottage(ctx, 745, 268, elapsedSec, false, 1, lit ? 1.2 : 0.2, false);
-        drawLantern(ctx, 540, 204, lit, t === 'night_house' && stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
-
-        drawAnimatedDog(ctx, dog.x, 326, dog.pose, elapsedSec, 1, 0.95);
+        drawLantern(ctx, 540, 218, lit, t === 'night_house' && stepIdx === 1 && (phase === 'narrating' || phase === 'choosing'), elapsedSec);
+        drawAnimatedDog(ctx, dog.x, 376, dog.pose, elapsedSec, 1, 1.08);
         drawAnimatedBird(ctx, bird.x, bird.y, elapsedSec, 1, false, '');
-        if (t === 'party_finale') drawAnimatedElephant(ctx, 415, 314, elapsedSec, false, 0.86);
-        drawAnimatedRabbit(ctx, rabbit.x, rabbit.y, rabbit.pose, elapsedSec, 1.0);
-
-        if (!lit) { ctx.fillStyle = 'rgba(15, 23, 42, 0.32)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+        if (t === 'party_finale') drawAnimatedElephant(ctx, 415, 366, elapsedSec, false, 0.92);
+        drawAnimatedRabbit(ctx, rabbit.x, 374, rabbit.pose, elapsedSec, 1.05);
       }
 
       // 选错客串小动物
@@ -2062,54 +2367,67 @@
     }
 
     function renderLevelHUD(lv) {
-      // 左上角：返回 8 关地图
+      // 左上角：暖羊皮纸绘本风返回选关按钮
       ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'; ctx.shadowColor = 'rgba(15, 23, 42, 0.14)'; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.roundRect(backBtnRect.x, backBtnRect.y, backBtnRect.w, backBtnRect.h, 21); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 251, 240, 0.94)';
+      ctx.strokeStyle = 'rgba(217, 165, 92, 0.72)';
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = 'rgba(69, 26, 3, 0.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+      ctx.beginPath(); ctx.roundRect(backBtnRect.x, backBtnRect.y, backBtnRect.w, backBtnRect.h, 21); ctx.fill(); ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = '#0f172a'; ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillStyle = '#6b3e12'; ctx.font = '800 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('🗺️ 第' + lv.num + '关 · 选关', backBtnRect.x + backBtnRect.w / 2, backBtnRect.y + 21);
+      ctx.fillText('◂ 第' + lv.num + '关 · 选关', backBtnRect.x + backBtnRect.w / 2, backBtnRect.y + 21);
 
-      // 顶部句子条
-      var pillW = 360, pillX = (WORLD_W - pillW) / 2;
+      // 顶部造句进度卷轴条（暖奶油纸质 + 金边）
+      var pillW = 376, pillX = (WORLD_W - pillW) / 2;
       ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'; ctx.shadowColor = 'rgba(15, 23, 42, 0.15)'; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.roundRect(pillX, 18, pillW, 48, 24); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 251, 240, 0.94)';
+      ctx.strokeStyle = 'rgba(217, 165, 92, 0.78)';
+      ctx.lineWidth = 2.6;
+      ctx.shadowColor = 'rgba(69, 26, 3, 0.18)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+      ctx.beginPath(); ctx.roundRect(pillX, 18, pillW, 48, 24); ctx.fill(); ctx.stroke();
       ctx.restore();
 
-      var labels = [chosenWords[0] || '___', chosenWords[1] || '___', chosenWords[2] || '___'];
-      var colors = ['#ea580c', '#2563eb', '#16a34a'];
+      var labels = [chosenWords[0] || '···', chosenWords[1] || '···', chosenWords[2] || '···'];
+      var colors = ['#d97706', '#2563eb', '#15803d'];
       ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
       for (var i = 0; i < 3; i++) {
         ctx.fillStyle = chosenWords[i] ? colors[i] : '#cbd5e1';
-        ctx.fillText(labels[i], pillX + 68 + i * 112, 43);
+        ctx.fillText(labels[i], pillX + 70 + i * 118, 43);
       }
 
-      // 右上角重听小喇叭
+      // 右上角重听小喇叭（暖金纸质圆钮）
       ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)'; ctx.shadowColor = 'rgba(15, 23, 42, 0.15)'; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(replayBtnRect.x + 23, replayBtnRect.y + 23, 23, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 251, 240, 0.94)';
+      ctx.strokeStyle = 'rgba(217, 165, 92, 0.78)';
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = 'rgba(69, 26, 3, 0.16)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+      ctx.beginPath(); ctx.arc(replayBtnRect.x + 23, replayBtnRect.y + 23, 23, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.restore();
-      ctx.font = '22px sans-serif'; ctx.fillText('🔊', replayBtnRect.x + 23, replayBtnRect.y + 24);
+      ctx.fillStyle = '#b45309'; ctx.font = '800 18px sans-serif'; ctx.fillText('🔊', replayBtnRect.x + 23, replayBtnRect.y + 24);
 
-      // 讲故事字幕
+      // 讲故事字幕（暖奶油羊皮纸绘本字幕条，告别黑底白字）
       if ((phase === 'narrating' || phase === 'feedback' || phase === 'finale') && subtitleText) {
         ctx.save();
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
-        ctx.beginPath(); ctx.roundRect(70, 444, WORLD_W - 140, 68, 22); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillStyle = 'rgba(255, 251, 240, 0.94)';
+        ctx.strokeStyle = '#e6b86a';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = 'rgba(69, 26, 3, 0.24)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+        ctx.beginPath(); ctx.roundRect(62, 442, WORLD_W - 124, 70, 22); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.fillStyle = '#451a03'; ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
         var showTxt = subtitleText.length > 36 ? (subtitleText.slice(0, 35) + '…') : subtitleText;
-        ctx.fillText('🔊 ' + showTxt, WORLD_W / 2, 478);
+        ctx.fillText(showTxt, WORLD_W / 2, 477);
         ctx.restore();
       }
 
-      // 3 张纯汉字选择卡
+      // 3 张纯汉字绘本纸质选择卡（无插图，暖金聚焦）
       choiceRects = [];
       if (cardSlide > 0.02 && currentStep()) {
         var st = currentStep();
         var yOffset = (1 - cardSlide) * 160;
-        var cardW = 196, cardH = 88, gap = 28;
+        var cardW = 206, cardH = 88, gap = 26;
         var startX = (WORLD_W - (st.choices.length * cardW + (st.choices.length - 1) * gap)) / 2;
         var cardY = 416 + yOffset;
 
@@ -2125,16 +2443,21 @@
           if (focused) {
             var sc = 1.07 + Math.sin(elapsedSec * 7) * 0.015;
             ctx.scale(sc, sc);
-            ctx.shadowColor = 'rgba(255, 93, 158, 0.52)'; ctx.shadowBlur = 22;
+            ctx.shadowColor = 'rgba(245, 158, 11, 0.48)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
           } else {
-            ctx.shadowColor = 'rgba(15, 23, 42, 0.2)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+            ctx.shadowColor = 'rgba(69, 26, 3, 0.18)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
           }
-          ctx.fillStyle = focused ? '#f9a8d4' : '#cbd5e1';
+          // 立体卡底
+          ctx.fillStyle = focused ? '#f59e0b' : '#d6c3a5';
           ctx.beginPath(); ctx.roundRect(-cardW / 2, -cardH / 2 + 6, cardW, cardH, 22); ctx.fill();
-          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = focused ? '#ff5d9e' : '#94a3b8'; ctx.lineWidth = focused ? 4.5 : 2.5;
+          // 暖纸质卡面
+          ctx.fillStyle = focused ? '#fffbeb' : '#fffdf7';
+          ctx.strokeStyle = focused ? '#ea580c' : '#d6b88d';
+          ctx.lineWidth = focused ? 4 : 2.4;
           ctx.beginPath(); ctx.roundRect(-cardW / 2, -cardH / 2, cardW, cardH, 22); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = focused ? '#db2777' : '#0f172a';
-          ctx.font = '900 38px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+          ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.fillStyle = focused ? '#c2410c' : '#451a03';
+          ctx.font = '900 36px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
           ctx.fillText(ch.text, 0, 2);
           ctx.restore();
         }
@@ -2376,22 +2699,86 @@
   /* ==================== 大厅预览 ==================== */
   function renderLobbyPreview(ctx, w, h, t) {
     ctx.save();
-    var scale = Math.min(w / WORLD_W, h / 380);
-    ctx.fillStyle = '#7dd3fc'; ctx.fillRect(0, 0, w, h);
-    ctx.translate((w - WORLD_W * scale) / 2, (h - 380 * scale) / 2);
-    ctx.scale(scale, scale);
 
-    var sky = ctx.createLinearGradient(0, 0, 0, 420);
-    sky.addColorStop(0, '#7dd3fc'); sky.addColorStop(0.55, '#e0f2fe'); sky.addColorStop(1, '#86efac');
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, WORLD_W, 420);
+    // 1. 全屏铺满吉卜力水彩清晨小屋背景（cover 裁剪，无左右留白，轻微呼吸微动）
+    var bg = szdtImgs.dog_morning_cottage;
+    if (bg && bg.complete && bg.naturalWidth > 0) {
+      var zoom = 1.04 + Math.sin(t * 0.28) * 0.02;
+      var coverScale = Math.max(w / bg.naturalWidth, h / bg.naturalHeight) * zoom;
+      var drawW = bg.naturalWidth * coverScale;
+      var drawH = bg.naturalHeight * coverScale;
+      var dx = (w - drawW) * 0.5;
+      // 略微偏下居中，完整露出草地、小路与温暖小屋
+      var dy = (h - drawH) * 0.62;
+      ctx.drawImage(bg, dx, dy, drawW, drawH);
+    } else {
+      var fallbackBg = ctx.createLinearGradient(0, 0, 0, h);
+      fallbackBg.addColorStop(0, '#fef3c7');
+      fallbackBg.addColorStop(0.55, '#fde68a');
+      fallbackBg.addColorStop(1, '#bbf7d0');
+      ctx.fillStyle = fallbackBg;
+      ctx.fillRect(0, 0, w, h);
+    }
 
-    drawCloud(ctx, 180 + Math.sin(t * 0.5) * 30, 68, 0.95);
-    drawForestTree(ctx, 140, 232, 1.0, t, 0, true, true);
-    drawCottage(ctx, 835, 260, t, false, 0.6, 0.5, false);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(555, 258, 175, 160);
-    drawBoulder(ctx, 480, 326, 22, 0, true, t);
-    drawAnimatedDog(ctx, 290 + Math.sin(t * 1.1) * 60, 306, 'walk', t, Math.cos(t * 1.1) >= 0 ? 1 : -1, 0.95);
-    drawAnimatedBird(ctx, 430 + Math.cos(t * 1.4) * 50, 140 + Math.sin(t * 2) * 10, t, 1, false, '');
+    // 2. 温暖晨光晕染 + 底部柔和暗角，让绘本氛围更浓郁
+    var sunGlow = ctx.createRadialGradient(w * 0.78, h * 0.14, h * 0.04, w * 0.78, h * 0.14, w * 0.55);
+    sunGlow.addColorStop(0, 'rgba(255, 250, 220, 0.36)');
+    sunGlow.addColorStop(0.5, 'rgba(254, 240, 178, 0.12)');
+    sunGlow.addColorStop(1, 'rgba(255, 250, 220, 0)');
+    ctx.fillStyle = sunGlow;
+    ctx.fillRect(0, 0, w, h);
+
+    var bottomShade = ctx.createLinearGradient(0, h * 0.65, 0, h);
+    bottomShade.addColorStop(0, 'rgba(30, 41, 59, 0)');
+    bottomShade.addColorStop(1, 'rgba(30, 41, 59, 0.22)');
+    ctx.fillStyle = bottomShade;
+    ctx.fillRect(0, h * 0.65, w, h * 0.35);
+
+    // 3. 飘浮的金色光斑 / 蒲公英微尘
+    for (var i = 0; i < 12; i++) {
+      var px = ((i * 173 + t * (14 + (i % 4) * 5)) % (w + 40)) - 20;
+      var py = h * (0.14 + ((i * 37) % 62) / 100) + Math.sin(t * 1.3 + i) * 7;
+      var pr = 1.6 + (i % 3) * 1.1;
+      ctx.fillStyle = 'rgba(255, 251, 225, ' + (0.32 + 0.28 * Math.sin(t * 1.8 + i * 1.3)) + ')';
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 4. 水彩主角群像（小狗散步、青鸟滑翔、小兔欢跳）
+    var unit = Math.min(h / 230, w / 860);
+
+    // 蓝羽小鸟在空中轻盈盘旋
+    var birdX = w * 0.52 + Math.cos(t * 1.1) * w * 0.08;
+    var birdY = h * 0.28 + Math.sin(t * 2.1) * h * 0.05;
+    var birdFace = -Math.sin(t * 1.1) >= 0 ? 1 : -1;
+    drawAnimatedBird(ctx, birdX, birdY, t, birdFace, false, '');
+
+    // 水彩小狗在草地上悠闲小跑
+    var dogX = w * 0.30 + Math.sin(t * 0.85) * w * 0.065;
+    var dogY = h * 0.78;
+    var dogFace = Math.cos(t * 0.85) >= 0 ? 1 : -1;
+    drawAnimatedDog(ctx, dogX, dogY, 'walk', t, dogFace, Math.max(0.62, Math.min(0.95, unit * 0.88)));
+
+    // 水彩小兔在右侧草地轻快蹦跳
+    var bunnyImg = szdtImgs.rabbit_happy;
+    if (bunnyImg && bunnyImg.complete && bunnyImg.naturalWidth > 0) {
+      var bHop = Math.abs(Math.sin(t * 2.4)) * h * 0.045;
+      var bH = Math.max(54, Math.min(108, h * 0.42));
+      var bW = bH * (bunnyImg.naturalWidth / bunnyImg.naturalHeight);
+      var bx = w * 0.67 + Math.sin(t * 0.65 + 1.2) * w * 0.025;
+      var by = h * 0.84;
+      ctx.fillStyle = 'rgba(45, 70, 35, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(bx, by + 2, bW * 0.34, Math.max(4, bH * 0.07), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.translate(bx, by - bHop);
+      ctx.scale(-1, 1);
+      ctx.drawImage(bunnyImg, -bW * 0.5, -bH * 0.92, bW, bH);
+      ctx.restore();
+    }
+
     ctx.restore();
   }
 
